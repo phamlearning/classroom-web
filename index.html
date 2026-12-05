@@ -146,6 +146,76 @@
   .popup button { width:100%; margin-top:12px; }
   .fact-tag { display:inline-block; background:#1d4e89; color:#fff; font-weight:bold;
           border-radius:999px; padding:4px 14px; font-size:14px; letter-spacing:.5px; }
+  /* --- "The story" reference panel: the reading passage stays on the
+     question slide so students can refer to it while they answer.
+     Compact on purpose: small scene, passage text scrolls inside the
+     panel while the question and options stay fixed in view. --- */
+  .story-ref { display:flex; gap:10px; align-items:stretch; flex:0 0 auto;
+          background:#fff8e1; border:2px dashed #ffb703; border-radius:12px;
+          padding:8px; margin-top:8px; max-height:21dvh; }
+  .story-scene { flex:0 0 auto; display:flex; align-items:center; }
+  .story-scene svg { max-height:16dvh; max-width:150px; height:auto; }
+  .story-text { flex:1 1 auto; min-width:0; margin:0; border-left:none;
+          background:transparent; padding:2px 4px; overflow-y:auto;
+          font-size:clamp(14px, 2.6dvh, 18px); line-height:1.45; }
+  .story-tag { flex:0 0 auto; writing-mode:vertical-rl; font-weight:bold;
+          color:#1d4e89; font-size:12px; letter-spacing:1px; text-align:center; }
+  /* --- progress bar: Buzzy walks along as questions are answered --- */
+  .progress { flex:0 0 auto; height:22px; margin-top:8px; position:relative;
+          background:#eef4fb; border-radius:999px; }
+  .progress-fill { height:100%; background:#ffb703; border-radius:999px;
+          transition:width .5s ease; }
+  .progress-bee { position:absolute; top:-14px; width:34px; height:auto;
+          transition:left .5s ease; animation:beeBob 1.6s ease-in-out infinite; }
+  @keyframes beeBob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
+  /* --- animations throughout (no audio anywhere — motion only) --- */
+  #class-body > * { animation:slideIn .3s ease; }
+  @keyframes slideIn { from { opacity:0; transform:translateY(10px); } }
+  .q-graphic, .passage-scene, .graphic { animation:graphicIn .4s ease; }
+  @keyframes graphicIn { from { opacity:0; transform:scale(.96); } }
+  .bee-happy { animation:beeHappy 1.2s ease !important; }
+  @keyframes beeHappy {
+    0% { transform:translateY(0) rotate(0); }
+    25% { transform:translateY(-12px) rotate(-8deg); }
+    50% { transform:translateY(0) rotate(8deg); }
+    75% { transform:translateY(-8px) rotate(-4deg); }
+    100% { transform:translateY(0) rotate(0); }
+  }
+  .bee-nod { animation:beeNod 1.1s ease !important; }
+  @keyframes beeNod {
+    0%,100% { transform:rotate(0); }
+    30% { transform:rotate(6deg) translateY(3px); }
+    60% { transform:rotate(-6deg) translateY(3px); }
+  }
+  .starburst { text-align:center; font-size:30px; letter-spacing:8px;
+          color:#ffb703; line-height:1; }
+  .starburst span { display:inline-block; animation:starPop .5s ease backwards; }
+  .starburst span:nth-child(2) { animation-delay:.12s; }
+  .starburst span:nth-child(3) { animation-delay:.24s; }
+  @keyframes starPop { from { transform:scale(0) rotate(-40deg); opacity:0; } }
+  .opts button.tapped { animation:tapPulse .25s ease; }
+  @keyframes tapPulse { 0% { transform:scale(1); } 40% { transform:scale(.94); } }
+  /* floating stars/shapes on waiting screens (decorative, never in the way) */
+  .floaties { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .floaties span { position:absolute; bottom:-30px; color:#ffb703; opacity:.55;
+          font-size:22px; animation:floatUp 8s ease-in-out infinite; }
+  .floaties span:nth-child(2) { left:22%; animation-delay:2s; font-size:16px; color:#1d4e89; }
+  .floaties span:nth-child(3) { left:48%; animation-delay:4s; font-size:26px; }
+  .floaties span:nth-child(4) { left:72%; animation-delay:1s; font-size:15px; color:#e67e22; }
+  .floaties span:nth-child(5) { left:88%; animation-delay:5s; font-size:20px; color:#1d4e89; }
+  @keyframes floatUp {
+    0% { transform:translateY(0) rotate(0deg); opacity:0; }
+    15% { opacity:.55; }
+    85% { opacity:.55; }
+    100% { transform:translateY(-105dvh) rotate(120deg); opacity:0; }
+  }
+  #class-body { position:relative; }
+  @media (prefers-reduced-motion: reduce) {
+    .bee, .bee-sm, .bee-lg, #class-body > *, .q-graphic, .passage-scene,
+    .graphic, .floaties span, .progress-bee, .starburst span,
+    .opts button.tapped { animation:none !important; }
+    .progress-fill, .progress-bee { transition:none; }
+  }
 </style>
 </head>
 <body>
@@ -319,6 +389,37 @@ function questionHead(index, total) {
     <span class="spacer"></span>
   </div>`;
 }
+/* The story panel: on reading lessons the passage (text + scene) stays
+   on the question slide as a reference while the student answers.
+   Reference only — no controls, no navigation, no answers. */
+function storyRefHTML(s) {
+  if (!s.passage_ref) return "";
+  return `<div class="story-ref">
+    <div class="story-tag">THE STORY</div>
+    ${s.passage_ref.graphic ? `<div class="story-scene">${s.passage_ref.graphic}</div>` : ""}
+    <p class="passage story-text">${esc(s.passage_ref.passage)}</p>
+  </div>`;
+}
+/* Progress bar: Buzzy walks along as questions are answered. */
+function progressHTML(s) {
+  const done = s.my_stats.answered, total = s.total_questions || 1;
+  const pct = Math.round(100 * done / total);
+  return `<div class="progress" role="img" aria-label="${done} of ${total} questions answered">
+    <div class="progress-fill" style="width:${pct}%"></div>
+    <span class="progress-bee" style="left:calc(${pct}% - 17px)">${beeSVG("bee-sm")}</span>
+  </div>`;
+}
+function floatiesHTML() {
+  return `<div class="floaties" aria-hidden="true"><span>★</span><span>✦</span><span>★</span><span>✦</span><span>★</span></div>`;
+}
+function beeReact(cls) {
+  const bee = document.querySelector("header .bee");
+  if (!bee) return;
+  bee.classList.remove("bee-happy", "bee-nod");
+  void bee.offsetWidth;
+  bee.classList.add(cls);
+  setTimeout(() => bee.classList.remove(cls), 1300);
+}
 
 /* ---------- "While you wait" puzzles (LOBBY ONLY: busy-fun while the
    student waits for the teacher to START the class. Once the lesson has
@@ -443,7 +544,7 @@ function renderClass(s) {
   const body = $("class-body");
   if (s.phase === "lobby") {
     body.innerHTML = `<div class="wait-head">${beeSVG("bee-sm")}<div>You are in!<br>Waiting for your teacher…</div></div>
-      <div id="wait-puzzle"></div>`;
+      <div id="wait-puzzle"></div>${floatiesHTML()}`;
     mountPuzzle($("wait-puzzle"));
     return;
   }
@@ -459,9 +560,10 @@ function renderClass(s) {
   if (s.phase === "question") {
     if (s.fact && !classState.factShown) { classState.factShown = true; factPopup(s.fact); }
     const q = s.question;
-    let html = questionHead(q.index, s.total_questions);
+    let html = questionHead(q.index, s.total_questions) + progressHTML(s) + storyRefHTML(s);
     if (q.my_done) {
-      html += `<div class="wait-head"><div>Great job — you answered this one!<br>Waiting for your teacher…</div></div>
+      html += `<div class="starburst"><span>★</span><span>★</span><span>★</span></div>
+        <div class="wait-head"><div>Great job — you answered this one!<br>Waiting for your teacher…</div></div>
         <div class="feedback"><div class="explain">${esc(q.explain)}</div></div>`;
       body.innerHTML = html;
       return;
@@ -484,7 +586,7 @@ function renderClass(s) {
        <div>Class is finished!<br>
        You answered ${f.answered} of ${f.total_questions} questions.<br>
        First-try correct: ${f.first_try_correct}<br>
-       Score: ${f.score_pct}%</div></div>`;
+       Score: ${f.score_pct}%</div></div>${floatiesHTML()}`;
     if (!classState.celebShown) {
       classState.celebShown = true;
       celebratePopup("Class finished!", "Buzzy is buzzing with pride — great learning today!", stars);
@@ -493,6 +595,8 @@ function renderClass(s) {
 }
 
 async function classAnswer(qIndex, choice, btn) {
+  btn.classList.add("tapped");
+  setTimeout(() => btn.classList.remove("tapped"), 300);
   try {
     const r = await api("/api/student/answer", {
       method: "POST", headers: {"Content-Type": "application/json"},
@@ -500,12 +604,14 @@ async function classAnswer(qIndex, choice, btn) {
                             q_index: qIndex, choice})
     });
     if (r.correct) {
+      beeReact("bee-happy");   // Buzzy does a happy bounce
       if (r.attempts === 1) {
         celebratePopup("First try!", "Buzzy does a happy loop-the-loop — you got it right away!");
       }
       classState.lastKey = "";  // force re-render into waiting screen
       pollClass();
     } else {
+      beeReact("bee-nod");     // Buzzy gives a gentle, encouraging nod
       btn.classList.add("picked-wrong");
       btn.disabled = true;
       $("cls-msg").innerHTML = `<p class="err">Not quite — try again!</p>`;

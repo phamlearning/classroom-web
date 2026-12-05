@@ -58,6 +58,19 @@
   .sayask li { font-size:19px; line-height:1.55; margin:8px 0; }
   .sayask .lbl { font-weight:bold; color:#1d4e89; font-size:15px;
           text-transform:uppercase; letter-spacing:.4px; margin-top:10px; }
+  /* --- light motion: the live card pulses gently when the teacher
+     moves to a new slide, and the script card fades in with it --- */
+  button:hover { filter:brightness(1.04); }
+  .slide-change { animation:slidePulse .6s ease; }
+  @keyframes slidePulse {
+    from { box-shadow:0 0 0 0 rgba(255,183,3,.55); }
+    to { box-shadow:0 0 0 16px rgba(255,183,3,0); }
+  }
+  .say-change { animation:sayFade .35s ease; }
+  @keyframes sayFade { from { opacity:0; transform:translateY(6px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .bee, .slide-change, .say-change { animation:none !important; }
+  }
 </style>
 </head>
 <body>
@@ -146,6 +159,7 @@ let token = sessionStorage.getItem("teacherToken") || "";
 let liveCode = "";
 let boardTimer = null;
 let phase = "", currentQ = -1, totalQ = 0;
+let lastSlideShown = null;   // to pulse the live card when the slide changes
 
 async function api(path, opts) {
   opts = opts || {};
@@ -237,6 +251,23 @@ async function pollBoard() {
   catch (e) { return; }
   phase = b.phase; currentQ = b.current_q; totalQ = b.total_questions;
   $("live-lesson").textContent = b.lesson_title;
+  /* Gentle pulse when the teacher moves to a new slide (motion only —
+     it never blocks the controls). */
+  if (b.slide !== lastSlideShown) {
+    lastSlideShown = b.slide;
+    const liveCard = document.querySelector("#view-live .card");
+    if (liveCard) {
+      liveCard.classList.remove("slide-change");
+      void liveCard.offsetWidth;
+      liveCard.classList.add("slide-change");
+    }
+    const sayCard = $("sayask-card");
+    if (sayCard && !sayCard.classList.contains("hidden")) {
+      sayCard.classList.remove("say-change");
+      void sayCard.offsetWidth;
+      sayCard.classList.add("say-change");
+    }
+  }
   /* Slide-by-slide control: the teacher releases one slide at a time
      and the "Say this" script below always matches the current slide. */
   if (b.slide < 0) {

@@ -190,7 +190,14 @@ def slide_say(lesson, slide):
     if kind == "question":
         qs = s.get("questions", [])
         qi = slide["index"]
-        lines = qs[qi] if 0 <= qi < len(qs) else []
+        lines = list(qs[qi]) if 0 <= qi < len(qs) else []
+        if lesson.get("passage"):
+            # The students can see the story on their question slide, so
+            # remind the teacher to point them at it.
+            lines.append("Point to the story panel at the top of their "
+                         "screen — the answer is right there in the "
+                         "passage. Say: 'Look back at the story and "
+                         "find it!'")
         return {"label": f"Question {qi + 1} — say this", "lines": lines}
     return {"label": "", "lines": []}
 
@@ -531,6 +538,16 @@ class Handler(BaseHTTPRequestHandler):
                         out["question"]["graphic"] = q["graphic"]
                     if lesson.get("fact"):
                         out["fact"] = lesson["fact"]
+                    # Reading lessons: the passage (text + scene picture)
+                    # stays on screen as a reference while the student
+                    # works through every question. Reference only — it
+                    # carries no controls and no later questions or
+                    # answers.
+                    if lesson.get("passage"):
+                        out["passage_ref"] = {
+                            "passage": lesson["passage"],
+                            "graphic": lesson.get("passage_graphic", ""),
+                        }
             if phase == "done":
                 out["final"] = student_stats(cls, st)
             return self.send_json(out)
