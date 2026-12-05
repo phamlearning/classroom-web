@@ -25,14 +25,19 @@
   header h1 { font-size:19px; margin:0; }
   header p { margin:1px 0 0; font-size:12px; opacity:.9; }
   main { flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto;
-         padding:10px; display:flex; }
+         padding:10px; display:flex; overflow-y:auto; }
   section.view { flex:1 1 auto; min-height:0; width:100%; display:flex;
          flex-direction:column; gap:10px; }
   .card { background:#fff; border-radius:16px; padding:14px;
           box-shadow:0 2px 8px rgba(35,48,68,.12);
           display:flex; flex-direction:column; min-height:0; }
   .card.grow { flex:1 1 auto; }
-  .scroll { overflow-y:auto; min-height:0; }
+  /* join screen: the card NEVER shrinks (flex:0 0 auto), so the name field,
+     code field and Join button are always fully on screen; main scrolls as
+     a safety net on very short viewports (e.g. phone keyboard open) */
+  #view-home { justify-content:center; }
+  .join-card { flex:0 0 auto; width:100%; }
+  #btn-join { font-size:22px; min-height:64px; width:100%; margin-top:6px; }
   h2 { margin:0 0 8px; font-size:19px; }
   label { font-weight:bold; display:block; margin:8px 0 4px; font-size:16px; }
   input[type=text] { width:100%; font-size:20px; padding:11px; border:2px solid #b8c6d8;
@@ -44,11 +49,29 @@
   button:active { transform:scale(.98); }
   button:disabled { opacity:.45; cursor:default; }
   button.secondary { background:#1d4e89; color:#fff; }
-  .lesson-btn { background:#fff; border:2px solid #1d4e89; color:#233044;
-          text-align:left; font-weight:bold; width:100%; margin-top:10px; }
-  .lesson-btn small { display:block; font-weight:normal; color:#5a6b82; margin-top:2px; }
-  .group-title { font-size:14px; color:#1d4e89; margin:14px 0 2px; font-weight:bold;
-          text-transform:uppercase; letter-spacing:.5px; }
+  /* "While you wait" puzzle card (waiting screens only — never scored) */
+  .wait-head { text-align:center; font-size:clamp(18px, 3.4dvh, 24px); font-weight:bold;
+          line-height:1.4; flex:0 0 auto; display:flex; flex-direction:column;
+          align-items:center; gap:4px; }
+  #wait-puzzle { flex:1 1 auto; min-height:0; display:flex; margin-top:10px; }
+  .puzzle { flex:1; width:100%; background:#fff8e1; border:3px dashed #ffb703;
+          border-radius:16px; padding:14px; display:flex; flex-direction:column;
+          align-items:center; justify-content:center; gap:10px; text-align:center;
+          min-height:0; overflow-y:auto; }
+  .puzzle-tag { background:#1d4e89; color:#fff; font-weight:bold; border-radius:999px;
+          padding:4px 14px; font-size:13px; letter-spacing:.5px; }
+  .puzzle-q { font-size:clamp(20px, 4dvh, 29px); font-weight:bold; line-height:1.35; margin:0; }
+  .puzzle-ans { font-size:clamp(20px, 4dvh, 29px); font-weight:bold; color:#2e7d32; }
+  .bee-row { display:flex; flex-wrap:wrap; gap:4px; justify-content:center; max-width:340px; }
+  .puzzle-opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; width:100%;
+          max-width:420px; }
+  .puzzle-opts button { background:#eef4fb; border:3px solid #1d4e89; font-weight:bold;
+          font-size:clamp(17px, 3.2dvh, 24px); }
+  .puzzle-opts button.picked-right { background:#dff5df; border-color:#2e7d32; }
+  .puzzle-opts button.picked-wrong { background:#fde2e2; border-color:#c0392b; }
+  .puzzle-msg { font-size:17px; font-weight:bold; min-height:22px; }
+  .puzzle-foot { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+  .puzzle-foot button { width:auto; }
   .err { color:#c0392b; font-weight:bold; min-height:20px; }
   .hidden { display:none !important; }
   .meta { color:#5a6b82; font-size:14px; }
@@ -165,18 +188,14 @@
 
   <!-- HOME -->
   <section id="view-home" class="view">
-    <div class="card">
+    <div class="card join-card">
       <h2>Join a class</h2>
-      <label for="join-code">Class code</label>
-      <input type="text" id="join-code" class="code" maxlength="4" placeholder="ABCD" autocomplete="off">
       <label for="join-name">Your first name</label>
       <input type="text" id="join-name" maxlength="30" placeholder="e.g. Mia" autocomplete="off">
+      <label for="join-code">Class code</label>
+      <input type="text" id="join-code" class="code" maxlength="4" placeholder="ABCD" autocomplete="off">
       <div class="err" id="join-err"></div>
       <button id="btn-join">Join class</button>
-    </div>
-    <div class="card grow">
-      <h2>Practice on your own</h2>
-      <div class="scroll" id="lesson-list"></div>
     </div>
   </section>
 
@@ -190,21 +209,11 @@
     </div>
   </section>
 
-  <!-- SOLO -->
-  <section id="view-solo" class="view hidden">
-    <div class="card grow">
-      <h2 id="solo-title"></h2>
-      <div id="solo-body" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>
-      <button class="secondary" id="btn-solo-home" style="flex:0 0 auto;margin-top:10px">Back to lessons</button>
-    </div>
-  </section>
-
 </main>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-let classState = null;   // {code, studentId, timer, opener, panel, factShown, celebShown, lastState, lastKey}
-let solo = null;         // {lesson, step, panel, q, records, opener, factShown, celebShown}
+let classState = null;   // {code, studentId, timer, opener, panel, factShown, celebShown, lastState, lastKey, puzzle}
 
 async function api(path, opts) {
   const r = await fetch(path, opts);
@@ -410,130 +419,81 @@ function listenTextFor(q) {
   return q.q + " " + q.options.map((o, i) => `Option ${i + 1}: ${o}.`).join(" ");
 }
 
-/* ---------- lesson list (solo) ---------- */
-async function loadLessons() {
-  const data = await api("/api/lessons");
-  const groups = {};
-  data.lessons.forEach(l => { (groups[l.group] = groups[l.group] || []).push(l); });
-  let html = "";
-  for (const g of Object.keys(groups)) {
-    html += `<div class="group-title">${esc(g)}</div>`;
-    for (const l of groups[g]) {
-      const stars = parseInt(localStorage.getItem("stars:" + l.id) || "0", 10);
-      const starStr = "★".repeat(stars) + "☆".repeat(Math.max(0, 3 - stars));
-      const sub = [l.codes, l.words && l.words.length ? "Words: " + l.words.join(", ") : "",
-                   l.num_questions + " questions"].filter(Boolean).join(" · ");
-      html += `<button class="lesson-btn" data-solo="${esc(l.id)}">${esc(l.title)}<small>${esc(sub)} &nbsp; ${starStr}</small></button>`;
-    }
+/* ---------- "While you wait" puzzles (busy-fun only: never scored,
+   nothing saved, and the class content always takes over the moment the
+   teacher starts or releases a question) ---------- */
+const PUZZLES = [
+  {type: "reveal", q: "Riddle: What has keys but cannot open a lock?", a: "A piano!"},
+  {type: "reveal", q: "Riddle: What gets wetter the more it dries?", a: "A towel!"},
+  {type: "reveal", q: "Riddle: What has a face and two hands but no arms or legs?", a: "A clock!"},
+  {type: "reveal", q: "Unscramble the word: N U S", a: "SUN"},
+  {type: "reveal", q: "Unscramble the word: T A C", a: "CAT"},
+  {type: "reveal", q: "Unscramble the word: O G D", a: "DOG"},
+  {type: "reveal", q: "What number comes next? 2, 4, 6, 8, ?", a: "10 — count by 2s!"},
+  {type: "reveal", q: "What number comes next? 5, 10, 15, 20, ?", a: "25 — count by 5s!"},
+  {type: "reveal", q: "What number comes next? 1, 3, 5, 7, ?", a: "9 — the odd numbers!"},
+  {type: "bees", n: 7, q: "Count the bees! How many bees do you see?"},
+  {type: "bees", n: 5, q: "Count the bees! How many bees do you see?"},
+  {type: "choice", q: "Which one is different?", options: ["Apple", "Banana", "Orange", "Car"],
+   answer: 3, why: "A car is not a fruit!"},
+  {type: "choice", q: "Which one is different?", options: ["Red", "Blue", "Banana", "Green"],
+   answer: 2, why: "A banana is not a colour!"}
+];
+function mountPuzzle(box) {
+  if (!box || !classState) return;
+  if (!classState.puzzle) {
+    classState.puzzle = { i: Math.floor(Math.random() * PUZZLES.length),
+                          revealed: false, solved: false, wrong: [] };
   }
-  $("lesson-list").innerHTML = html;
-  document.querySelectorAll("[data-solo]").forEach(b =>
-    b.addEventListener("click", () => startSolo(b.getAttribute("data-solo"))));
-}
-
-/* ---------- solo practice (first recorded result per question stands) ---------- */
-async function startSolo(lessonId) {
-  const data = await api("/api/lesson/" + lessonId);
-  const L = data.lesson;
-  solo = { lesson: L, step: L.opener ? "opener" : "teach", panel: 0, q: 0,
-           records: L.questions.map(() => ({a: 0, first: false, done: false, wrong: []})),
-           opener: { step: 0, picks: [] }, factShown: false, celebShown: false };
-  show("view-solo");
-  $("solo-title").textContent = L.title;
-  renderSolo();
-}
-function soloPanels() { return buildPanels(solo.lesson, solo.opener.picks); }
-function renderSolo() {
-  const L = solo.lesson, body = $("solo-body");
-  if (solo.step === "opener") {
-    body.innerHTML = `<p class="panel-label">First — what do <b>you</b> think?</p><div id="opener-box" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>`;
-    mountOpener($("opener-box"), L.opener, solo.opener, () => { solo.step = "teach"; solo.panel = 0; renderSolo(); });
-    return;
+  const pz = classState.puzzle, p = PUZZLES[pz.i];
+  let inner = "";
+  if (p.type === "bees") {
+    inner = `<div class="bee-row">${beeSVG("bee-sm").repeat(p.n)}</div>`;
+  } else if (p.type === "choice") {
+    inner = `<div class="puzzle-opts">${p.options.map((o, ix) => {
+      let cls = "";
+      if (pz.solved && ix === p.answer) cls = "picked-right";
+      else if (pz.wrong.includes(ix)) cls = "picked-wrong";
+      return `<button data-pz="${ix}" class="${cls}">${esc(o)}</button>`;
+    }).join("")}</div>
+    <div class="puzzle-msg">${pz.solved ? "That's it! " + esc(p.why) : (pz.wrong.length ? "Look again!" : "")}</div>`;
   }
-  if (solo.step === "teach") {
-    const lastHTML = `<button id="solo-start">Start the questions</button>`;
-    renderPanel(body, soloPanels(), solo, solo.opener.picks, lastHTML, renderSolo);
-    const start = $("solo-start");
-    if (start) start.addEventListener("click", () => {
-      solo.step = "q"; solo.q = 0;
-      renderSolo();
-      if (L.fact && !solo.factShown) { solo.factShown = true; factPopup(L.fact); }
-    });
-    return;
-  }
-  if (solo.step === "q") { renderSoloQ(); return; }
-  // done
-  const total = L.questions.length;
-  const firstTry = solo.records.filter(r => r.first).length;
-  const stars = firstTry === total ? 3 : firstTry >= total - 2 ? 2 : firstTry >= 1 ? 1 : 0;
-  const prev = parseInt(localStorage.getItem("stars:" + L.id) || "0", 10);
-  if (stars > prev) localStorage.setItem("stars:" + L.id, String(stars));
-  body.innerHTML =
-    `<div class="waiting"><div class="stars">${"★".repeat(stars)}<span class="star-off">${"★".repeat(3 - stars)}</span></div>
-     <div>Great work!<br>You got ${firstTry} of ${total} right on the first try.</div></div>`;
-  if (!solo.celebShown) {
-    solo.celebShown = true;
-    celebratePopup("You did it!", `Buzzy is so proud of you — you finished “${L.title}”!`, stars);
-  }
-}
-function renderSoloQ() {
-  const L = solo.lesson, body = $("solo-body");
-  const q = L.questions[solo.q], rec = solo.records[solo.q];
-  let html = questionHead(solo.q, L.questions.length, listenTextFor(q), true);
-  html += `<p class="big-q">${esc(q.q)}</p>`;
-  if (q.graphic) html += `<div class="q-graphic">${q.graphic}</div>`;
-  html += `<div class="opts">` + q.options.map((o, i) => {
-    let cls = "";
-    if (rec.done && i === q.answer) cls = "picked-right";
-    else if (rec.wrong.includes(i)) cls = "picked-wrong";
-    const dis = rec.done || rec.wrong.includes(i) ? "disabled" : "";
-    return `<button data-opt="${i}" class="${cls}" ${dis}>${esc(o)}</button>`;
-  }).join("") + `</div><div class="feedback" id="solo-msg">`;
-  if (rec.done) {
-    html += `<div class="explain">${esc(q.explain)}</div>
-      <p class="saved-note">Saved — your first try is what counts.</p>
-      <button id="solo-next" style="width:100%;margin-top:8px">${solo.q + 1 < L.questions.length ? "Next question ▶" : "See my stars"}</button>`;
-  }
-  html += `</div>`;
-  body.innerHTML = html;
-  const back = $("q-back");
-  if (back) back.addEventListener("click", () => {
-    if (solo.q > 0) { solo.q--; renderSoloQ(); }
-    else { solo.step = "teach"; solo.panel = soloPanels().length - 1; renderSolo(); }
+  const foot = p.type === "choice" ? "" :
+    (pz.revealed
+      ? `<div class="puzzle-ans">${esc(p.type === "bees" ? `There are ${p.n} bees!` : p.a)}</div>`
+      : `<button class="secondary" id="pz-show">Show answer</button>`);
+  box.innerHTML = `<div class="puzzle">
+      <div><span class="puzzle-tag">WHILE YOU WAIT — A BUZZY PUZZLE</span></div>
+      <p class="puzzle-q">${esc(p.q)}</p>
+      ${inner}
+      <div class="puzzle-foot">${foot}<button id="pz-next">Next puzzle ▶</button></div>
+    </div>`;
+  const showBtn = box.querySelector("#pz-show");
+  if (showBtn) showBtn.addEventListener("click", () => { pz.revealed = true; mountPuzzle(box); });
+  box.querySelector("#pz-next").addEventListener("click", () => {
+    pz.i = (pz.i + 1) % PUZZLES.length;
+    pz.revealed = false; pz.solved = false; pz.wrong = [];
+    mountPuzzle(box);
   });
-  document.querySelectorAll("[data-opt]").forEach(b =>
-    b.addEventListener("click", () => soloAnswer(parseInt(b.getAttribute("data-opt"), 10))));
-  const next = $("solo-next");
-  if (next) next.addEventListener("click", () => {
-    solo.q++;
-    if (solo.q >= L.questions.length) solo.step = "done";
-    renderSolo();
-  });
-}
-function soloAnswer(i) {
-  const q = solo.lesson.questions[solo.q], rec = solo.records[solo.q];
-  if (rec.done || rec.wrong.includes(i)) return;
-  rec.a++;
-  if (i === q.answer) {
-    rec.done = true;
-    rec.first = rec.a === 1;
-    playCorrect();
-    if (rec.first) celebratePopup("First try!", "Buzzy does a happy loop-the-loop — you got it right away!");
-    renderSoloQ();
-  } else {
-    rec.wrong.push(i);
-    playWrong();
-    renderSoloQ();
-    const msg = $("solo-msg");
-    if (msg) msg.innerHTML = `<p class="err">Not quite — try again!</p>`;
-  }
+  box.querySelectorAll("[data-pz]").forEach(b =>
+    b.addEventListener("click", () => {
+      if (pz.solved) return;
+      const ix = parseInt(b.getAttribute("data-pz"), 10);
+      if (ix === p.answer) { pz.solved = true; playCorrect(); }
+      else { if (!pz.wrong.includes(ix)) pz.wrong.push(ix); playWrong(); }
+      mountPuzzle(box);
+    }));
 }
 
 /* ---------- live class ---------- */
-$("btn-join").addEventListener("click", async () => {
+async function doJoin() {
+  const btn = $("btn-join");
+  if (btn.disabled) return;
   const code = $("join-code").value.trim().toUpperCase();
   const name = $("join-name").value.trim();
   $("join-err").textContent = "";
+  btn.disabled = true;
+  btn.textContent = "Joining…";
   try {
     const data = await api("/api/student/join", {
       method: "POST", headers: {"Content-Type": "application/json"},
@@ -541,14 +501,20 @@ $("btn-join").addEventListener("click", async () => {
     });
     classState = { code: data.code, studentId: data.student_id, lastKey: "",
                    opener: { step: 0, picks: [], done: false }, panel: 0,
-                   factShown: false, celebShown: false, lastState: null };
+                   factShown: false, celebShown: false, lastState: null, puzzle: null };
     show("view-class");
     pollClass();
     classState.timer = setInterval(pollClass, 2000);
   } catch (e) {
     $("join-err").textContent = e.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Join class";
   }
-});
+}
+$("btn-join").addEventListener("click", doJoin);
+["join-name", "join-code"].forEach(id =>
+  $(id).addEventListener("keydown", e => { if (e.key === "Enter") doJoin(); }));
 
 async function pollClass() {
   if (!classState) return;
@@ -574,7 +540,9 @@ async function pollClass() {
 function renderClass(s) {
   const body = $("class-body");
   if (s.phase === "lobby") {
-    body.innerHTML = `<div class="waiting">${beeSVG("bee-lg")}<div>You are in!<br>Waiting for your teacher…</div></div>`;
+    body.innerHTML = `<div class="wait-head">${beeSVG("bee-sm")}<div>You are in!<br>Waiting for your teacher…</div></div>
+      <div id="wait-puzzle"></div>`;
+    mountPuzzle($("wait-puzzle"));
     return;
   }
   if (s.phase === "teach") {
@@ -600,9 +568,11 @@ function renderClass(s) {
     const q = s.question;
     let html = questionHead(q.index, s.total_questions, listenTextFor(q), null);
     if (q.my_done) {
-      html += `<div class="waiting"><div>Great job — you answered this one!<br>Waiting for your teacher…</div></div>
-        <div class="feedback"><div class="explain">${esc(q.explain)}</div></div>`;
+      html += `<div class="wait-head"><div>Great job — you answered this one!<br>Waiting for your teacher…</div></div>
+        <div class="feedback"><div class="explain">${esc(q.explain)}</div></div>
+        <div id="wait-puzzle"></div>`;
       body.innerHTML = html;
+      mountPuzzle($("wait-puzzle"));
       return;
     }
     html += `<p class="big-q">${esc(q.q)}</p>`;
@@ -659,11 +629,8 @@ async function classAnswer(qIndex, choice, btn) {
 
 /* ---------- view switching ---------- */
 function show(id) {
-  ["view-home", "view-class", "view-solo"].forEach(v => $(v).classList.toggle("hidden", v !== id));
+  ["view-home", "view-class"].forEach(v => $(v).classList.toggle("hidden", v !== id));
 }
-$("btn-solo-home").addEventListener("click", () => { show("view-home"); loadLessons(); });
-
-loadLessons();
 </script>
 </body>
 </html>
