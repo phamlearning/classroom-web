@@ -6,11 +6,13 @@
 <title>Teacher Console — Pham Learning Online Classroom</title>
 <style>
   * { box-sizing: border-box; }
+  html { height: 100%; }
   body { margin:0; font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
-         background:#fdf6ec; color:#233044; }
-  header { background:#1d4e89; color:#fff; padding:14px 16px; display:flex;
+         background:#fdf6ec; color:#233044;
+         height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
+  header { flex:0 0 auto; background:#1d4e89; color:#fff; padding:10px 16px; display:flex;
            align-items:center; gap:14px; }
-  .bee { width:54px; height:auto; flex:0 0 auto; animation:buzz 3s ease-in-out infinite; }
+  .bee { width:48px; height:auto; flex:0 0 auto; animation:buzz 3s ease-in-out infinite; }
   @keyframes buzz {
     0%,100% { transform:translateY(0) rotate(-3deg); }
     50% { transform:translateY(-5px) rotate(3deg); }
@@ -18,9 +20,14 @@
   @media (prefers-reduced-motion: reduce) { .bee { animation:none; } }
   header h1 { font-size:20px; margin:0; }
   header p { margin:2px 0 0; font-size:13px; opacity:.9; }
-  main { max-width:680px; margin:0 auto; padding:16px; }
-  .card { background:#fff; border-radius:16px; padding:18px; margin-bottom:16px;
-          box-shadow:0 2px 8px rgba(35,48,68,.12); }
+  main { flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto;
+         padding:12px; display:flex; flex-direction:column; }
+  section { display:flex; flex-direction:column; min-height:0; }
+  section.scrollable { overflow-y:auto; }
+  .card { background:#fff; border-radius:16px; padding:16px; margin-bottom:12px;
+          box-shadow:0 2px 8px rgba(35,48,68,.12); flex:0 0 auto; }
+  .card.board-card { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
+  .board-scroll { overflow-y:auto; min-height:0; }
   h2 { margin:0 0 10px; font-size:19px; }
   label { font-weight:bold; display:block; margin:10px 0 4px; }
   input[type=text], input[type=password], select { width:100%; font-size:18px;
@@ -31,16 +38,25 @@
   button.secondary { background:#1d4e89; color:#fff; }
   button.danger { background:#c0392b; color:#fff; }
   button:disabled { opacity:.45; cursor:default; }
-  .bigcode { font-size:64px; font-weight:bold; letter-spacing:10px; text-align:center;
-          background:#eef4fb; border-radius:14px; padding:14px; margin:10px 0; }
+  .bigcode { font-size:44px; font-weight:bold; letter-spacing:10px; text-align:center;
+          background:#eef4fb; border-radius:14px; padding:8px; margin:8px 0; }
   table { width:100%; border-collapse:collapse; font-size:16px; }
   th, td { padding:9px 6px; border-bottom:1px solid #e3e9f2; text-align:left; }
   th { color:#1d4e89; }
   td.num, th.num { text-align:center; }
   .err { color:#c0392b; font-weight:bold; min-height:20px; }
-  .hidden { display:none; }
+  .hidden { display:none !important; }
   .meta { color:#5a6b82; font-size:14px; }
   .phase { font-weight:bold; color:#1d4e89; }
+  .btn-row { display:flex; gap:10px; }
+  .btn-row button { flex:1; }
+  /* Say / Ask prompt card (teacher only) */
+  .sayask { background:#fff8e1; border:2px solid #ffb703; }
+  .sayask h2 { color:#1d4e89; }
+  .sayask ul { margin:6px 0 0; padding-left:20px; }
+  .sayask li { font-size:17px; line-height:1.45; margin:6px 0; }
+  .sayask .lbl { font-weight:bold; color:#1d4e89; font-size:14px;
+          text-transform:uppercase; letter-spacing:.4px; }
 </style>
 </head>
 <body>
@@ -71,7 +87,7 @@
 <main>
 
   <!-- LOGIN -->
-  <section id="view-login">
+  <section id="view-login" class="scrollable">
     <div class="card">
       <h2>Teacher sign-in</h2>
       <label for="pin">PIN</label>
@@ -82,7 +98,7 @@
   </section>
 
   <!-- SETUP -->
-  <section id="view-setup" class="hidden">
+  <section id="view-setup" class="hidden scrollable">
     <div class="card">
       <h2>Start a new class</h2>
       <label for="lesson-pick">Lesson</label>
@@ -102,13 +118,20 @@
       <div class="bigcode" id="live-code">----</div>
       <p>Status: <span class="phase" id="live-phase"></span></p>
       <button id="btn-show-lesson" class="secondary">1. Open the lesson (Buzzy's questions first)</button>
-      <button id="btn-release">2. Release question 1</button>
+      <div class="btn-row">
+        <button id="btn-back" class="secondary" disabled>◀ Previous question</button>
+        <button id="btn-release">2. Release question 1</button>
+      </div>
       <button id="btn-end" class="danger">End class</button>
     </div>
-    <div class="card">
+    <div class="card sayask hidden" id="sayask-card">
+      <h2>Say / Ask — push their thinking</h2>
+      <div id="sayask"></div>
+    </div>
+    <div class="card board-card">
       <h2>Class board</h2>
       <p class="meta">Buzzy's opening predictions are just for fun — they are never scored and do not appear on this board.</p>
-      <div id="board"><p class="meta">No students yet.</p></div>
+      <div class="board-scroll" id="board"><p class="meta">No students yet.</p></div>
     </div>
   </section>
 
@@ -199,6 +222,7 @@ async function control(action) {
 }
 $("btn-show-lesson").addEventListener("click", () => control("show_lesson"));
 $("btn-release").addEventListener("click", () => control("release"));
+$("btn-back").addEventListener("click", () => control("back"));
 $("btn-end").addEventListener("click", () => {
   if (confirm("End this class? The code will stop working.")) control("end");
 });
@@ -218,6 +242,31 @@ async function pollBoard() {
   }[b.phase];
   $("live-phase").textContent = phaseText;
   $("btn-show-lesson").disabled = b.phase !== "lobby";
+  const back = $("btn-back");
+  if (b.phase === "question" && b.current_q > 0) {
+    back.disabled = false; back.textContent = `◀ Back to question ${b.current_q}`;
+  } else if (b.phase === "done") {
+    back.disabled = false; back.textContent = `◀ Back to question ${b.total_questions}`;
+  } else { back.disabled = true; back.textContent = "◀ Previous question"; }
+  // Say / Ask prompts for the current step (teacher only — these are
+  // never sent to student clients).
+  const sa = b.say_ask || [];
+  if (sa.length) {
+    $("sayask-card").classList.remove("hidden");
+    let html = "", lastLabel = null;
+    for (const it of sa) {
+      if (it.label !== lastLabel) {
+        if (lastLabel !== null) html += "</ul>";
+        html += `<div class="lbl">${esc(it.label)}</div><ul>`;
+        lastLabel = it.label;
+      }
+      html += `<li>${esc(it.text)}</li>`;
+    }
+    $("sayask").innerHTML = html + "</ul>";
+  } else {
+    $("sayask-card").classList.add("hidden");
+    $("sayask").innerHTML = "";
+  }
   const rel = $("btn-release");
   if (b.phase === "teach") { rel.disabled = false; rel.textContent = "2. Release question 1"; }
   else if (b.phase === "question" && b.current_q < b.total_questions - 1) {
