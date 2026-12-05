@@ -6,75 +6,123 @@
 <title>Pham Learning Online Classroom</title>
 <style>
   * { box-sizing: border-box; }
+  html { height: 100%; }
   body { margin:0; font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
-         background:#fdf6ec; color:#233044; }
-  header { background:#1d4e89; color:#fff; padding:14px 16px; display:flex;
-           align-items:center; gap:14px; }
-  .bee { width:64px; height:auto; flex:0 0 auto; animation:buzz 3s ease-in-out infinite; }
-  .bee-sm { width:44px; height:auto; animation:buzz 3s ease-in-out infinite; }
-  .bee-lg { width:96px; height:auto; animation:buzz 2.4s ease-in-out infinite; }
+         background:#fdf6ec; color:#233044;
+         height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
+  header { flex:0 0 auto; background:#1d4e89; color:#fff; padding:8px 14px;
+           display:flex; align-items:center; gap:12px; }
+  .bee { width:46px; height:auto; flex:0 0 auto; animation:buzz 3s ease-in-out infinite; }
+  .bee-sm { width:38px; height:auto; animation:buzz 3s ease-in-out infinite; }
+  .bee-lg { width:84px; height:auto; animation:buzz 2.4s ease-in-out infinite; }
   @keyframes buzz {
     0%,100% { transform:translateY(0) rotate(-3deg); }
-    50% { transform:translateY(-6px) rotate(3deg); }
+    50% { transform:translateY(-5px) rotate(3deg); }
   }
   @media (prefers-reduced-motion: reduce) {
     .bee, .bee-sm, .bee-lg { animation:none; }
   }
-  header h1 { font-size:20px; margin:0; }
-  header p { margin:2px 0 0; font-size:13px; opacity:.9; }
-  main { max-width:640px; margin:0 auto; padding:16px; }
-  .card { background:#fff; border-radius:16px; padding:18px; margin-bottom:16px;
-          box-shadow:0 2px 8px rgba(35,48,68,.12); }
-  h2 { margin:0 0 10px; font-size:19px; }
-  label { font-weight:bold; display:block; margin:10px 0 4px; }
-  input[type=text] { width:100%; font-size:20px; padding:12px; border:2px solid #b8c6d8;
-          border-radius:10px; text-transform:none; }
+  header h1 { font-size:19px; margin:0; }
+  header p { margin:1px 0 0; font-size:12px; opacity:.9; }
+  main { flex:1 1 auto; min-height:0; width:100%; max-width:760px; margin:0 auto;
+         padding:10px; display:flex; }
+  section.view { flex:1 1 auto; min-height:0; width:100%; display:flex;
+         flex-direction:column; gap:10px; }
+  .card { background:#fff; border-radius:16px; padding:14px;
+          box-shadow:0 2px 8px rgba(35,48,68,.12);
+          display:flex; flex-direction:column; min-height:0; }
+  .card.grow { flex:1 1 auto; }
+  .scroll { overflow-y:auto; min-height:0; }
+  h2 { margin:0 0 8px; font-size:19px; }
+  label { font-weight:bold; display:block; margin:8px 0 4px; font-size:16px; }
+  input[type=text] { width:100%; font-size:20px; padding:11px; border:2px solid #b8c6d8;
+          border-radius:10px; }
   input.code { text-transform:uppercase; letter-spacing:4px; font-weight:bold; }
   button { background:#ffb703; color:#233044; border:none; border-radius:12px;
-          font-size:18px; font-weight:bold; padding:14px 18px; cursor:pointer;
-          width:100%; margin-top:12px; min-height:54px; }
+          font-size:18px; font-weight:bold; padding:12px 16px; cursor:pointer;
+          min-height:54px; }
   button:active { transform:scale(.98); }
+  button:disabled { opacity:.45; cursor:default; }
   button.secondary { background:#1d4e89; color:#fff; }
-  button.option { background:#eef4fb; border:2px solid #1d4e89; text-align:left;
-          font-weight:normal; }
-  button.option.picked { background:#fff3cd; border-color:#ffb703; }
-  button.option.picked-wrong { background:#fde2e2; border-color:#c0392b; }
-  button.option.picked-right { background:#dff5df; border-color:#2e7d32; }
   .lesson-btn { background:#fff; border:2px solid #1d4e89; color:#233044;
-          text-align:left; font-weight:bold; }
+          text-align:left; font-weight:bold; width:100%; margin-top:10px; }
   .lesson-btn small { display:block; font-weight:normal; color:#5a6b82; margin-top:2px; }
-  .group-title { font-size:15px; color:#1d4e89; margin:16px 0 4px; font-weight:bold;
+  .group-title { font-size:14px; color:#1d4e89; margin:14px 0 2px; font-weight:bold;
           text-transform:uppercase; letter-spacing:.5px; }
-  .passage { background:#fff8e1; border-left:6px solid #ffb703; padding:12px 14px;
-          border-radius:8px; font-size:19px; line-height:1.55; }
-  .teach { font-size:17px; line-height:1.55; }
-  .example { background:#eef4fb; border-radius:10px; padding:12px 14px; font-size:16px;
-          line-height:1.5; }
-  .big-q { font-size:21px; font-weight:bold; line-height:1.4; }
-  .explain { background:#dff5df; border-radius:10px; padding:12px 14px; margin-top:12px;
-          font-size:16px; line-height:1.5; }
-  .waiting { text-align:center; font-size:20px; padding:24px 8px; line-height:1.5; }
-  .stars { font-size:26px; letter-spacing:6px; color:#ffb703; text-align:center; }
-  .star-off { color:#d8dee7; }
   .err { color:#c0392b; font-weight:bold; min-height:20px; }
-  .hidden { display:none; }
-  .zoom-btn { display:block; text-align:center; background:#2d8cff; color:#fff;
-          text-decoration:none; font-weight:bold; font-size:18px; padding:14px;
-          border-radius:12px; margin-top:12px; }
+  .hidden { display:none !important; }
   .meta { color:#5a6b82; font-size:14px; }
-  /* Buzzy opener + graphics + pop-ups */
-  .opener-head { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
-  .bubble { background:#fff8e1; border:2px solid #ffb703; border-radius:14px;
-          padding:10px 14px; font-weight:bold; font-size:17px; position:relative; }
-  .bubble:after { content:""; position:absolute; left:-10px; top:50%; margin-top:-7px;
-          border:7px solid transparent; border-right-color:#ffb703; }
-  .reply { background:#fff8e1; border-radius:10px; padding:12px 14px; margin-top:12px;
-          font-size:16px; line-height:1.5; }
-  .connect { background:#fdf0e2; border-left:6px solid #e67e22; border-radius:8px;
-          padding:12px 14px; font-size:16px; line-height:1.5; margin-bottom:12px; }
+  .zoom-btn { display:block; text-align:center; background:#2d8cff; color:#fff;
+          text-decoration:none; font-weight:bold; font-size:17px; padding:12px;
+          border-radius:12px; margin:8px 0; }
+  /* one-screen question layout */
+  .qtop { display:flex; align-items:center; gap:10px; flex:0 0 auto; }
+  .qtop .meta { font-size:15px; font-weight:bold; color:#1d4e89; }
+  .qtop .spacer { flex:1; }
+  .back-btn { width:auto; min-height:44px; padding:8px 14px; font-size:16px; margin:0; }
+  .big-q { font-size:clamp(22px, 4.4dvh, 33px); font-weight:bold; line-height:1.3;
+          margin:8px 0; flex:0 0 auto; }
+  .q-graphic { text-align:center; flex:0 1 auto; min-height:0; }
+  .q-graphic svg { max-height:23dvh; max-width:100%; height:auto; }
+  .opts { display:grid; grid-template-columns:1fr 1fr; gap:10px;
+          flex:1 1 auto; min-height:0; margin-top:8px; }
+  .opts button { background:#eef4fb; border:3px solid #1d4e89; text-align:left;
+          font-weight:bold; font-size:clamp(18px, 3.4dvh, 26px); line-height:1.25;
+          padding:12px 14px; min-height:0; height:100%; display:flex; align-items:center; }
+  .opts button.picked { background:#fff3cd; border-color:#ffb703; }
+  .opts button.picked-wrong { background:#fde2e2; border-color:#c0392b; }
+  .opts button.picked-right { background:#dff5df; border-color:#2e7d32; }
+  .feedback { flex:0 0 auto; margin-top:10px; }
+  .explain { background:#dff5df; border-radius:10px; padding:10px 14px;
+          font-size:clamp(15px, 2.6dvh, 19px); line-height:1.45; max-height:24dvh;
+          overflow-y:auto; }
+  .saved-note { font-size:14px; color:#5a6b82; margin:6px 0 0; }
+  /* Listen button */
+  .listen { width:auto; min-height:44px; padding:8px 14px; font-size:16px; margin:0;
+          display:inline-flex; align-items:center; gap:7px;
+          background:#1d4e89; color:#fff; flex:0 0 auto; }
+  /* teach step panels */
+  .panel { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
+  .panel-inner { flex:1 1 auto; min-height:0; display:flex; flex-direction:column;
+          justify-content:center; gap:10px; }
+  .panel-text { font-size:clamp(20px, 4.2dvh, 30px); line-height:1.45; margin:0; }
+  .panel-label { font-size:16px; font-weight:bold; color:#1d4e89; margin:0;
+          display:flex; align-items:center; gap:10px; }
+  .passage { background:#fff8e1; border-left:6px solid #ffb703; padding:12px 14px;
+          border-radius:8px; font-size:clamp(19px, 3.8dvh, 27px); line-height:1.5; }
+  .example { background:#eef4fb; border-radius:10px; padding:12px 14px;
+          font-size:clamp(17px, 3.2dvh, 23px); line-height:1.5; }
   .graphic { background:#fff; border:2px dashed #ffb703; border-radius:12px;
-          padding:10px; margin:14px 0; text-align:center; }
-  .graphic svg { max-width:100%; height:auto; }
+          padding:8px; text-align:center; }
+  .graphic svg { max-height:34dvh; max-width:100%; height:auto; }
+  .connect { background:#fdf0e2; border-left:6px solid #e67e22; border-radius:8px;
+          padding:12px 14px; font-size:clamp(18px, 3.4dvh, 25px); line-height:1.45; }
+  .stepnav { flex:0 0 auto; display:flex; align-items:center; gap:10px; margin-top:10px; }
+  .stepnav button { flex:1; margin:0; }
+  .step-count { font-weight:bold; color:#5a6b82; font-size:15px; flex:0 0 auto; }
+  /* opener */
+  .opener-head { display:flex; align-items:center; gap:12px; }
+  .bubble { background:#fff8e1; border:2px solid #ffb703; border-radius:14px;
+          padding:8px 14px; font-weight:bold; font-size:17px; }
+  .opener-opts { display:flex; flex-direction:column; gap:10px; margin-top:10px; }
+  .opener-opts button { background:#eef4fb; border:3px solid #1d4e89; text-align:left;
+          font-weight:bold; font-size:clamp(18px, 3.4dvh, 25px); }
+  .opener-opts button.picked { background:#fff3cd; border-color:#ffb703; }
+  .reply { background:#fff8e1; border-radius:10px; padding:10px 14px; margin-top:10px;
+          font-size:16px; line-height:1.45; }
+  /* waiting / done */
+  .waiting { text-align:center; font-size:clamp(19px, 3.6dvh, 25px); line-height:1.5;
+          flex:1; display:flex; flex-direction:column; align-items:center;
+          justify-content:center; gap:8px; }
+  .stars { font-size:30px; letter-spacing:6px; color:#ffb703; text-align:center; }
+  .star-off { color:#d8dee7; }
+  /* re-check the lesson while answering */
+  .recheck { flex:0 0 auto; margin-top:8px; }
+  .recheck summary { cursor:pointer; font-weight:bold; color:#1d4e89; font-size:15px; }
+  .recheck-body { max-height:30dvh; overflow-y:auto; font-size:15px; line-height:1.5;
+          background:#fbfcfe; border:1px solid #e3e9f2; border-radius:10px;
+          padding:10px 12px; margin-top:6px; }
+  /* pop-ups */
   .popup-overlay { position:fixed; inset:0; background:rgba(35,48,68,.45); z-index:60;
           display:flex; align-items:center; justify-content:center; padding:18px; }
   .popup { background:#fff; border-radius:18px; padding:22px; max-width:360px; width:100%;
@@ -83,6 +131,7 @@
   @keyframes pop { from { transform:scale(.8); opacity:0; } }
   .popup h3 { margin:8px 0 6px; font-size:21px; }
   .popup p { font-size:16px; line-height:1.5; margin:6px 0; }
+  .popup button { width:100%; margin-top:12px; }
   .fact-tag { display:inline-block; background:#1d4e89; color:#fff; font-weight:bold;
           border-radius:999px; padding:4px 14px; font-size:14px; letter-spacing:.5px; }
 </style>
@@ -115,7 +164,7 @@
 <main>
 
   <!-- HOME -->
-  <section id="view-home">
+  <section id="view-home" class="view">
     <div class="card">
       <h2>Join a class</h2>
       <label for="join-code">Class code</label>
@@ -125,29 +174,28 @@
       <div class="err" id="join-err"></div>
       <button id="btn-join">Join class</button>
     </div>
-    <div class="card">
+    <div class="card grow">
       <h2>Practice on your own</h2>
-      <p class="meta">Pick any lesson. No code needed.</p>
-      <div id="lesson-list"></div>
+      <div class="scroll" id="lesson-list"></div>
     </div>
   </section>
 
   <!-- CLASS -->
-  <section id="view-class" class="hidden">
-    <div class="card">
+  <section id="view-class" class="view hidden">
+    <div class="card grow">
       <h2 id="class-title">Class</h2>
       <p class="meta" id="class-meta"></p>
       <a id="class-zoom" class="zoom-btn hidden" target="_blank" rel="noopener">Open Zoom</a>
-      <div id="class-body"></div>
+      <div id="class-body" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>
     </div>
   </section>
 
   <!-- SOLO -->
-  <section id="view-solo" class="hidden">
-    <div class="card">
+  <section id="view-solo" class="view hidden">
+    <div class="card grow">
       <h2 id="solo-title"></h2>
-      <div id="solo-body"></div>
-      <button class="secondary" id="btn-solo-home">Back to lessons</button>
+      <div id="solo-body" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>
+      <button class="secondary" id="btn-solo-home" style="flex:0 0 auto;margin-top:10px">Back to lessons</button>
     </div>
   </section>
 
@@ -155,8 +203,8 @@
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-let classState = null;   // {code, studentId, timer, opener, factShown, celebShown, lastState}
-let solo = null;         // {lesson, step, q, firstTry, wrong, attempts, opener, factShown, celebShown}
+let classState = null;   // {code, studentId, timer, opener, panel, factShown, celebShown, lastState, lastKey}
+let solo = null;         // {lesson, step, panel, q, records, opener, factShown, celebShown}
 
 async function api(path, opts) {
   const r = await fetch(path, opts);
@@ -190,7 +238,52 @@ function beeSVG(cls) {
   </svg>`;
 }
 
-/* ---------- pop-ups (tap to dismiss, never block for long) ---------- */
+/* ---------- audio: Listen (speechSynthesis) + tones (WebAudio) ---------- */
+const SPEAKER = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 8.8a4.5 4.5 0 010 6.4M18.5 6a8 8 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const speakMap = {};
+let speakSeq = 0;
+function speakBtn(text) {
+  const id = "sp" + (++speakSeq);
+  speakMap[id] = String(text);
+  return `<button type="button" class="listen" data-sp="${id}">${SPEAKER}<span>Listen</span></button>`;
+}
+function speak(text) {
+  try {
+    if (!("speechSynthesis" in window) || !text) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text).replace(/\s+/g, " "));
+    u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+  } catch (e) { /* no speech on this device — carry on silently */ }
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest ? e.target.closest("[data-sp]") : null;
+  if (b) speak(speakMap[b.getAttribute("data-sp")] || "");
+});
+let actx = null;
+function tone(freq, delay, dur, type, vol) {
+  try {
+    if (!actx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      actx = new AC();
+    }
+    if (actx.state === "suspended") actx.resume();
+    const t = actx.currentTime + (delay || 0);
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || "sine";
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t + dur + 0.05);
+  } catch (e) { /* no audio on this device — carry on silently */ }
+}
+function playCorrect() { tone(659.25, 0, 0.16); tone(987.77, 0.1, 0.26); }
+function playWrong() { tone(196, 0, 0.22, "triangle", 0.07); }
+
+/* ---------- pop-ups (tap to dismiss) ---------- */
 function showPopup(inner) {
   closePopup();
   const ov = document.createElement("div");
@@ -220,13 +313,13 @@ function mountOpener(box, opener, store, onDone) {
   if (!opener || !opener.length || store.step >= opener.length) { onDone(); return; }
   const item = opener[store.step];
   box.innerHTML =
-    `<div class="opener-head">${beeSVG("bee-sm")}
-       <div class="bubble">Think about it!</div></div>
-     <p class="meta">Buzzy's question ${store.step + 1} of ${opener.length} — there are no wrong guesses here!</p>
-     <p class="big-q">${esc(item.q)}</p>
-     <div>${item.choices.map((c, i) =>
-       `<button class="option" data-pick="${i}">${esc(c)}</button>`).join("")}</div>
-     <div class="opener-reply"></div>`;
+    `<div class="panel-inner">
+       <div class="opener-head">${beeSVG("bee-sm")}<div class="bubble">Think about it!</div></div>
+       <p class="big-q">${esc(item.q)}</p>
+       <div class="opener-opts">${item.choices.map((c, i) =>
+         `<button data-pick="${i}">${esc(c)}</button>`).join("")}</div>
+       <div class="opener-reply"></div>
+     </div>`;
   box.querySelectorAll("[data-pick]").forEach(b =>
     b.addEventListener("click", () => {
       const pick = item.choices[parseInt(b.getAttribute("data-pick"), 10)];
@@ -238,7 +331,7 @@ function mountOpener(box, opener, store, onDone) {
       const last = store.step + 1 >= opener.length;
       box.querySelector(".opener-reply").innerHTML =
         `<div class="reply"><b>Buzzy:</b> ${esc(item.reply)}</div>
-         <button class="opener-next">${last ? "Let's learn!" : "Next question"}</button>`;
+         <button class="opener-next" style="width:100%;margin-top:10px">${last ? "Let's learn!" : "Next question"}</button>`;
       box.querySelector(".opener-next").addEventListener("click", () => {
         store.step++;
         if (store.step >= opener.length) onDone();
@@ -246,16 +339,75 @@ function mountOpener(box, opener, store, onDone) {
       });
     }));
 }
-function connectHTML(picks) {
-  if (!picks || !picks.length) return "";
-  const parts = picks.map(p => `“${esc(p)}”`).join(" and ");
-  return `<div class="connect">You guessed ${parts} — now here's what really happens…</div>`;
+
+/* ---------- teach content as one-screen step panels ---------- */
+function splitSentences(text) {
+  return String(text).split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
 }
-function teachHTML(s, picks) {
-  return connectHTML(picks) +
-    (s.passage ? `<p class="meta"><b>Read the passage:</b></p><div class="passage">${esc(s.passage)}</div>` : "") +
-    `<p class="teach">${esc(s.teach)}</p><div class="example">${esc(s.example)}</div>` +
-    (s.graphic ? `<div class="graphic">${s.graphic}</div>` : "");
+function buildPanels(s, picks) {
+  const panels = [];
+  if (picks && picks.length) panels.push({kind: "connect"});
+  if (s.passage) panels.push({kind: "passage", text: s.passage});
+  splitSentences(s.teach).forEach(t => panels.push({kind: "teach", text: t}));
+  if (s.graphic) panels.push({kind: "graphic", graphic: s.graphic});
+  panels.push({kind: "example", text: s.example});
+  return panels;
+}
+function panelHTML(p, picks) {
+  if (p.kind === "connect") {
+    const parts = picks.map(x => `“${esc(x)}”`).join(" and ");
+    return `<div class="panel-inner"><div class="connect">You guessed ${parts} — now here's what really happens…</div></div>`;
+  }
+  if (p.kind === "passage") {
+    return `<div class="panel-inner">
+      <p class="panel-label">Read the passage ${speakBtn(p.text)}</p>
+      <div class="passage">${esc(p.text)}</div></div>`;
+  }
+  if (p.kind === "graphic") {
+    return `<div class="panel-inner"><div class="graphic">${p.graphic}</div></div>`;
+  }
+  if (p.kind === "example") {
+    return `<div class="panel-inner">
+      <p class="panel-label">Example ${speakBtn(p.text)}</p>
+      <div class="example">${esc(p.text)}</div></div>`;
+  }
+  return `<div class="panel-inner">
+    <p class="panel-text">${esc(p.text)}</p>
+    <div>${speakBtn(p.text)}</div></div>`;
+}
+/* Renders one panel + Back/Next nav into box. opts: {picks, lastHTML}
+   lastHTML replaces the Next button on the final panel. */
+function renderPanel(box, panels, store, picks, lastHTML, onNav) {
+  const last = store.panel >= panels.length - 1;
+  box.innerHTML = `<div class="panel">${panelHTML(panels[store.panel], picks)}</div>
+    <div class="stepnav">
+      <button class="secondary" data-nav="back" ${store.panel === 0 ? "disabled" : ""}>◀ Back</button>
+      <span class="step-count">${store.panel + 1} / ${panels.length}</span>
+      ${last ? (lastHTML || "") : `<button data-nav="next">Next ▶</button>`}
+    </div>`;
+  const back = box.querySelector('[data-nav="back"]');
+  if (back) back.addEventListener("click", () => { if (store.panel > 0) { store.panel--; onNav(); } });
+  const next = box.querySelector('[data-nav="next"]');
+  if (next) next.addEventListener("click", () => { store.panel++; onNav(); });
+}
+function recheckHTML(s) {
+  return `<details class="recheck"><summary>See the lesson again</summary>
+    <div class="recheck-body">
+      ${s.passage ? `<p><b>Passage:</b> ${esc(s.passage)}</p>` : ""}
+      <p><b>Lesson:</b> ${esc(s.teach)}</p>
+      <p><b>Example:</b> ${esc(s.example)}</p>
+    </div></details>`;
+}
+function questionHead(index, total, listenText, backFn) {
+  return `<div class="qtop">
+    ${backFn ? `<button class="secondary back-btn" id="q-back">◀ Back</button>` : ""}
+    <span class="meta">Question ${index + 1} of ${total}</span>
+    <span class="spacer"></span>
+    ${speakBtn(listenText)}
+  </div>`;
+}
+function listenTextFor(q) {
+  return q.q + " " + q.options.map((o, i) => `Option ${i + 1}: ${o}.`).join(" ");
 }
 
 /* ---------- lesson list (solo) ---------- */
@@ -269,7 +421,8 @@ async function loadLessons() {
     for (const l of groups[g]) {
       const stars = parseInt(localStorage.getItem("stars:" + l.id) || "0", 10);
       const starStr = "★".repeat(stars) + "☆".repeat(Math.max(0, 3 - stars));
-      const sub = [l.codes, l.words && l.words.length ? "Words: " + l.words.join(", ") : ""].filter(Boolean).join(" · ");
+      const sub = [l.codes, l.words && l.words.length ? "Words: " + l.words.join(", ") : "",
+                   l.num_questions + " questions"].filter(Boolean).join(" · ");
       html += `<button class="lesson-btn" data-solo="${esc(l.id)}">${esc(l.title)}<small>${esc(sub)} &nbsp; ${starStr}</small></button>`;
     }
   }
@@ -278,81 +431,101 @@ async function loadLessons() {
     b.addEventListener("click", () => startSolo(b.getAttribute("data-solo"))));
 }
 
-/* ---------- solo practice ---------- */
+/* ---------- solo practice (first recorded result per question stands) ---------- */
 async function startSolo(lessonId) {
   const data = await api("/api/lesson/" + lessonId);
-  solo = { lesson: data.lesson, step: data.lesson.opener ? "opener" : "teach",
-           q: 0, firstTry: 0, wrong: 0, attempts: 0,
+  const L = data.lesson;
+  solo = { lesson: L, step: L.opener ? "opener" : "teach", panel: 0, q: 0,
+           records: L.questions.map(() => ({a: 0, first: false, done: false, wrong: []})),
            opener: { step: 0, picks: [] }, factShown: false, celebShown: false };
   show("view-solo");
-  $("solo-title").textContent = data.lesson.title;
+  $("solo-title").textContent = L.title;
   renderSolo();
 }
+function soloPanels() { return buildPanels(solo.lesson, solo.opener.picks); }
 function renderSolo() {
   const L = solo.lesson, body = $("solo-body");
   if (solo.step === "opener") {
-    body.innerHTML = `<p class="teach">Before we learn, Buzzy wants to hear what <b>you</b> think!</p>
-      <div id="opener-box"></div>`;
-    mountOpener($("opener-box"), L.opener, solo.opener, () => { solo.step = "teach"; renderSolo(); });
+    body.innerHTML = `<p class="panel-label">First — what do <b>you</b> think?</p><div id="opener-box" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>`;
+    mountOpener($("opener-box"), L.opener, solo.opener, () => { solo.step = "teach"; solo.panel = 0; renderSolo(); });
     return;
   }
   if (solo.step === "teach") {
-    body.innerHTML = teachHTML(L, solo.opener.picks) +
-      `<button id="solo-start">Start the questions</button>`;
-    $("solo-start").addEventListener("click", () => {
-      solo.step = "q";
+    const lastHTML = `<button id="solo-start">Start the questions</button>`;
+    renderPanel(body, soloPanels(), solo, solo.opener.picks, lastHTML, renderSolo);
+    const start = $("solo-start");
+    if (start) start.addEventListener("click", () => {
+      solo.step = "q"; solo.q = 0;
       renderSolo();
       if (L.fact && !solo.factShown) { solo.factShown = true; factPopup(L.fact); }
     });
     return;
   }
-  if (solo.step === "q") {
-    const q = L.questions[solo.q];
-    body.innerHTML =
-      `<p class="meta">Question ${solo.q + 1} of ${L.questions.length}</p>
-       <p class="big-q">${esc(q.q)}</p>
-       <div id="solo-opts">${q.options.map((o, i) =>
-         `<button class="option" data-opt="${i}">${esc(o)}</button>`).join("")}</div>
-       <div id="solo-msg"></div>`;
-    document.querySelectorAll("[data-opt]").forEach(b =>
-      b.addEventListener("click", () => soloAnswer(parseInt(b.getAttribute("data-opt"), 10), b)));
-    return;
-  }
+  if (solo.step === "q") { renderSoloQ(); return; }
   // done
   const total = L.questions.length;
-  const stars = solo.firstTry === total ? 3 : solo.firstTry >= total - 1 ? 2 : solo.firstTry >= 1 ? 1 : 0;
+  const firstTry = solo.records.filter(r => r.first).length;
+  const stars = firstTry === total ? 3 : firstTry >= total - 2 ? 2 : firstTry >= 1 ? 1 : 0;
   const prev = parseInt(localStorage.getItem("stars:" + L.id) || "0", 10);
   if (stars > prev) localStorage.setItem("stars:" + L.id, String(stars));
   body.innerHTML =
-    `<div class="stars">${"★".repeat(stars)}<span class="star-off">${"★".repeat(3 - stars)}</span></div>
-     <p class="waiting">Great work! You got ${solo.firstTry} of ${total} right on the first try.</p>`;
+    `<div class="waiting"><div class="stars">${"★".repeat(stars)}<span class="star-off">${"★".repeat(3 - stars)}</span></div>
+     <div>Great work!<br>You got ${firstTry} of ${total} right on the first try.</div></div>`;
   if (!solo.celebShown) {
     solo.celebShown = true;
     celebratePopup("You did it!", `Buzzy is so proud of you — you finished “${L.title}”!`, stars);
   }
 }
-function soloAnswer(i, btn) {
-  const q = solo.lesson.questions[solo.q];
-  solo.attempts++;
+function renderSoloQ() {
+  const L = solo.lesson, body = $("solo-body");
+  const q = L.questions[solo.q], rec = solo.records[solo.q];
+  let html = questionHead(solo.q, L.questions.length, listenTextFor(q), true);
+  html += `<p class="big-q">${esc(q.q)}</p>`;
+  if (q.graphic) html += `<div class="q-graphic">${q.graphic}</div>`;
+  html += `<div class="opts">` + q.options.map((o, i) => {
+    let cls = "";
+    if (rec.done && i === q.answer) cls = "picked-right";
+    else if (rec.wrong.includes(i)) cls = "picked-wrong";
+    const dis = rec.done || rec.wrong.includes(i) ? "disabled" : "";
+    return `<button data-opt="${i}" class="${cls}" ${dis}>${esc(o)}</button>`;
+  }).join("") + `</div><div class="feedback" id="solo-msg">`;
+  if (rec.done) {
+    html += `<div class="explain">${esc(q.explain)}</div>
+      <p class="saved-note">Saved — your first try is what counts.</p>
+      <button id="solo-next" style="width:100%;margin-top:8px">${solo.q + 1 < L.questions.length ? "Next question ▶" : "See my stars"}</button>`;
+  }
+  html += `</div>`;
+  body.innerHTML = html;
+  const back = $("q-back");
+  if (back) back.addEventListener("click", () => {
+    if (solo.q > 0) { solo.q--; renderSoloQ(); }
+    else { solo.step = "teach"; solo.panel = soloPanels().length - 1; renderSolo(); }
+  });
+  document.querySelectorAll("[data-opt]").forEach(b =>
+    b.addEventListener("click", () => soloAnswer(parseInt(b.getAttribute("data-opt"), 10))));
+  const next = $("solo-next");
+  if (next) next.addEventListener("click", () => {
+    solo.q++;
+    if (solo.q >= L.questions.length) solo.step = "done";
+    renderSolo();
+  });
+}
+function soloAnswer(i) {
+  const q = solo.lesson.questions[solo.q], rec = solo.records[solo.q];
+  if (rec.done || rec.wrong.includes(i)) return;
+  rec.a++;
   if (i === q.answer) {
-    btn.classList.add("picked-right");
-    const firstTry = solo.attempts === 1;
-    if (firstTry) solo.firstTry++;
-    $("solo-msg").innerHTML =
-      `<div class="explain">${esc(q.explain)}</div>
-       <button id="solo-next">${solo.q + 1 < solo.lesson.questions.length ? "Next question" : "See my stars"}</button>`;
-    document.querySelectorAll("[data-opt]").forEach(b => b.disabled = true);
-    $("solo-next").addEventListener("click", () => {
-      solo.q++; solo.attempts = 0;
-      if (solo.q >= solo.lesson.questions.length) solo.step = "done";
-      renderSolo();
-    });
-    if (firstTry) celebratePopup("First try!", "Buzzy does a happy loop-the-loop — you got it right away!");
+    rec.done = true;
+    rec.first = rec.a === 1;
+    playCorrect();
+    if (rec.first) celebratePopup("First try!", "Buzzy does a happy loop-the-loop — you got it right away!");
+    renderSoloQ();
   } else {
-    solo.wrong++;
-    btn.classList.add("picked-wrong");
-    btn.disabled = true;
-    $("solo-msg").innerHTML = `<p class="err">Not quite — try again!</p>`;
+    rec.wrong.push(i);
+    playWrong();
+    renderSoloQ();
+    const msg = $("solo-msg");
+    if (msg) msg.innerHTML = `<p class="err">Not quite — try again!</p>`;
   }
 }
 
@@ -367,7 +540,7 @@ $("btn-join").addEventListener("click", async () => {
       body: JSON.stringify({code, name})
     });
     classState = { code: data.code, studentId: data.student_id, lastKey: "",
-                   opener: { step: 0, picks: [], done: false },
+                   opener: { step: 0, picks: [], done: false }, panel: 0,
                    factShown: false, celebShown: false, lastState: null };
     show("view-class");
     pollClass();
@@ -384,7 +557,7 @@ async function pollClass() {
     s = await api(`/api/student/state?code=${classState.code}&student_id=${classState.studentId}`);
   } catch (e) {
     clearInterval(classState.timer);
-    $("class-body").innerHTML = `<div class="waiting">${beeSVG("bee-lg")}<br>This class has ended.<br>Thank you for learning with Buzzy!</div>`;
+    $("class-body").innerHTML = `<div class="waiting">${beeSVG("bee-lg")}<div>This class has ended.<br>Thank you for learning with Buzzy!</div></div>`;
     return;
   }
   classState.lastState = s;
@@ -394,46 +567,51 @@ async function pollClass() {
   const key = s.phase + ":" + s.current_q + ":" + (s.question ? s.question.my_done : "");
   if (key === classState.lastKey) return;
   classState.lastKey = key;
+  classState.panel = 0;
   renderClass(s);
 }
 
 function renderClass(s) {
   const body = $("class-body");
   if (s.phase === "lobby") {
-    body.innerHTML = `<div class="waiting">${beeSVG("bee-lg")}<br>You are in!<br>Waiting for your teacher to start the lesson…</div>`;
+    body.innerHTML = `<div class="waiting">${beeSVG("bee-lg")}<div>You are in!<br>Waiting for your teacher…</div></div>`;
     return;
   }
   if (s.phase === "teach") {
     if (s.opener && s.opener.length && !classState.opener.done) {
       body.innerHTML =
-        `<p class="teach">Before we learn, Buzzy wants to hear what <b>you</b> think! Tap your guesses while your teacher talks — guesses are never marked.</p>
-         <div id="opener-box"></div>`;
+        `<p class="panel-label">First — what do <b>you</b> think? Guesses are never marked.</p>
+         <div id="opener-box" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>`;
       mountOpener($("opener-box"), s.opener, classState.opener, () => {
         classState.opener.done = true;
+        classState.panel = 0;
         if (classState.lastState) renderClass(classState.lastState);
       });
       return;
     }
-    body.innerHTML = teachHTML(s, classState.opener.picks) +
-      `<p class="waiting">Listen to your teacher.<br>Questions are coming soon!</p>`;
+    const panels = buildPanels(s, classState.opener.picks);
+    const lastHTML = `<span class="meta" style="align-self:center">Listen to your teacher — questions are coming!</span>`;
+    renderPanel(body, panels, classState, classState.opener.picks, lastHTML,
+                () => renderClass(classState.lastState));
     return;
   }
   if (s.phase === "question") {
     if (s.fact && !classState.factShown) { classState.factShown = true; factPopup(s.fact); }
     const q = s.question;
-    const teach = teachHTML(s, classState.opener.picks);
+    let html = questionHead(q.index, s.total_questions, listenTextFor(q), null);
     if (q.my_done) {
-      body.innerHTML = teach +
-        `<div class="explain">${esc(q.explain)}</div>
-         <p class="waiting">Great job — waiting for your teacher…</p>`;
+      html += `<div class="waiting"><div>Great job — you answered this one!<br>Waiting for your teacher…</div></div>
+        <div class="feedback"><div class="explain">${esc(q.explain)}</div></div>`;
+      body.innerHTML = html;
       return;
     }
-    body.innerHTML = teach +
-      `<p class="meta">Question ${q.index + 1} of ${s.total_questions}</p>
-       <p class="big-q">${esc(q.q)}</p>
-       <div id="cls-opts">${q.options.map((o, i) =>
-         `<button class="option" data-opt="${i}">${esc(o)}</button>`).join("")}</div>
-       <div id="cls-msg">${q.my_attempts ? '<p class="err">Not quite — try again!</p>' : ""}</div>`;
+    html += `<p class="big-q">${esc(q.q)}</p>`;
+    if (q.graphic) html += `<div class="q-graphic">${q.graphic}</div>`;
+    html += `<div class="opts">${q.options.map((o, i) =>
+      `<button data-opt="${i}">${esc(o)}</button>`).join("")}</div>
+      <div class="feedback" id="cls-msg">${q.my_attempts ? '<p class="err">Not quite — try again!</p>' : ""}</div>
+      ${recheckHTML(s)}`;
+    body.innerHTML = html;
     document.querySelectorAll("[data-opt]").forEach(b =>
       b.addEventListener("click", () => classAnswer(q.index, parseInt(b.getAttribute("data-opt"), 10), b)));
     return;
@@ -442,11 +620,11 @@ function renderClass(s) {
     const f = s.final;
     const stars = f.score_pct >= 80 ? 3 : f.score_pct >= 50 ? 2 : 1;
     body.innerHTML =
-      `<div class="stars">${"★".repeat(stars)}</div>
-       <p class="waiting">Class is finished!<br>
+      `<div class="waiting"><div class="stars">${"★".repeat(stars)}</div>
+       <div>Class is finished!<br>
        You answered ${f.answered} of ${f.total_questions} questions.<br>
        First-try correct: ${f.first_try_correct}<br>
-       Score: ${f.score_pct}%</p>`;
+       Score: ${f.score_pct}%</div></div>`;
     if (!classState.celebShown) {
       classState.celebShown = true;
       celebratePopup("Class finished!", "Buzzy is buzzing with pride — great learning today!", stars);
@@ -462,12 +640,14 @@ async function classAnswer(qIndex, choice, btn) {
                             q_index: qIndex, choice})
     });
     if (r.correct) {
+      playCorrect();
       if (r.attempts === 1) {
         celebratePopup("First try!", "Buzzy does a happy loop-the-loop — you got it right away!");
       }
       classState.lastKey = "";  // force re-render into waiting screen
       pollClass();
     } else {
+      playWrong();
       btn.classList.add("picked-wrong");
       btn.disabled = true;
       $("cls-msg").innerHTML = `<p class="err">Not quite — try again!</p>`;
@@ -480,7 +660,6 @@ async function classAnswer(qIndex, choice, btn) {
 /* ---------- view switching ---------- */
 function show(id) {
   ["view-home", "view-class", "view-solo"].forEach(v => $(v).classList.toggle("hidden", v !== id));
-  window.scrollTo(0, 0);
 }
 $("btn-solo-home").addEventListener("click", () => { show("view-home"); loadLessons(); });
 
