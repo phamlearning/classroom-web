@@ -79,6 +79,24 @@ def lesson_meta(lesson):
     }
 
 
+def current_prompts(cls, lesson):
+    """Teacher-only Say/Ask prompts for the class's current step.
+    Only ever included in the teacher board payload — never in any
+    student-facing response."""
+    p = lesson.get("prompts") or {}
+    items = []
+    if cls["phase"] in ("lobby", "teach"):
+        items += [{"label": "Opener — ask", "text": t} for t in p.get("opener", [])]
+        items += [{"label": "Teach — say / ask", "text": t} for t in p.get("teach", [])]
+    elif cls["phase"] == "question":
+        qs = p.get("questions", [])
+        qi = cls["current_q"]
+        if 0 <= qi < len(qs):
+            items = [{"label": f"Question {qi + 1} — say / ask", "text": t}
+                     for t in qs[qi]]
+    return items
+
+
 def student_stats(cls, st):
     lesson = LESSON_BY_ID[cls["lesson_id"]]
     total = len(lesson["questions"])
@@ -165,7 +183,10 @@ class Handler(BaseHTTPRequestHandler):
             if not lesson:
                 return self.send_json({"error": "no such lesson"}, 404)
             # Full lesson incl. answer keys — used by solo practice only.
-            return self.send_json({"lesson": lesson})
+            # Teacher talk prompts are teacher-only: never send them to a
+            # student client, so strip them here just like the class state.
+            safe = {k: v for k, v in lesson.items() if k != "prompts"}
+            return self.send_json({"lesson": safe})
         if path == "/api/teacher/board":
             return self.api_board(qs)
         if path == "/api/student/state":
@@ -229,6 +250,17 @@ class Handler(BaseHTTPRequestHandler):
                         cls["current_q"] += 1
                     elif cls["phase"] == "question":
                         cls["phase"] = "done"
+                elif action == "back":
+                    # Step back to re-teach an earlier question. Recorded
+                    # answers are never touched: a student who already
+                    # answered keeps that result (the answer endpoint
+                    # returns "already" for them), while a student who has
+                    # not answered yet can answer while it is re-shown.
+                    if cls["phase"] == "question" and cls["current_q"] > 0:
+                        cls["current_q"] -= 1
+                    elif cls["phase"] == "done":
+                        cls["phase"] = "question"
+                        cls["current_q"] = total - 1
                 elif action == "end":
                     del CLASSES[code]
                     return self.send_json({"ok": True, "ended": True})
@@ -310,6 +342,7 @@ class Handler(BaseHTTPRequestHandler):
                 "current_q": cls["current_q"],
                 "total_questions": len(lesson["questions"]),
                 "students": students,
+                "say_ask": current_prompts(cls, lesson),
             })
 
     def api_student_state(self, qs):
@@ -354,6 +387,8 @@ class Handler(BaseHTTPRequestHandler):
                     "my_done": rec["done"],
                     "explain": q["explain"] if rec["done"] else "",
                 }
+                if q.get("graphic"):
+                    out["question"]["graphic"] = q["graphic"]
             if cls["phase"] == "done":
                 out["final"] = student_stats(cls, st)
             return self.send_json(out)
