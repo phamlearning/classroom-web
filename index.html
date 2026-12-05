@@ -10,14 +10,16 @@
          background:#fdf6ec; color:#233044; }
   header { background:#1d4e89; color:#fff; padding:14px 16px; display:flex;
            align-items:center; gap:14px; }
-  .coco { width:54px; height:54px; border-radius:50%; background:#ffb703;
-          position:relative; flex:0 0 auto; border:3px solid #fff; }
-  .coco:before, .coco:after { content:""; position:absolute; width:9px; height:9px;
-          border-radius:50%; background:#233044; top:20px; }
-  .coco:before { left:13px; } .coco:after { right:13px; }
-  .coco .mouth { position:absolute; left:50%; top:32px; width:20px; height:10px;
-          border:3px solid #233044; border-top:none; border-left:none; border-right:none;
-          border-radius:0 0 20px 20px; transform:translateX(-50%); }
+  .bee { width:64px; height:auto; flex:0 0 auto; animation:buzz 3s ease-in-out infinite; }
+  .bee-sm { width:44px; height:auto; animation:buzz 3s ease-in-out infinite; }
+  .bee-lg { width:96px; height:auto; animation:buzz 2.4s ease-in-out infinite; }
+  @keyframes buzz {
+    0%,100% { transform:translateY(0) rotate(-3deg); }
+    50% { transform:translateY(-6px) rotate(3deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bee, .bee-sm, .bee-lg { animation:none; }
+  }
   header h1 { font-size:20px; margin:0; }
   header p { margin:2px 0 0; font-size:13px; opacity:.9; }
   main { max-width:640px; margin:0 auto; padding:16px; }
@@ -35,6 +37,7 @@
   button.secondary { background:#1d4e89; color:#fff; }
   button.option { background:#eef4fb; border:2px solid #1d4e89; text-align:left;
           font-weight:normal; }
+  button.option.picked { background:#fff3cd; border-color:#ffb703; }
   button.option.picked-wrong { background:#fde2e2; border-color:#c0392b; }
   button.option.picked-right { background:#dff5df; border-color:#2e7d32; }
   .lesson-btn { background:#fff; border:2px solid #1d4e89; color:#233044;
@@ -59,14 +62,54 @@
           text-decoration:none; font-weight:bold; font-size:18px; padding:14px;
           border-radius:12px; margin-top:12px; }
   .meta { color:#5a6b82; font-size:14px; }
+  /* Buzzy opener + graphics + pop-ups */
+  .opener-head { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+  .bubble { background:#fff8e1; border:2px solid #ffb703; border-radius:14px;
+          padding:10px 14px; font-weight:bold; font-size:17px; position:relative; }
+  .bubble:after { content:""; position:absolute; left:-10px; top:50%; margin-top:-7px;
+          border:7px solid transparent; border-right-color:#ffb703; }
+  .reply { background:#fff8e1; border-radius:10px; padding:12px 14px; margin-top:12px;
+          font-size:16px; line-height:1.5; }
+  .connect { background:#fdf0e2; border-left:6px solid #e67e22; border-radius:8px;
+          padding:12px 14px; font-size:16px; line-height:1.5; margin-bottom:12px; }
+  .graphic { background:#fff; border:2px dashed #ffb703; border-radius:12px;
+          padding:10px; margin:14px 0; text-align:center; }
+  .graphic svg { max-width:100%; height:auto; }
+  .popup-overlay { position:fixed; inset:0; background:rgba(35,48,68,.45); z-index:60;
+          display:flex; align-items:center; justify-content:center; padding:18px; }
+  .popup { background:#fff; border-radius:18px; padding:22px; max-width:360px; width:100%;
+          text-align:center; box-shadow:0 10px 30px rgba(0,0,0,.3);
+          animation:pop .25s ease; }
+  @keyframes pop { from { transform:scale(.8); opacity:0; } }
+  .popup h3 { margin:8px 0 6px; font-size:21px; }
+  .popup p { font-size:16px; line-height:1.5; margin:6px 0; }
+  .fact-tag { display:inline-block; background:#1d4e89; color:#fff; font-weight:bold;
+          border-radius:999px; padding:4px 14px; font-size:14px; letter-spacing:.5px; }
 </style>
 </head>
 <body>
 <header>
-  <div class="coco"><div class="mouth"></div></div>
+  <svg class="bee" viewBox="0 0 130 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Buzzy the Bee">
+    <ellipse cx="56" cy="28" rx="21" ry="11" fill="#bfe3ff" opacity="0.85" transform="rotate(-25 56 28)"/>
+    <ellipse cx="76" cy="24" rx="17" ry="10" fill="#d8f0ff" transform="rotate(-15 76 24)"/>
+    <path d="M24 66 L9 59 L11 75 Z" fill="#233044"/>
+    <ellipse cx="62" cy="66" rx="38" ry="27" fill="#ffcf3f" stroke="#233044" stroke-width="2"/>
+    <path d="M50 43 Q46 66 50 89" fill="none" stroke="#233044" stroke-width="8" stroke-linecap="round"/>
+    <path d="M68 41 Q65 66 68 91" fill="none" stroke="#233044" stroke-width="8" stroke-linecap="round"/>
+    <path d="M52 91 L50 101" stroke="#233044" stroke-width="3" stroke-linecap="round"/>
+    <path d="M72 92 L72 102" stroke="#233044" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="97" cy="58" r="17" fill="#ffcf3f" stroke="#233044" stroke-width="2"/>
+    <path d="M92 44 Q87 31 79 29" fill="none" stroke="#233044" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="78" cy="29" r="3.5" fill="#233044"/>
+    <path d="M102 43 Q105 30 112 26" fill="none" stroke="#233044" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="113" cy="25" r="3.5" fill="#233044"/>
+    <circle cx="102" cy="54" r="2.6" fill="#233044"/>
+    <circle cx="95" cy="63" r="3" fill="#ffb3a7" opacity="0.85"/>
+    <path d="M100 64 Q105 69 110 64" fill="none" stroke="#233044" stroke-width="2" stroke-linecap="round"/>
+  </svg>
   <div>
     <h1>Pham Learning Online Classroom</h1>
-    <p>with Professor Coco</p>
+    <p>with Buzzy the Bee</p>
   </div>
 </header>
 <main>
@@ -112,8 +155,8 @@
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-let classState = null;   // {code, studentId, timer}
-let solo = null;         // {lesson, step, firstTry, wrong}
+let classState = null;   // {code, studentId, timer, opener, factShown, celebShown, lastState}
+let solo = null;         // {lesson, step, q, firstTry, wrong, attempts, opener, factShown, celebShown}
 
 async function api(path, opts) {
   const r = await fetch(path, opts);
@@ -123,6 +166,96 @@ async function api(path, opts) {
 }
 function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+/* ---------- Buzzy the Bee (inline SVG, drawn — no images) ---------- */
+function beeSVG(cls) {
+  return `<svg class="${cls || "bee"}" viewBox="0 0 130 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Buzzy the Bee">
+    <ellipse cx="56" cy="28" rx="21" ry="11" fill="#bfe3ff" opacity="0.85" transform="rotate(-25 56 28)"/>
+    <ellipse cx="76" cy="24" rx="17" ry="10" fill="#d8f0ff" transform="rotate(-15 76 24)"/>
+    <path d="M24 66 L9 59 L11 75 Z" fill="#233044"/>
+    <ellipse cx="62" cy="66" rx="38" ry="27" fill="#ffcf3f" stroke="#233044" stroke-width="2"/>
+    <path d="M50 43 Q46 66 50 89" fill="none" stroke="#233044" stroke-width="8" stroke-linecap="round"/>
+    <path d="M68 41 Q65 66 68 91" fill="none" stroke="#233044" stroke-width="8" stroke-linecap="round"/>
+    <path d="M52 91 L50 101" stroke="#233044" stroke-width="3" stroke-linecap="round"/>
+    <path d="M72 92 L72 102" stroke="#233044" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="97" cy="58" r="17" fill="#ffcf3f" stroke="#233044" stroke-width="2"/>
+    <path d="M92 44 Q87 31 79 29" fill="none" stroke="#233044" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="78" cy="29" r="3.5" fill="#233044"/>
+    <path d="M102 43 Q105 30 112 26" fill="none" stroke="#233044" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="113" cy="25" r="3.5" fill="#233044"/>
+    <circle cx="102" cy="54" r="2.6" fill="#233044"/>
+    <circle cx="95" cy="63" r="3" fill="#ffb3a7" opacity="0.85"/>
+    <path d="M100 64 Q105 69 110 64" fill="none" stroke="#233044" stroke-width="2" stroke-linecap="round"/>
+  </svg>`;
+}
+
+/* ---------- pop-ups (tap to dismiss, never block for long) ---------- */
+function showPopup(inner) {
+  closePopup();
+  const ov = document.createElement("div");
+  ov.className = "popup-overlay";
+  ov.id = "popup";
+  ov.innerHTML = `<div class="popup">${inner}<button id="popup-ok">Keep going!</button></div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener("click", e => { if (e.target === ov) closePopup(); });
+  $("popup-ok").addEventListener("click", closePopup);
+}
+function closePopup() {
+  const p = $("popup");
+  if (p) p.remove();
+}
+function celebratePopup(title, text, stars) {
+  const starStr = stars != null
+    ? `<div class="stars">${"★".repeat(stars)}<span class="star-off">${"★".repeat(Math.max(0, 3 - stars))}</span></div>` : "";
+  showPopup(`${beeSVG("bee-lg")}<h3>${esc(title)}</h3>${starStr}<p>${esc(text)}</p>`);
+}
+function factPopup(fact) {
+  showPopup(`${beeSVG("bee-lg")}<div><span class="fact-tag">BUZZY FACT</span></div>
+    <p>${esc(fact)}</p>`);
+}
+
+/* ---------- Socratic opener (predictions are never scored) ---------- */
+function mountOpener(box, opener, store, onDone) {
+  if (!opener || !opener.length || store.step >= opener.length) { onDone(); return; }
+  const item = opener[store.step];
+  box.innerHTML =
+    `<div class="opener-head">${beeSVG("bee-sm")}
+       <div class="bubble">Think about it!</div></div>
+     <p class="meta">Buzzy's question ${store.step + 1} of ${opener.length} — there are no wrong guesses here!</p>
+     <p class="big-q">${esc(item.q)}</p>
+     <div>${item.choices.map((c, i) =>
+       `<button class="option" data-pick="${i}">${esc(c)}</button>`).join("")}</div>
+     <div class="opener-reply"></div>`;
+  box.querySelectorAll("[data-pick]").forEach(b =>
+    b.addEventListener("click", () => {
+      const pick = item.choices[parseInt(b.getAttribute("data-pick"), 10)];
+      store.picks.push(pick);
+      box.querySelectorAll("[data-pick]").forEach(x => {
+        x.disabled = true;
+        if (x === b) x.classList.add("picked");
+      });
+      const last = store.step + 1 >= opener.length;
+      box.querySelector(".opener-reply").innerHTML =
+        `<div class="reply"><b>Buzzy:</b> ${esc(item.reply)}</div>
+         <button class="opener-next">${last ? "Let's learn!" : "Next question"}</button>`;
+      box.querySelector(".opener-next").addEventListener("click", () => {
+        store.step++;
+        if (store.step >= opener.length) onDone();
+        else mountOpener(box, opener, store, onDone);
+      });
+    }));
+}
+function connectHTML(picks) {
+  if (!picks || !picks.length) return "";
+  const parts = picks.map(p => `“${esc(p)}”`).join(" and ");
+  return `<div class="connect">You guessed ${parts} — now here's what really happens…</div>`;
+}
+function teachHTML(s, picks) {
+  return connectHTML(picks) +
+    (s.passage ? `<p class="meta"><b>Read the passage:</b></p><div class="passage">${esc(s.passage)}</div>` : "") +
+    `<p class="teach">${esc(s.teach)}</p><div class="example">${esc(s.example)}</div>` +
+    (s.graphic ? `<div class="graphic">${s.graphic}</div>` : "");
 }
 
 /* ---------- lesson list (solo) ---------- */
@@ -148,19 +281,29 @@ async function loadLessons() {
 /* ---------- solo practice ---------- */
 async function startSolo(lessonId) {
   const data = await api("/api/lesson/" + lessonId);
-  solo = { lesson: data.lesson, step: "teach", q: 0, firstTry: 0, wrong: 0, attempts: 0 };
+  solo = { lesson: data.lesson, step: data.lesson.opener ? "opener" : "teach",
+           q: 0, firstTry: 0, wrong: 0, attempts: 0,
+           opener: { step: 0, picks: [] }, factShown: false, celebShown: false };
   show("view-solo");
   $("solo-title").textContent = data.lesson.title;
   renderSolo();
 }
 function renderSolo() {
   const L = solo.lesson, body = $("solo-body");
+  if (solo.step === "opener") {
+    body.innerHTML = `<p class="teach">Before we learn, Buzzy wants to hear what <b>you</b> think!</p>
+      <div id="opener-box"></div>`;
+    mountOpener($("opener-box"), L.opener, solo.opener, () => { solo.step = "teach"; renderSolo(); });
+    return;
+  }
   if (solo.step === "teach") {
-    body.innerHTML =
-      (L.passage ? `<p class="meta"><b>Read the passage:</b></p><div class="passage">${esc(L.passage)}</div>` : "") +
-      `<p class="teach">${esc(L.teach)}</p><div class="example">${esc(L.example)}</div>
-       <button id="solo-start">Start the questions</button>`;
-    $("solo-start").addEventListener("click", () => { solo.step = "q"; renderSolo(); });
+    body.innerHTML = teachHTML(L, solo.opener.picks) +
+      `<button id="solo-start">Start the questions</button>`;
+    $("solo-start").addEventListener("click", () => {
+      solo.step = "q";
+      renderSolo();
+      if (L.fact && !solo.factShown) { solo.factShown = true; factPopup(L.fact); }
+    });
     return;
   }
   if (solo.step === "q") {
@@ -183,13 +326,18 @@ function renderSolo() {
   body.innerHTML =
     `<div class="stars">${"★".repeat(stars)}<span class="star-off">${"★".repeat(3 - stars)}</span></div>
      <p class="waiting">Great work! You got ${solo.firstTry} of ${total} right on the first try.</p>`;
+  if (!solo.celebShown) {
+    solo.celebShown = true;
+    celebratePopup("You did it!", `Buzzy is so proud of you — you finished “${L.title}”!`, stars);
+  }
 }
 function soloAnswer(i, btn) {
   const q = solo.lesson.questions[solo.q];
   solo.attempts++;
   if (i === q.answer) {
     btn.classList.add("picked-right");
-    if (solo.attempts === 1) solo.firstTry++;
+    const firstTry = solo.attempts === 1;
+    if (firstTry) solo.firstTry++;
     $("solo-msg").innerHTML =
       `<div class="explain">${esc(q.explain)}</div>
        <button id="solo-next">${solo.q + 1 < solo.lesson.questions.length ? "Next question" : "See my stars"}</button>`;
@@ -199,6 +347,7 @@ function soloAnswer(i, btn) {
       if (solo.q >= solo.lesson.questions.length) solo.step = "done";
       renderSolo();
     });
+    if (firstTry) celebratePopup("First try!", "Buzzy does a happy loop-the-loop — you got it right away!");
   } else {
     solo.wrong++;
     btn.classList.add("picked-wrong");
@@ -217,7 +366,9 @@ $("btn-join").addEventListener("click", async () => {
       method: "POST", headers: {"Content-Type": "application/json"},
       body: JSON.stringify({code, name})
     });
-    classState = { code: data.code, studentId: data.student_id, lastPhase: "", lastQ: -2, myDone: false };
+    classState = { code: data.code, studentId: data.student_id, lastKey: "",
+                   opener: { step: 0, picks: [], done: false },
+                   factShown: false, celebShown: false, lastState: null };
     show("view-class");
     pollClass();
     classState.timer = setInterval(pollClass, 2000);
@@ -233,9 +384,10 @@ async function pollClass() {
     s = await api(`/api/student/state?code=${classState.code}&student_id=${classState.studentId}`);
   } catch (e) {
     clearInterval(classState.timer);
-    $("class-body").innerHTML = `<p class="waiting">This class has ended.<br>Thank you for learning with Professor Coco!</p>`;
+    $("class-body").innerHTML = `<div class="waiting">${beeSVG("bee-lg")}<br>This class has ended.<br>Thank you for learning with Buzzy!</div>`;
     return;
   }
+  classState.lastState = s;
   $("class-title").textContent = s.lesson_title;
   $("class-meta").textContent = `Class code ${classState.code} · ${s.my_stats.name}`;
   if (s.zoom) { $("class-zoom").href = s.zoom; $("class-zoom").classList.remove("hidden"); }
@@ -248,26 +400,35 @@ async function pollClass() {
 function renderClass(s) {
   const body = $("class-body");
   if (s.phase === "lobby") {
-    body.innerHTML = `<p class="waiting">You are in!<br>Waiting for your teacher to start the lesson…</p>`;
+    body.innerHTML = `<div class="waiting">${beeSVG("bee-lg")}<br>You are in!<br>Waiting for your teacher to start the lesson…</div>`;
     return;
   }
-  const teachHtml =
-    (s.passage ? `<p class="meta"><b>Read the passage:</b></p><div class="passage">${esc(s.passage)}</div>` : "") +
-    `<p class="teach">${esc(s.teach)}</p><div class="example">${esc(s.example)}</div>`;
   if (s.phase === "teach") {
-    body.innerHTML = teachHtml +
+    if (s.opener && s.opener.length && !classState.opener.done) {
+      body.innerHTML =
+        `<p class="teach">Before we learn, Buzzy wants to hear what <b>you</b> think! Tap your guesses while your teacher talks — guesses are never marked.</p>
+         <div id="opener-box"></div>`;
+      mountOpener($("opener-box"), s.opener, classState.opener, () => {
+        classState.opener.done = true;
+        if (classState.lastState) renderClass(classState.lastState);
+      });
+      return;
+    }
+    body.innerHTML = teachHTML(s, classState.opener.picks) +
       `<p class="waiting">Listen to your teacher.<br>Questions are coming soon!</p>`;
     return;
   }
   if (s.phase === "question") {
+    if (s.fact && !classState.factShown) { classState.factShown = true; factPopup(s.fact); }
     const q = s.question;
+    const teach = teachHTML(s, classState.opener.picks);
     if (q.my_done) {
-      body.innerHTML = teachHtml +
+      body.innerHTML = teach +
         `<div class="explain">${esc(q.explain)}</div>
          <p class="waiting">Great job — waiting for your teacher…</p>`;
       return;
     }
-    body.innerHTML = teachHtml +
+    body.innerHTML = teach +
       `<p class="meta">Question ${q.index + 1} of ${s.total_questions}</p>
        <p class="big-q">${esc(q.q)}</p>
        <div id="cls-opts">${q.options.map((o, i) =>
@@ -279,12 +440,17 @@ function renderClass(s) {
   }
   if (s.phase === "done") {
     const f = s.final;
+    const stars = f.score_pct >= 80 ? 3 : f.score_pct >= 50 ? 2 : 1;
     body.innerHTML =
-      `<div class="stars">${"★".repeat(f.score_pct >= 80 ? 3 : f.score_pct >= 50 ? 2 : 1)}</div>
+      `<div class="stars">${"★".repeat(stars)}</div>
        <p class="waiting">Class is finished!<br>
        You answered ${f.answered} of ${f.total_questions} questions.<br>
        First-try correct: ${f.first_try_correct}<br>
        Score: ${f.score_pct}%</p>`;
+    if (!classState.celebShown) {
+      classState.celebShown = true;
+      celebratePopup("Class finished!", "Buzzy is buzzing with pride — great learning today!", stars);
+    }
   }
 }
 
@@ -296,6 +462,9 @@ async function classAnswer(qIndex, choice, btn) {
                             q_index: qIndex, choice})
     });
     if (r.correct) {
+      if (r.attempts === 1) {
+        celebratePopup("First try!", "Buzzy does a happy loop-the-loop — you got it right away!");
+      }
       classState.lastKey = "";  // force re-render into waiting screen
       pollClass();
     } else {

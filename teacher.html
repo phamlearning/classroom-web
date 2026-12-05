@@ -8,7 +8,14 @@
   * { box-sizing: border-box; }
   body { margin:0; font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
          background:#fdf6ec; color:#233044; }
-  header { background:#1d4e89; color:#fff; padding:14px 16px; }
+  header { background:#1d4e89; color:#fff; padding:14px 16px; display:flex;
+           align-items:center; gap:14px; }
+  .bee { width:54px; height:auto; flex:0 0 auto; animation:buzz 3s ease-in-out infinite; }
+  @keyframes buzz {
+    0%,100% { transform:translateY(0) rotate(-3deg); }
+    50% { transform:translateY(-5px) rotate(3deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .bee { animation:none; } }
   header h1 { font-size:20px; margin:0; }
   header p { margin:2px 0 0; font-size:13px; opacity:.9; }
   main { max-width:680px; margin:0 auto; padding:16px; }
@@ -38,8 +45,28 @@
 </head>
 <body>
 <header>
-  <h1>Teacher Console</h1>
-  <p>Pham Learning Online Classroom</p>
+  <svg class="bee" viewBox="0 0 130 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Buzzy the Bee">
+    <ellipse cx="56" cy="28" rx="21" ry="11" fill="#bfe3ff" opacity="0.85" transform="rotate(-25 56 28)"/>
+    <ellipse cx="76" cy="24" rx="17" ry="10" fill="#d8f0ff" transform="rotate(-15 76 24)"/>
+    <path d="M24 66 L9 59 L11 75 Z" fill="#233044"/>
+    <ellipse cx="62" cy="66" rx="38" ry="27" fill="#ffcf3f" stroke="#233044" stroke-width="2"/>
+    <path d="M50 43 Q46 66 50 89" fill="none" stroke="#233044" stroke-width="8" stroke-linecap="round"/>
+    <path d="M68 41 Q65 66 68 91" fill="none" stroke="#233044" stroke-width="8" stroke-linecap="round"/>
+    <path d="M52 91 L50 101" stroke="#233044" stroke-width="3" stroke-linecap="round"/>
+    <path d="M72 92 L72 102" stroke="#233044" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="97" cy="58" r="17" fill="#ffcf3f" stroke="#233044" stroke-width="2"/>
+    <path d="M92 44 Q87 31 79 29" fill="none" stroke="#233044" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="78" cy="29" r="3.5" fill="#233044"/>
+    <path d="M102 43 Q105 30 112 26" fill="none" stroke="#233044" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="113" cy="25" r="3.5" fill="#233044"/>
+    <circle cx="102" cy="54" r="2.6" fill="#233044"/>
+    <circle cx="95" cy="63" r="3" fill="#ffb3a7" opacity="0.85"/>
+    <path d="M100 64 Q105 69 110 64" fill="none" stroke="#233044" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <div>
+    <h1>Teacher Console</h1>
+    <p>Pham Learning Online Classroom · with Buzzy the Bee</p>
+  </div>
 </header>
 <main>
 
@@ -74,12 +101,13 @@
       <p class="meta">Tell your students this code:</p>
       <div class="bigcode" id="live-code">----</div>
       <p>Status: <span class="phase" id="live-phase"></span></p>
-      <button id="btn-show-lesson" class="secondary">1. Show the lesson to the class</button>
+      <button id="btn-show-lesson" class="secondary">1. Open the lesson (Buzzy's questions first)</button>
       <button id="btn-release">2. Release question 1</button>
       <button id="btn-end" class="danger">End class</button>
     </div>
     <div class="card">
       <h2>Class board</h2>
+      <p class="meta">Buzzy's opening predictions are just for fun — they are never scored and do not appear on this board.</p>
       <div id="board"><p class="meta">No students yet.</p></div>
     </div>
   </section>
@@ -184,7 +212,7 @@ async function pollBoard() {
   $("live-lesson").textContent = b.lesson_title;
   const phaseText = {
     lobby: "Waiting for students to join",
-    teach: "Showing the lesson — students are reading along",
+    teach: "Lesson open — students are making predictions with Buzzy, then reading along (predictions are never scored)",
     question: `Question ${b.current_q + 1} of ${b.total_questions} is open`,
     done: "Finished — final scores below"
   }[b.phase];

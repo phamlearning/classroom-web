@@ -336,6 +336,12 @@ class Handler(BaseHTTPRequestHandler):
                 out["example"] = lesson["example"]
                 if lesson.get("passage"):
                     out["passage"] = lesson["passage"]
+                if lesson.get("opener"):
+                    out["opener"] = lesson["opener"]
+                if lesson.get("graphic"):
+                    out["graphic"] = lesson["graphic"]
+                if lesson.get("fact"):
+                    out["fact"] = lesson["fact"]
             if cls["phase"] == "question":
                 qi = cls["current_q"]
                 q = lesson["questions"][qi]
