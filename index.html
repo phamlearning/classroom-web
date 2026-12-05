@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pham Learning Online Classroom</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+         background:#fdf6ec; color:#233044; }
+  header { background:#1d4e89; color:#fff; padding:14px 16px; display:flex;
+           align-items:center; gap:14px; }
+  .coco { width:54px; height:54px; border-radius:50%; background:#ffb703;
+          position:relative; flex:0 0 auto; border:3px solid #fff; }
+  .coco:before, .coco:after { content:""; position:absolute; width:9px; height:9px;
+          border-radius:50%; background:#233044; top:20px; }
+  .coco:before { left:13px; } .coco:after { right:13px; }
+  .coco .mouth { position:absolute; left:50%; top:32px; width:20px; height:10px;
+          border:3px solid #233044; border-top:none; border-left:none; border-right:none;
+          border-radius:0 0 20px 20px; transform:translateX(-50%); }
+  header h1 { font-size:20px; margin:0; }
+  header p { margin:2px 0 0; font-size:13px; opacity:.9; }
+  main { max-width:640px; margin:0 auto; padding:16px; }
+  .card { background:#fff; border-radius:16px; padding:18px; margin-bottom:16px;
+          box-shadow:0 2px 8px rgba(35,48,68,.12); }
+  h2 { margin:0 0 10px; font-size:19px; }
+  label { font-weight:bold; display:block; margin:10px 0 4px; }
+  input[type=text] { width:100%; font-size:20px; padding:12px; border:2px solid #b8c6d8;
+          border-radius:10px; text-transform:none; }
+  input.code { text-transform:uppercase; letter-spacing:4px; font-weight:bold; }
+  button { background:#ffb703; color:#233044; border:none; border-radius:12px;
+          font-size:18px; font-weight:bold; padding:14px 18px; cursor:pointer;
+          width:100%; margin-top:12px; min-height:54px; }
+  button:active { transform:scale(.98); }
+  button.secondary { background:#1d4e89; color:#fff; }
+  button.option { background:#eef4fb; border:2px solid #1d4e89; text-align:left;
+          font-weight:normal; }
+  button.option.picked-wrong { background:#fde2e2; border-color:#c0392b; }
+  button.option.picked-right { background:#dff5df; border-color:#2e7d32; }
+  .lesson-btn { background:#fff; border:2px solid #1d4e89; color:#233044;
+          text-align:left; font-weight:bold; }
+  .lesson-btn small { display:block; font-weight:normal; color:#5a6b82; margin-top:2px; }
+  .group-title { font-size:15px; color:#1d4e89; margin:16px 0 4px; font-weight:bold;
+          text-transform:uppercase; letter-spacing:.5px; }
+  .passage { background:#fff8e1; border-left:6px solid #ffb703; padding:12px 14px;
+          border-radius:8px; font-size:19px; line-height:1.55; }
+  .teach { font-size:17px; line-height:1.55; }
+  .example { background:#eef4fb; border-radius:10px; padding:12px 14px; font-size:16px;
+          line-height:1.5; }
+  .big-q { font-size:21px; font-weight:bold; line-height:1.4; }
+  .explain { background:#dff5df; border-radius:10px; padding:12px 14px; margin-top:12px;
+          font-size:16px; line-height:1.5; }
+  .waiting { text-align:center; font-size:20px; padding:24px 8px; line-height:1.5; }
+  .stars { font-size:26px; letter-spacing:6px; color:#ffb703; text-align:center; }
+  .star-off { color:#d8dee7; }
+  .err { color:#c0392b; font-weight:bold; min-height:20px; }
+  .hidden { display:none; }
+  .zoom-btn { display:block; text-align:center; background:#2d8cff; color:#fff;
+          text-decoration:none; font-weight:bold; font-size:18px; padding:14px;
+          border-radius:12px; margin-top:12px; }
+  .meta { color:#5a6b82; font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="coco"><div class="mouth"></div></div>
+  <div>
+    <h1>Pham Learning Online Classroom</h1>
+    <p>with Professor Coco</p>
+  </div>
+</header>
+<main>
+
+  <!-- HOME -->
+  <section id="view-home">
+    <div class="card">
+      <h2>Join a class</h2>
+      <label for="join-code">Class code</label>
+      <input type="text" id="join-code" class="code" maxlength="4" placeholder="ABCD" autocomplete="off">
+      <label for="join-name">Your first name</label>
+      <input type="text" id="join-name" maxlength="30" placeholder="e.g. Mia" autocomplete="off">
+      <div class="err" id="join-err"></div>
+      <button id="btn-join">Join class</button>
+    </div>
+    <div class="card">
+      <h2>Practice on your own</h2>
+      <p class="meta">Pick any lesson. No code needed.</p>
+      <div id="lesson-list"></div>
+    </div>
+  </section>
+
+  <!-- CLASS -->
+  <section id="view-class" class="hidden">
+    <div class="card">
+      <h2 id="class-title">Class</h2>
+      <p class="meta" id="class-meta"></p>
+      <a id="class-zoom" class="zoom-btn hidden" target="_blank" rel="noopener">Open Zoom</a>
+      <div id="class-body"></div>
+    </div>
+  </section>
+
+  <!-- SOLO -->
+  <section id="view-solo" class="hidden">
+    <div class="card">
+      <h2 id="solo-title"></h2>
+      <div id="solo-body"></div>
+      <button class="secondary" id="btn-solo-home">Back to lessons</button>
+    </div>
+  </section>
+
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+let classState = null;   // {code, studentId, timer}
+let solo = null;         // {lesson, step, firstTry, wrong}
+
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || "Something went wrong");
+  return data;
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+/* ---------- lesson list (solo) ---------- */
+async function loadLessons() {
+  const data = await api("/api/lessons");
+  const groups = {};
+  data.lessons.forEach(l => { (groups[l.group] = groups[l.group] || []).push(l); });
+  let html = "";
+  for (const g of Object.keys(groups)) {
+    html += `<div class="group-title">${esc(g)}</div>`;
+    for (const l of groups[g]) {
+      const stars = parseInt(localStorage.getItem("stars:" + l.id) || "0", 10);
+      const starStr = "★".repeat(stars) + "☆".repeat(Math.max(0, 3 - stars));
+      const sub = [l.codes, l.words && l.words.length ? "Words: " + l.words.join(", ") : ""].filter(Boolean).join(" · ");
+      html += `<button class="lesson-btn" data-solo="${esc(l.id)}">${esc(l.title)}<small>${esc(sub)} &nbsp; ${starStr}</small></button>`;
+    }
+  }
+  $("lesson-list").innerHTML = html;
+  document.querySelectorAll("[data-solo]").forEach(b =>
+    b.addEventListener("click", () => startSolo(b.getAttribute("data-solo"))));
+}
+
+/* ---------- solo practice ---------- */
+async function startSolo(lessonId) {
+  const data = await api("/api/lesson/" + lessonId);
+  solo = { lesson: data.lesson, step: "teach", q: 0, firstTry: 0, wrong: 0, attempts: 0 };
+  show("view-solo");
+  $("solo-title").textContent = data.lesson.title;
+  renderSolo();
+}
+function renderSolo() {
+  const L = solo.lesson, body = $("solo-body");
+  if (solo.step === "teach") {
+    body.innerHTML =
+      (L.passage ? `<p class="meta"><b>Read the passage:</b></p><div class="passage">${esc(L.passage)}</div>` : "") +
+      `<p class="teach">${esc(L.teach)}</p><div class="example">${esc(L.example)}</div>
+       <button id="solo-start">Start the questions</button>`;
+    $("solo-start").addEventListener("click", () => { solo.step = "q"; renderSolo(); });
+    return;
+  }
+  if (solo.step === "q") {
+    const q = L.questions[solo.q];
+    body.innerHTML =
+      `<p class="meta">Question ${solo.q + 1} of ${L.questions.length}</p>
+       <p class="big-q">${esc(q.q)}</p>
+       <div id="solo-opts">${q.options.map((o, i) =>
+         `<button class="option" data-opt="${i}">${esc(o)}</button>`).join("")}</div>
+       <div id="solo-msg"></div>`;
+    document.querySelectorAll("[data-opt]").forEach(b =>
+      b.addEventListener("click", () => soloAnswer(parseInt(b.getAttribute("data-opt"), 10), b)));
+    return;
+  }
+  // done
+  const total = L.questions.length;
+  const stars = solo.firstTry === total ? 3 : solo.firstTry >= total - 1 ? 2 : solo.firstTry >= 1 ? 1 : 0;
+  const prev = parseInt(localStorage.getItem("stars:" + L.id) || "0", 10);
+  if (stars > prev) localStorage.setItem("stars:" + L.id, String(stars));
+  body.innerHTML =
+    `<div class="stars">${"★".repeat(stars)}<span class="star-off">${"★".repeat(3 - stars)}</span></div>
+     <p class="waiting">Great work! You got ${solo.firstTry} of ${total} right on the first try.</p>`;
+}
+function soloAnswer(i, btn) {
+  const q = solo.lesson.questions[solo.q];
+  solo.attempts++;
+  if (i === q.answer) {
+    btn.classList.add("picked-right");
+    if (solo.attempts === 1) solo.firstTry++;
+    $("solo-msg").innerHTML =
+      `<div class="explain">${esc(q.explain)}</div>
+       <button id="solo-next">${solo.q + 1 < solo.lesson.questions.length ? "Next question" : "See my stars"}</button>`;
+    document.querySelectorAll("[data-opt]").forEach(b => b.disabled = true);
+    $("solo-next").addEventListener("click", () => {
+      solo.q++; solo.attempts = 0;
+      if (solo.q >= solo.lesson.questions.length) solo.step = "done";
+      renderSolo();
+    });
+  } else {
+    solo.wrong++;
+    btn.classList.add("picked-wrong");
+    btn.disabled = true;
+    $("solo-msg").innerHTML = `<p class="err">Not quite — try again!</p>`;
+  }
+}
+
+/* ---------- live class ---------- */
+$("btn-join").addEventListener("click", async () => {
+  const code = $("join-code").value.trim().toUpperCase();
+  const name = $("join-name").value.trim();
+  $("join-err").textContent = "";
+  try {
+    const data = await api("/api/student/join", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({code, name})
+    });
+    classState = { code: data.code, studentId: data.student_id, lastPhase: "", lastQ: -2, myDone: false };
+    show("view-class");
+    pollClass();
+    classState.timer = setInterval(pollClass, 2000);
+  } catch (e) {
+    $("join-err").textContent = e.message;
+  }
+});
+
+async function pollClass() {
+  if (!classState) return;
+  let s;
+  try {
+    s = await api(`/api/student/state?code=${classState.code}&student_id=${classState.studentId}`);
+  } catch (e) {
+    clearInterval(classState.timer);
+    $("class-body").innerHTML = `<p class="waiting">This class has ended.<br>Thank you for learning with Professor Coco!</p>`;
+    return;
+  }
+  $("class-title").textContent = s.lesson_title;
+  $("class-meta").textContent = `Class code ${classState.code} · ${s.my_stats.name}`;
+  if (s.zoom) { $("class-zoom").href = s.zoom; $("class-zoom").classList.remove("hidden"); }
+  const key = s.phase + ":" + s.current_q + ":" + (s.question ? s.question.my_done : "");
+  if (key === classState.lastKey) return;
+  classState.lastKey = key;
+  renderClass(s);
+}
+
+function renderClass(s) {
+  const body = $("class-body");
+  if (s.phase === "lobby") {
+    body.innerHTML = `<p class="waiting">You are in!<br>Waiting for your teacher to start the lesson…</p>`;
+    return;
+  }
+  const teachHtml =
+    (s.passage ? `<p class="meta"><b>Read the passage:</b></p><div class="passage">${esc(s.passage)}</div>` : "") +
+    `<p class="teach">${esc(s.teach)}</p><div class="example">${esc(s.example)}</div>`;
+  if (s.phase === "teach") {
+    body.innerHTML = teachHtml +
+      `<p class="waiting">Listen to your teacher.<br>Questions are coming soon!</p>`;
+    return;
+  }
+  if (s.phase === "question") {
+    const q = s.question;
+    if (q.my_done) {
+      body.innerHTML = teachHtml +
+        `<div class="explain">${esc(q.explain)}</div>
+         <p class="waiting">Great job — waiting for your teacher…</p>`;
+      return;
+    }
+    body.innerHTML = teachHtml +
+      `<p class="meta">Question ${q.index + 1} of ${s.total_questions}</p>
+       <p class="big-q">${esc(q.q)}</p>
+       <div id="cls-opts">${q.options.map((o, i) =>
+         `<button class="option" data-opt="${i}">${esc(o)}</button>`).join("")}</div>
+       <div id="cls-msg">${q.my_attempts ? '<p class="err">Not quite — try again!</p>' : ""}</div>`;
+    document.querySelectorAll("[data-opt]").forEach(b =>
+      b.addEventListener("click", () => classAnswer(q.index, parseInt(b.getAttribute("data-opt"), 10), b)));
+    return;
+  }
+  if (s.phase === "done") {
+    const f = s.final;
+    body.innerHTML =
+      `<div class="stars">${"★".repeat(f.score_pct >= 80 ? 3 : f.score_pct >= 50 ? 2 : 1)}</div>
+       <p class="waiting">Class is finished!<br>
+       You answered ${f.answered} of ${f.total_questions} questions.<br>
+       First-try correct: ${f.first_try_correct}<br>
+       Score: ${f.score_pct}%</p>`;
+  }
+}
+
+async function classAnswer(qIndex, choice, btn) {
+  try {
+    const r = await api("/api/student/answer", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({code: classState.code, student_id: classState.studentId,
+                            q_index: qIndex, choice})
+    });
+    if (r.correct) {
+      classState.lastKey = "";  // force re-render into waiting screen
+      pollClass();
+    } else {
+      btn.classList.add("picked-wrong");
+      btn.disabled = true;
+      $("cls-msg").innerHTML = `<p class="err">Not quite — try again!</p>`;
+    }
+  } catch (e) {
+    $("cls-msg").innerHTML = `<p class="err">${esc(e.message)}</p>`;
+  }
+}
+
+/* ---------- view switching ---------- */
+function show(id) {
+  ["view-home", "view-class", "view-solo"].forEach(v => $(v).classList.toggle("hidden", v !== id));
+  window.scrollTo(0, 0);
+}
+$("btn-solo-home").addEventListener("click", () => { show("view-home"); loadLessons(); });
+
+loadLessons();
+</script>
+</body>
+</html>

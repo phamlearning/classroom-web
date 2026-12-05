@@ -1,0 +1,618 @@
+{
+  "lessons": [
+    {
+      "id": "read-1",
+      "group": "Starter Reading",
+      "title": "Reading 1: The Sun and the Cat",
+      "words": ["sun", "cat"],
+      "passage": "The sun is up. The sun is hot. A cat sits in the sun. The cat is happy. The cat naps in the warm sun.",
+      "teach": "Today we read two sight words: SUN and CAT. Sight words are words we can read right away, without sounding them out. Look at the word SUN — it names the big, hot light in the sky. CAT names a small pet with whiskers and a tail. Read the passage out loud, and tap the words SUN and CAT every time you see them.",
+      "example": "Point and read: 'The SUN is up.' The word SUN is the thing that shines in the sky. 'A CAT sits in the sun.' The word CAT is the animal that is sitting.",
+      "questions": [
+        {
+          "q": "What is up in the sky in the story?",
+          "options": ["The sun", "The moon", "A bird", "A cloud"],
+          "answer": 0,
+          "explain": "The story says: 'The sun is up.'"
+        },
+        {
+          "q": "Who sits in the sun?",
+          "options": ["A dog", "A cat", "A pig", "A hen"],
+          "answer": 1,
+          "explain": "The story says: 'A cat sits in the sun.'"
+        },
+        {
+          "q": "How does the sun feel?",
+          "options": ["Cold", "Wet", "Hot", "Dark"],
+          "answer": 2,
+          "explain": "The story says: 'The sun is hot.'"
+        },
+        {
+          "q": "What does the cat do in the warm sun?",
+          "options": ["It runs", "It swims", "It naps", "It sings"],
+          "answer": 2,
+          "explain": "The story says: 'The cat naps in the warm sun.'"
+        }
+      ]
+    },
+    {
+      "id": "read-2",
+      "group": "Starter Reading",
+      "title": "Reading 2: The Pig and the Cup",
+      "words": ["pig", "cup"],
+      "passage": "The pig is big. The pig is in the mud. I have a cup. I put water in the cup. The pig drinks from the cup.",
+      "teach": "Our new sight words are PIG and CUP. A PIG is a farm animal that loves mud. A CUP is something we drink from. Read the passage slowly and point to each word. When you see PIG or CUP, say the word out loud.",
+      "example": "Point and read: 'The PIG is big.' The pig is the animal. 'I have a CUP.' The cup is the thing you hold to drink.",
+      "questions": [
+        {
+          "q": "How big is the pig?",
+          "options": ["Small", "Big", "Tiny", "Thin"],
+          "answer": 1,
+          "explain": "The story says: 'The pig is big.'"
+        },
+        {
+          "q": "Where is the pig?",
+          "options": ["In a bed", "In the sun", "In the mud", "In a cup"],
+          "answer": 2,
+          "explain": "The story says: 'The pig is in the mud.'"
+        },
+        {
+          "q": "What do I put in the cup?",
+          "options": ["Milk", "Water", "An egg", "A rock"],
+          "answer": 1,
+          "explain": "The story says: 'I put water in the cup.'"
+        },
+        {
+          "q": "Who drinks from the cup?",
+          "options": ["The cat", "The pig", "The hen", "The fox"],
+          "answer": 1,
+          "explain": "The story says: 'The pig drinks from the cup.'"
+        }
+      ]
+    },
+    {
+      "id": "read-3",
+      "group": "Starter Reading",
+      "title": "Reading 3: The Hen and the Egg",
+      "words": ["hen", "egg"],
+      "passage": "The hen is red. The hen sits on an egg. The egg is white. Tap, tap! The egg cracks. A baby chick comes out of the egg!",
+      "teach": "Our new sight words are HEN and EGG. A HEN is a mother chicken. An EGG is the round shell a baby chick grows in. Read the passage and watch for HEN and EGG. Try to read the words all by yourself before Professor Coco helps.",
+      "example": "Point and read: 'The HEN is red.' The hen is the mother chicken. 'The hen sits on an EGG.' The egg is the white shell under the hen.",
+      "questions": [
+        {
+          "q": "What colour is the hen?",
+          "options": ["Blue", "Red", "Green", "Black"],
+          "answer": 1,
+          "explain": "The story says: 'The hen is red.'"
+        },
+        {
+          "q": "What does the hen sit on?",
+          "options": ["A cup", "A bed", "An egg", "A rock"],
+          "answer": 2,
+          "explain": "The story says: 'The hen sits on an egg.'"
+        },
+        {
+          "q": "What colour is the egg?",
+          "options": ["White", "Red", "Pink", "Brown"],
+          "answer": 0,
+          "explain": "The story says: 'The egg is white.'"
+        },
+        {
+          "q": "What comes out of the egg?",
+          "options": ["A cat", "A baby chick", "A pig", "A fox"],
+          "answer": 1,
+          "explain": "The story says: 'A baby chick comes out of the egg!'"
+        }
+      ]
+    },
+    {
+      "id": "read-4",
+      "group": "Starter Reading",
+      "title": "Reading 4: The Fox and the Bed",
+      "words": ["bed", "fox"],
+      "passage": "The fox is fast. The fox runs and runs. The sun goes down. The fox is tired. The fox sleeps in a soft bed.",
+      "teach": "Our new sight words are FOX and BED. A FOX is a wild animal with a big bushy tail. A BED is where we sleep. This story uses words you already know too — SUN is in it! Read the whole passage and tap every sight word you know.",
+      "example": "Point and read: 'The FOX is fast.' The fox is the animal that runs. 'The fox sleeps in a soft BED.' The bed is where the fox sleeps.",
+      "questions": [
+        {
+          "q": "How does the fox move?",
+          "options": ["Slowly", "Fast", "It hops", "It swims"],
+          "answer": 1,
+          "explain": "The story says: 'The fox is fast.'"
+        },
+        {
+          "q": "What goes down in the story?",
+          "options": ["The egg", "The cup", "The sun", "The hen"],
+          "answer": 2,
+          "explain": "The story says: 'The sun goes down.'"
+        },
+        {
+          "q": "How does the fox feel after running?",
+          "options": ["Hungry", "Tired", "Hot", "Happy"],
+          "answer": 1,
+          "explain": "The story says: 'The fox is tired.'"
+        },
+        {
+          "q": "Where does the fox sleep?",
+          "options": ["In the mud", "In a cup", "In a soft bed", "In the sun"],
+          "answer": 2,
+          "explain": "The story says: 'The fox sleeps in a soft bed.'"
+        }
+      ]
+    },
+    {
+      "id": "read-5",
+      "group": "Starter Reading",
+      "title": "Reading 5: All My Words Day",
+      "words": ["sun", "pig", "cat", "cup", "hen", "egg", "bed", "fox"],
+      "passage": "The sun is up. The pig and the cat play. The hen has an egg. I have a cup of water. The fox runs fast. At night, we all go to bed.",
+      "teach": "Great work — you know all eight sight words now: SUN, PIG, CAT, CUP, HEN, EGG, BED and FOX. This last story uses every single one. Read it all by yourself. If you can read every word, you are a sight-word star!",
+      "example": "Point and read: 'The HEN has an EGG.' Hen and egg are two of our words in one sentence. 'At night, we all go to BED.' Bed is the last sight word in the story.",
+      "questions": [
+        {
+          "q": "Who plays together in the story?",
+          "options": ["The pig and the cat", "The hen and the fox", "The sun and the egg", "The cup and the bed"],
+          "answer": 0,
+          "explain": "The story says: 'The pig and the cat play.'"
+        },
+        {
+          "q": "What does the hen have?",
+          "options": ["A cup", "An egg", "A bed", "A sun"],
+          "answer": 1,
+          "explain": "The story says: 'The hen has an egg.'"
+        },
+        {
+          "q": "What do I have in the story?",
+          "options": ["An egg", "A fox", "A cup of water", "A pig"],
+          "answer": 2,
+          "explain": "The story says: 'I have a cup of water.'"
+        },
+        {
+          "q": "What do we all do at night?",
+          "options": ["Run fast", "Play", "Drink water", "Go to bed"],
+          "answer": 3,
+          "explain": "The story says: 'At night, we all go to bed.'"
+        }
+      ]
+    },
+    {
+      "id": "math-1",
+      "group": "Starter Math",
+      "title": "Math 1: Adding and Subtracting to 20",
+      "teach": "When we ADD, we put groups together to make more. When we SUBTRACT, we take some away and make less. A number line helps: hop forward to add, hop backward to subtract. Counting on from the bigger number is a fast way to add: for 9 + 7, start at 9 and count 7 more: 10, 11, 12, 13, 14, 15, 16.",
+      "example": "Worked example: 9 + 7 = ? Start at 9. Count on 7 hops: 10, 11, 12, 13, 14, 15, 16. So 9 + 7 = 16.",
+      "questions": [
+        {
+          "q": "What is 8 + 5?",
+          "options": ["12", "13", "14", "15"],
+          "answer": 1,
+          "explain": "Start at 8 and count on 5: 9, 10, 11, 12, 13. So 8 + 5 = 13."
+        },
+        {
+          "q": "What is 15 - 8?",
+          "options": ["6", "8", "7", "9"],
+          "answer": 2,
+          "explain": "Count back from 15 eight hops: 14, 13, 12, 11, 10, 9, 8, 7. So 15 - 8 = 7."
+        },
+        {
+          "q": "6 + ? = 13. What is the missing number?",
+          "options": ["5", "6", "8", "7"],
+          "answer": 3,
+          "explain": "13 - 6 = 7, so 6 + 7 = 13. The missing number is 7."
+        },
+        {
+          "q": "There are 12 birds in a tree. 5 fly away. How many birds are left?",
+          "options": ["7", "17", "6", "8"],
+          "answer": 0,
+          "explain": "12 - 5 = 7. There are 7 birds left."
+        }
+      ]
+    },
+    {
+      "id": "math-2",
+      "group": "Starter Math",
+      "title": "Math 2: Multiplication as Groups",
+      "teach": "Multiplication is a fast way to add equal groups. 3 groups of 4 means 4 + 4 + 4, and we write it as 3 x 4 = 12. The first number tells how many groups. The second number tells how many are in each group.",
+      "example": "Worked example: 3 groups of 4 apples. Add: 4 + 4 + 4 = 12. So 3 x 4 = 12 apples.",
+      "questions": [
+        {
+          "q": "There are 4 groups of 3 pencils. How many pencils in all?",
+          "options": ["7", "9", "12", "15"],
+          "answer": 2,
+          "explain": "4 x 3 = 3 + 3 + 3 + 3 = 12 pencils."
+        },
+        {
+          "q": "What is 5 x 2?",
+          "options": ["7", "10", "12", "52"],
+          "answer": 1,
+          "explain": "5 groups of 2: 2 + 2 + 2 + 2 + 2 = 10. So 5 x 2 = 10."
+        },
+        {
+          "q": "4 + 4 + 4 is the same as which multiplication?",
+          "options": ["4 x 4", "3 x 3", "3 x 4", "4 + 3"],
+          "answer": 2,
+          "explain": "There are 3 groups of 4, so 4 + 4 + 4 = 3 x 4 = 12."
+        },
+        {
+          "q": "6 bags have 3 marbles in each bag. How many marbles are there?",
+          "options": ["9", "15", "21", "18"],
+          "answer": 3,
+          "explain": "6 x 3 = 3 + 3 + 3 + 3 + 3 + 3 = 18 marbles."
+        }
+      ]
+    },
+    {
+      "id": "math-3",
+      "group": "Starter Math",
+      "title": "Math 3: Place Value — Tens and Ones",
+      "teach": "Every digit in a number has a place. In the number 47, the 4 is in the TENS place, so it means 4 tens = 40. The 7 is in the ONES place, so it means 7 ones = 7. Together, 40 + 7 = 47. Ten ones can be bundled into one ten.",
+      "example": "Worked example: 53 has 5 tens and 3 ones. 5 tens = 50, and 50 + 3 = 53.",
+      "questions": [
+        {
+          "q": "In the number 47, how many tens are there?",
+          "options": ["7", "4", "47", "40"],
+          "answer": 1,
+          "explain": "The 4 is in the tens place, so 47 has 4 tens."
+        },
+        {
+          "q": "Which number has 5 tens and 3 ones?",
+          "options": ["35", "53", "503", "33"],
+          "answer": 1,
+          "explain": "5 tens = 50, plus 3 ones = 53."
+        },
+        {
+          "q": "In the number 62, what is the value of the digit 6?",
+          "options": ["6", "60", "600", "2"],
+          "answer": 1,
+          "explain": "The 6 is in the tens place, so its value is 6 tens = 60."
+        },
+        {
+          "q": "Which number is bigger: 38 or 83?",
+          "options": ["38", "They are the same", "83", "You cannot tell"],
+          "answer": 2,
+          "explain": "83 has 8 tens, but 38 has only 3 tens. More tens means a bigger number, so 83 is bigger."
+        }
+      ]
+    },
+    {
+      "id": "g6-1-1",
+      "group": "Grade 6 Math — Unit 1: Number",
+      "title": "1.1 Whole Numbers to a Million",
+      "codes": "B1.1",
+      "teach": "Whole numbers up to a million have seven places: ones, tens, hundreds, thousands, ten thousands, hundred thousands, and millions. The place of a digit tells its value: in 572,409, the 7 sits in the ten-thousands place, so it is worth 70,000. To compare numbers, first count the digits — more digits means a bigger number. If the digits match, compare place by place from the left. To round to a place, look at the digit just to its right: 5 or more rounds up, 4 or less stays.",
+      "example": "Worked example: Write 406,352 in expanded form. 406,352 = 400,000 + 6,000 + 300 + 50 + 2. The 6 is worth 6,000 because it is in the thousands place.",
+      "questions": [
+        {
+          "q": "What is the value of the digit 7 in 572,409?",
+          "options": ["700", "7,000", "70,000", "700,000"],
+          "answer": 2,
+          "explain": "The 7 is in the ten-thousands place, so its value is 7 x 10,000 = 70,000."
+        },
+        {
+          "q": "Which number is the greatest?",
+          "options": ["489,999", "498,099", "489,909", "498,909"],
+          "answer": 3,
+          "explain": "All have 6 digits. Compare from the left: 498,909 and 498,099 both start 498, but 498,909 has 9 hundreds while 498,099 has 0 hundreds, so 498,909 is greatest."
+        },
+        {
+          "q": "650,000 + 8,000 + 400 + 25 = ?",
+          "options": ["658,425", "685,425", "658,452", "650,825"],
+          "answer": 0,
+          "explain": "Add place by place: 650,000 + 8,000 = 658,000; + 400 = 658,400; + 25 = 658,425."
+        },
+        {
+          "q": "Round 476,382 to the nearest ten thousand.",
+          "options": ["470,000", "476,000", "480,000", "500,000"],
+          "answer": 2,
+          "explain": "The thousands digit is 6, which is 5 or more, so round up: 476,382 rounds to 480,000."
+        }
+      ]
+    },
+    {
+      "id": "g6-1-2",
+      "group": "Grade 6 Math — Unit 1: Number",
+      "title": "1.2 Integers",
+      "codes": "B1.2",
+      "teach": "Integers are whole numbers that can be positive, negative, or zero: ..., -3, -2, -1, 0, 1, 2, 3, ... On a number line, numbers grow as you move right, so -2 is greater than -7 because -2 is farther right. Opposites are the same distance from zero on opposite sides: the opposite of -15 is 15. Integers describe real situations: -6°C is 6 degrees below zero, and owing $10 can be written as -10.",
+      "example": "Worked example: Compare -2 and -7. On a number line, -2 is to the right of -7, so -2 > -7. The integer closer to zero is the greater one when both are negative.",
+      "questions": [
+        {
+          "q": "Which integer is the greatest?",
+          "options": ["-8", "-3", "-12", "-5"],
+          "answer": 1,
+          "explain": "-3 is closest to zero, so it sits farthest right on the number line and is the greatest."
+        },
+        {
+          "q": "The temperature is -6°C. It drops 4 more degrees. What is the new temperature?",
+          "options": ["-2°C", "-10°C", "10°C", "2°C"],
+          "answer": 1,
+          "explain": "Start at -6 and move 4 lower: -7, -8, -9, -10. The new temperature is -10°C."
+        },
+        {
+          "q": "What is the opposite of -15?",
+          "options": ["-15", "0", "15", "-51"],
+          "answer": 2,
+          "explain": "Opposites are the same distance from zero on the other side. The opposite of -15 is 15."
+        },
+        {
+          "q": "Which integer is closest to zero?",
+          "options": ["7", "-4", "-9", "12"],
+          "answer": 1,
+          "explain": "Distance from zero: 7 is 7 away, -4 is 4 away, -9 is 9 away, 12 is 12 away. -4 is closest."
+        }
+      ]
+    },
+    {
+      "id": "g6-1-3",
+      "group": "Grade 6 Math — Unit 1: Number",
+      "title": "1.3 Factors, Multiples, Prime and Composite",
+      "codes": "B1.2 · B2.6",
+      "teach": "A factor of a number divides it evenly: the factors of 12 are 1, 2, 3, 4, 6, 12. A multiple is what you get by multiplying: multiples of 7 are 7, 14, 21, 28, ... A prime number has exactly two factors, 1 and itself (like 29). A composite number has more than two factors (like 12). The number 1 is special — it is neither prime nor composite.",
+      "example": "Worked example: Is 12 prime or composite? Its factors are 1, 2, 3, 4, 6, 12 — more than two factors, so 12 is composite.",
+      "questions": [
+        {
+          "q": "Which number is a factor of 24?",
+          "options": ["5", "7", "8", "9"],
+          "answer": 2,
+          "explain": "24 ÷ 8 = 3 exactly, so 8 is a factor of 24. 5, 7, and 9 do not divide 24 evenly."
+        },
+        {
+          "q": "Which number is prime?",
+          "options": ["21", "27", "29", "33"],
+          "answer": 2,
+          "explain": "29 has only two factors, 1 and 29. 21 = 3 x 7, 27 = 3 x 9, and 33 = 3 x 11, so they are composite."
+        },
+        {
+          "q": "What is the first multiple of 7 that is greater than 50?",
+          "options": ["49", "52", "56", "63"],
+          "answer": 2,
+          "explain": "Multiples of 7: 7, 14, 21, 28, 35, 42, 49, 56. The first one past 50 is 56."
+        },
+        {
+          "q": "Which number is a common factor of 18 and 30?",
+          "options": ["5", "4", "9", "6"],
+          "answer": 3,
+          "explain": "Factors of 18: 1, 2, 3, 6, 9, 18. Factors of 30: 1, 2, 3, 5, 6, 10, 15, 30. 6 is in both lists."
+        }
+      ]
+    },
+    {
+      "id": "g6-1-4",
+      "group": "Grade 6 Math — Unit 1: Number",
+      "title": "1.4 Divisibility Rules",
+      "codes": "B2.2",
+      "teach": "Divisibility rules let you test a number without dividing. A number is divisible by 2 if it is even; by 5 if it ends in 0 or 5; by 10 if it ends in 0. It is divisible by 3 if the sum of its digits is divisible by 3, and by 9 if the digit sum is divisible by 9. It is divisible by 4 if its last two digits form a number divisible by 4. It is divisible by 6 if it passes both the 2 test and the 3 test.",
+      "example": "Worked example: Is 348 divisible by 3? Digit sum: 3 + 4 + 8 = 15, and 15 ÷ 3 = 5, so yes, 348 is divisible by 3 (348 ÷ 3 = 116).",
+      "questions": [
+        {
+          "q": "Which number is divisible by 3?",
+          "options": ["214", "325", "417", "530"],
+          "answer": 2,
+          "explain": "417: digit sum 4 + 1 + 7 = 12, and 12 is divisible by 3. The others have digit sums 7, 10, and 8 — not divisible by 3."
+        },
+        {
+          "q": "Which number is divisible by 4?",
+          "options": ["250", "316", "422", "514"],
+          "answer": 1,
+          "explain": "Look at the last two digits: 16 ÷ 4 = 4, so 316 is divisible by 4. 50, 22, and 14 are not divisible by 4."
+        },
+        {
+          "q": "Any number divisible by both 2 and 3 is also divisible by which number?",
+          "options": ["4", "5", "6", "9"],
+          "answer": 2,
+          "explain": "Passing the 2-test and the 3-test means the number is a multiple of 2 x 3 = 6."
+        },
+        {
+          "q": "Which number is divisible by 9?",
+          "options": ["342", "451", "728", "935"],
+          "answer": 0,
+          "explain": "342: digit sum 3 + 4 + 2 = 9, which is divisible by 9 (342 ÷ 9 = 38). The other digit sums are 10, 17, and 17."
+        }
+      ]
+    },
+    {
+      "id": "g6-1-5",
+      "group": "Grade 6 Math — Unit 1: Number",
+      "title": "1.5 Order of Operations",
+      "codes": "B2.1",
+      "teach": "We follow an order so everyone gets the same answer: 1) Brackets first. 2) Exponents (like 3² = 3 x 3 = 9). 3) Multiplication and division, left to right. 4) Addition and subtraction, left to right. This is often remembered as BEDMAS. Multiplication does NOT jump ahead of division — they are equals, done in the order they appear.",
+      "example": "Worked example: 3 + 4 x 2. Multiply first: 4 x 2 = 8. Then add: 3 + 8 = 11. (If you added first, you would get the wrong answer, 14.)",
+      "questions": [
+        {
+          "q": "What is 5 + 3 x 4?",
+          "options": ["32", "17", "27", "12"],
+          "answer": 1,
+          "explain": "Multiply first: 3 x 4 = 12. Then add: 5 + 12 = 17."
+        },
+        {
+          "q": "What is (8 - 3) x 2 + 4?",
+          "options": ["9", "18", "14", "30"],
+          "answer": 2,
+          "explain": "Brackets first: 8 - 3 = 5. Multiply: 5 x 2 = 10. Add: 10 + 4 = 14."
+        },
+        {
+          "q": "What is 24 ÷ 4 x 2?",
+          "options": ["3", "12", "6", "48"],
+          "answer": 1,
+          "explain": "Division and multiplication go left to right: 24 ÷ 4 = 6, then 6 x 2 = 12."
+        },
+        {
+          "q": "What is 2 x 3² + 1?",
+          "options": ["13", "37", "19", "25"],
+          "answer": 2,
+          "explain": "Exponent first: 3² = 9. Multiply: 2 x 9 = 18. Add: 18 + 1 = 19."
+        }
+      ]
+    },
+    {
+      "id": "g6-1-6",
+      "group": "Grade 6 Math — Unit 1: Number",
+      "title": "1.6 Fractions — Compare and Order",
+      "codes": "B1.3",
+      "teach": "To compare fractions, use benchmarks and equivalent fractions. Benchmarks are easy points: 0, one half, and 1. A fraction is more than one half when its numerator is more than half of its denominator — 5/8 is more than 1/2 because 5 is more than half of 8. To compare exactly, rewrite with a common denominator: 3/4 = 6/8, and 6/8 > 5/8, so 3/4 > 5/8.",
+      "example": "Worked example: Which is bigger, 3/4 or 5/8? Rewrite 3/4 with denominator 8: 3/4 = 6/8. Compare 6/8 and 5/8 — 6/8 is bigger, so 3/4 > 5/8.",
+      "questions": [
+        {
+          "q": "Which fraction is the largest?",
+          "options": ["1/2", "3/8", "5/8", "1/4"],
+          "answer": 2,
+          "explain": "Use eighths: 1/2 = 4/8, 3/8 = 3/8, 5/8 = 5/8, 1/4 = 2/8. The largest is 5/8."
+        },
+        {
+          "q": "Which fraction is equivalent to 2/3?",
+          "options": ["4/9", "6/9", "3/6", "8/10"],
+          "answer": 1,
+          "explain": "Multiply top and bottom by 3: 2/3 = 6/9. The others simplify to 4/9, 1/2, and 4/5."
+        },
+        {
+          "q": "Which fraction is the smallest?",
+          "options": ["2/5", "1/3", "3/10", "1/2"],
+          "answer": 2,
+          "explain": "As decimals: 2/5 = 0.4, 1/3 ≈ 0.33, 3/10 = 0.3, 1/2 = 0.5. The smallest is 3/10."
+        },
+        {
+          "q": "Which fraction is between 1/2 and 3/4?",
+          "options": ["7/8", "2/3", "3/8", "4/5"],
+          "answer": 1,
+          "explain": "2/3 ≈ 0.67, which is between 0.5 and 0.75. 7/8 and 4/5 are bigger than 3/4, and 3/8 is smaller than 1/2."
+        }
+      ]
+    },
+    {
+      "id": "g6-1-7",
+      "group": "Grade 6 Math — Unit 1: Number",
+      "title": "1.7 Adding and Subtracting Fractions",
+      "codes": "B2.4 · B2.5",
+      "teach": "Fractions can only be added or subtracted when their denominators match — the pieces must be the same size. If they differ, rewrite one or both fractions with a common denominator first. Then add or subtract the numerators and keep the denominator. Always simplify the answer if you can. For mixed numbers, add the whole numbers and the fractions separately.",
+      "example": "Worked example: 1/2 + 1/4. Rewrite 1/2 as 2/4. Then 2/4 + 1/4 = 3/4.",
+      "questions": [
+        {
+          "q": "What is 1/3 + 1/6?",
+          "options": ["2/9", "1/2", "1/9", "2/3"],
+          "answer": 1,
+          "explain": "Rewrite 1/3 as 2/6. Then 2/6 + 1/6 = 3/6, which simplifies to 1/2."
+        },
+        {
+          "q": "What is 5/8 - 1/4?",
+          "options": ["3/8", "5/4", "1/8", "6/8"],
+          "answer": 0,
+          "explain": "Rewrite 1/4 as 2/8. Then 5/8 - 2/8 = 3/8."
+        },
+        {
+          "q": "What is 2/5 + 3/10?",
+          "options": ["5/15", "6/10", "7/10", "5/5"],
+          "answer": 2,
+          "explain": "Rewrite 2/5 as 4/10. Then 4/10 + 3/10 = 7/10."
+        },
+        {
+          "q": "What is 1 1/2 + 2 1/4?",
+          "options": ["4 3/4", "3 3/4", "3 1/4", "4 1/2"],
+          "answer": 1,
+          "explain": "Wholes: 1 + 2 = 3. Fractions: 1/2 + 1/4 = 2/4 + 1/4 = 3/4. Total: 3 3/4."
+        }
+      ]
+    },
+    {
+      "id": "g6-1-8",
+      "group": "Grade 6 Math — Unit 1: Number",
+      "title": "1.8 Decimals to Thousandths",
+      "codes": "B1.3",
+      "teach": "Decimal places after the point are tenths, hundredths, then thousandths. In 2.463, the 4 is worth 4 tenths (0.4), the 6 is worth 6 hundredths (0.06), and the 3 is worth 3 thousandths (0.003). To compare decimals, line up the places and compare digit by digit from the left — adding zeros at the end can help: 0.54 is the same as 0.540, which is more than 0.405.",
+      "example": "Worked example: 0.375 = 3 tenths + 7 hundredths + 5 thousandths = 0.3 + 0.07 + 0.005.",
+      "questions": [
+        {
+          "q": "In the number 2.463, what is the value of the digit 6?",
+          "options": ["0.6", "0.06", "0.006", "6"],
+          "answer": 1,
+          "explain": "The 6 is in the hundredths place, so its value is 6 hundredths = 0.06."
+        },
+        {
+          "q": "Which decimal is the greatest?",
+          "options": ["0.45", "0.405", "0.54", "0.045"],
+          "answer": 2,
+          "explain": "Compare tenths first: 0.54 has 5 tenths, more than 0.45 and 0.405 (4 tenths) and 0.045 (0 tenths). 0.54 is greatest."
+        },
+        {
+          "q": "How do you write 'seven hundred twenty-five thousandths' as a decimal?",
+          "options": ["0.0725", "7.25", "0.725", "0.7025"],
+          "answer": 2,
+          "explain": "725 thousandths means 725/1000 = 0.725."
+        },
+        {
+          "q": "Round 3.678 to the nearest hundredth.",
+          "options": ["3.67", "3.68", "3.7", "3.678"],
+          "answer": 1,
+          "explain": "The thousandths digit is 8, which is 5 or more, so the hundredths digit rounds up: 3.67 becomes 3.68."
+        }
+      ]
+    },
+    {
+      "id": "g6-1-9",
+      "group": "Grade 6 Math — Unit 1: Number",
+      "title": "1.9 Fractions, Decimals and Percents",
+      "codes": "B2.8",
+      "teach": "Fractions, decimals, and percents are three ways to show the same amount. Percent means 'out of 100': 25% = 25/100 = 0.25. To change a fraction to a decimal, divide the numerator by the denominator: 3/5 = 3 ÷ 5 = 0.6, and as a percent that is 60%. To change a decimal to a percent, multiply by 100 (move the point two places right): 0.45 = 45%.",
+      "example": "Worked example: 1/4 as a decimal and a percent. 1 ÷ 4 = 0.25. Multiply by 100: 0.25 = 25%. So 1/4 = 0.25 = 25%.",
+      "questions": [
+        {
+          "q": "What is 3/5 written as a percent?",
+          "options": ["35%", "60%", "30%", "6%"],
+          "answer": 1,
+          "explain": "3 ÷ 5 = 0.6, and 0.6 x 100 = 60%. So 3/5 = 60%."
+        },
+        {
+          "q": "What is 0.08 written as a fraction in lowest terms?",
+          "options": ["8/10", "4/5", "2/25", "8/100"],
+          "answer": 2,
+          "explain": "0.08 = 8/100. Divide the top and bottom by 4 to simplify: 8/100 = 2/25."
+        },
+        {
+          "q": "Which number is equal to 45%?",
+          "options": ["0.045", "4.5", "0.45", "9/10"],
+          "answer": 2,
+          "explain": "45% means 45/100 = 0.45. (9/10 is 90%, and 0.045 is 4.5%.)"
+        },
+        {
+          "q": "Which is the greatest: 0.3, 1/4, 28%, or 2/10?",
+          "options": ["0.3", "1/4", "28%", "2/10"],
+          "answer": 0,
+          "explain": "As decimals: 0.3, 1/4 = 0.25, 28% = 0.28, 2/10 = 0.2. The greatest is 0.3."
+        }
+      ]
+    },
+    {
+      "id": "g6-1-10",
+      "group": "Grade 6 Math — Unit 1: Number",
+      "title": "1.10 Ratios, Rates and Percents",
+      "codes": "B2.9",
+      "teach": "A ratio compares two amounts, like 4 red marbles to 6 blue marbles, written 4:6. Ratios can be simplified like fractions: 4:6 = 2:3. A rate compares amounts in different units, like $12 for 3 kg. A unit rate has 1 as the second number: $12 ÷ 3 = $4 per kg. To find a percent of a number, change the percent to a decimal and multiply: 25% of 80 = 0.25 x 80 = 20.",
+      "example": "Worked example: 4 red marbles and 6 blue marbles. The ratio red:blue is 4:6. Divide both sides by 2 to simplify: 2:3.",
+      "questions": [
+        {
+          "q": "What is the ratio 6:9 in simplest form?",
+          "options": ["2:3", "3:2", "1:3", "9:6"],
+          "answer": 0,
+          "explain": "Divide both sides by 3: 6 ÷ 3 = 2 and 9 ÷ 3 = 3, so 6:9 = 2:3."
+        },
+        {
+          "q": "5 pens cost $10. What is the unit price for 1 pen?",
+          "options": ["$0.50", "$5.00", "$2.00", "$50.00"],
+          "answer": 2,
+          "explain": "$10 ÷ 5 pens = $2 per pen."
+        },
+        {
+          "q": "What is 25% of 80?",
+          "options": ["25", "20", "40", "16"],
+          "answer": 1,
+          "explain": "25% = 0.25. 0.25 x 80 = 20."
+        },
+        {
+          "q": "In a class, the ratio of boys to girls is 3:2. If there are 10 girls, how many boys are there?",
+          "options": ["12", "15", "20", "6"],
+          "answer": 1,
+          "explain": "Girls are 2 parts = 10, so 1 part = 5. Boys are 3 parts: 3 x 5 = 15 boys."
+        }
+      ]
+    }
+  ]
+}
