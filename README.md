@@ -15,7 +15,7 @@ external assets or CDNs. Everything is served by one file.
 | `server.py` | The whole server: pages, JSON API, in-memory class state |
 | `index.html` | Student page: join a class + solo practice |
 | `teacher.html` | Teacher console (PIN protected) |
-| `lessons.json` | All lesson content (18 lessons) |
+| `lessons.json` | All lesson content (19 lessons) |
 | `config.json` | Teacher PIN and saved Zoom link |
 | `README.md` | This file |
 
@@ -76,6 +76,10 @@ the student's own browser (localStorage). No account, no code.
   1.1–1.10, each tagged with its expectation code(s), each with teach
   text, a worked example, and 4 multiple-choice questions with
   explanations.
+- Grade 3 Writing — Types of Writing: all 8 writing types (Descriptive,
+  Narrative, Recount, Explanatory, Persuasive, Procedural/How-to,
+  Compare & Contrast, Friendly Letter), with 2 Socratic opener
+  questions, a teaching picture, a worked example, and 10 questions.
 
 To add or edit lessons, edit `lessons.json` and restart the server.
 

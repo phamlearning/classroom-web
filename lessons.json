@@ -4288,6 +4288,242 @@
      "Thank you, savvy shoppers and ratio experts. Buzzy and I will see you next time!"
     ]
    }
+  },
+  {
+   "id": "g3-writing-1",
+   "group": "Grade 3 Writing",
+   "title": "Writing 1: Types of Writing",
+   "teach": "Good writing comes in different types, and each type has its own job. Descriptive writing paints a picture with words, narrative writing tells a story, and recount writing retells something that really happened. Explanatory writing tells how or why something works, and persuasive writing tries to convince the reader. Procedural writing gives steps in order, like a recipe, and compare-and-contrast writing shows how two things are alike and different. A friendly letter is a message to someone you know, with a greeting, a body, and a closing. Every type needs a beginning, a middle, and an ending — and your own voice.",
+   "example": "Example: 'The fluffy white cat slept all afternoon in a warm, sunny spot.' It paints a picture with words, so it is DESCRIPTIVE writing.",
+   "questions": [
+    {
+     "q": "Read this: 'The fluffy white cat slept all afternoon in a warm, sunny spot by the window.' What kind of writing is it?",
+     "options": [
+      "Descriptive",
+      "Procedural",
+      "Persuasive",
+      "Friendly letter"
+     ],
+     "answer": 0,
+     "explain": "It paints a picture with describing words like fluffy, white, warm and sunny — so it is descriptive writing."
+    },
+    {
+     "q": "Which kind of writing tells a made-up story with characters?",
+     "options": [
+      "Recount",
+      "Narrative",
+      "Explanatory",
+      "Compare and contrast"
+     ],
+     "answer": 1,
+     "explain": "A narrative tells a story — it has characters, a problem, and a beginning, middle and end."
+    },
+    {
+     "q": "Look at the picture. What kind of writing is this?",
+     "graphic": "<svg viewBox=\"0 0 220 130\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"An envelope of a friendly letter\"><rect x=\"30\" y=\"28\" width=\"160\" height=\"76\" rx=\"4\" fill=\"#ffffff\" stroke=\"#233044\" stroke-width=\"2\"/><path d=\"M30 28 L110 78 L190 28\" fill=\"none\" stroke=\"#233044\" stroke-width=\"2\"/><text x=\"45\" y=\"62\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"17\" fill=\"#233044\">Dear Mia,</text><text x=\"45\" y=\"84\" font-family=\"Trebuchet MS, Arial\" font-size=\"12\" fill=\"#5a6b82\">How are you?</text><rect x=\"160\" y=\"36\" width=\"20\" height=\"24\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"2\"/><line x1=\"48\" y1=\"94\" x2=\"100\" y2=\"94\" stroke=\"#b8c6d8\" stroke-width=\"2\"/></svg>",
+     "options": [
+      "Procedural",
+      "Friendly letter",
+      "Descriptive",
+      "Explanatory"
+     ],
+     "answer": 1,
+     "explain": "It starts with 'Dear Mia' — a greeting to someone you know — so it is a friendly letter."
+    },
+    {
+     "q": "True or false: A recount tells about something that really happened.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True! A recount retells a real event — like what you did on the weekend."
+    },
+    {
+     "q": "Read this: 'First, put on your shoes. Next, tie your laces. Last, grab your bag.' What kind of writing is it?",
+     "options": [
+      "Persuasive",
+      "Narrative",
+      "Procedural",
+      "Descriptive"
+     ],
+     "answer": 2,
+     "explain": "It gives steps in order — first, next, last — so it is procedural, or how-to, writing."
+    },
+    {
+     "q": "Which sentence is trying to PERSUADE you?",
+     "options": [
+      "'Mix the flour and the sugar.'",
+      "'The park is big and green.'",
+      "'You should join the art club — it is the most fun club in school!'",
+      "'On Saturday, we went to the farm.'"
+     ],
+     "answer": 2,
+     "explain": "'You should join the art club' is trying to convince you — that is persuasive writing."
+    },
+    {
+     "q": "Look at the picture. What kind of writing compares two things like this?",
+     "graphic": "<svg viewBox=\"0 0 220 130\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A cat and a dog side by side\"><polygon points=\"42,48 52,28 62,46\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"2\"/><polygon points=\"82,48 72,28 62,46\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"2\"/><circle cx=\"62\" cy=\"66\" r=\"26\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"2\"/><circle cx=\"53\" cy=\"62\" r=\"2.5\" fill=\"#233044\"/><circle cx=\"71\" cy=\"62\" r=\"2.5\" fill=\"#233044\"/><polygon points=\"62,70 57,74 67,74\" fill=\"#e67e22\" stroke=\"#233044\" stroke-width=\"1\"/><line x1=\"40\" y1=\"70\" x2=\"24\" y2=\"66\" stroke=\"#233044\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"40\" y1=\"76\" x2=\"24\" y2=\"80\" stroke=\"#233044\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"84\" y1=\"70\" x2=\"100\" y2=\"66\" stroke=\"#233044\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"84\" y1=\"76\" x2=\"100\" y2=\"80\" stroke=\"#233044\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"62\" y=\"108\" text-anchor=\"middle\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#233044\">CAT</text><text x=\"110\" y=\"74\" text-anchor=\"middle\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"20\" fill=\"#1d4e89\">VS</text><ellipse cx=\"136\" cy=\"58\" rx=\"8\" ry=\"14\" fill=\"#8d5a2b\" stroke=\"#233044\" stroke-width=\"2\" transform=\"rotate(20 136 58)\"/><ellipse cx=\"184\" cy=\"58\" rx=\"8\" ry=\"14\" fill=\"#8d5a2b\" stroke=\"#233044\" stroke-width=\"2\" transform=\"rotate(-20 184 58)\"/><circle cx=\"160\" cy=\"66\" r=\"26\" fill=\"#d2a679\" stroke=\"#233044\" stroke-width=\"2\"/><circle cx=\"151\" cy=\"62\" r=\"2.5\" fill=\"#233044\"/><circle cx=\"169\" cy=\"62\" r=\"2.5\" fill=\"#233044\"/><ellipse cx=\"160\" cy=\"74\" rx=\"6\" ry=\"4\" fill=\"#233044\"/><path d=\"M160 78 Q154 84 148 80\" fill=\"none\" stroke=\"#233044\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><path d=\"M160 78 Q166 84 172 80\" fill=\"none\" stroke=\"#233044\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"160\" y=\"108\" text-anchor=\"middle\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#233044\">DOG</text></svg>",
+     "options": [
+      "Recount",
+      "Compare and contrast",
+      "Friendly letter",
+      "Explanatory"
+     ],
+     "answer": 1,
+     "explain": "It shows how a cat and a dog are alike and different — that is compare-and-contrast writing."
+    },
+    {
+     "q": "Which kind of writing explains HOW or WHY something works?",
+     "options": [
+      "Narrative",
+      "Descriptive",
+      "Explanatory",
+      "Friendly letter"
+     ],
+     "answer": 2,
+     "explain": "Explanatory writing explains how or why — like how a seed grows into a plant."
+    },
+    {
+     "q": "Read this: 'On Sunday, my family and I went to the beach. We built a big sandcastle.' What kind of writing is it?",
+     "options": [
+      "Procedural",
+      "Recount",
+      "Persuasive",
+      "Descriptive"
+     ],
+     "answer": 1,
+     "explain": "It retells something that really happened — a real day at the beach — so it is a recount."
+    },
+    {
+     "q": "Look at the picture. What kind of writing is this?",
+     "graphic": "<svg viewBox=\"0 0 220 130\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A recipe card for making a sandwich\"><rect x=\"22\" y=\"12\" width=\"176\" height=\"106\" rx=\"8\" fill=\"#fff8e1\" stroke=\"#ffb703\" stroke-width=\"2\"/><text x=\"110\" y=\"34\" text-anchor=\"middle\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"12\" fill=\"#233044\">How to Make a Sandwich</text><text x=\"36\" y=\"58\" font-family=\"Trebuchet MS, Arial\" font-size=\"13\" fill=\"#233044\">1. Spread the butter.</text><text x=\"36\" y=\"78\" font-family=\"Trebuchet MS, Arial\" font-size=\"13\" fill=\"#233044\">2. Add the cheese.</text><text x=\"36\" y=\"98\" font-family=\"Trebuchet MS, Arial\" font-size=\"13\" fill=\"#233044\">3. Eat it up!</text></svg>",
+     "options": [
+      "Descriptive",
+      "Narrative",
+      "Procedural",
+      "Compare and contrast"
+     ],
+     "answer": 2,
+     "explain": "It lists steps in order to show how to do something — that is procedural writing."
+    }
+   ],
+   "opener": [
+    {
+     "q": "How many different kinds of writing do you think there are?",
+     "choices": [
+      "Just one — writing is writing!",
+      "Two or three",
+      "Eight — a whole toolbox!"
+     ],
+     "reply": "Great guess! Let's count them together…"
+    },
+    {
+     "q": "Which of these is a kind of writing?",
+     "choices": [
+      "A recipe that tells you the steps",
+      "A shopping list",
+      "A drawing with no words"
+     ],
+     "reply": "Good thinking! Let's see all the kinds…"
+    }
+   ],
+   "graphic": "<svg viewBox=\"0 0 320 165\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Eight cards, one for each kind of writing\"><text x=\"160\" y=\"15\" text-anchor=\"middle\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#1d4e89\">8 KINDS OF WRITING</text><rect x=\"6\" y=\"24\" width=\"72\" height=\"60\" rx=\"8\" fill=\"#e3f2fd\" stroke=\"#233044\" stroke-width=\"1.5\"/><circle cx=\"39\" cy=\"43\" r=\"9\" fill=\"#ffffff\" stroke=\"#233044\" stroke-width=\"2\"/><line x1=\"46\" y1=\"50\" x2=\"53\" y2=\"57\" stroke=\"#233044\" stroke-width=\"3\" stroke-linecap=\"round\"/><text x=\"42\" y=\"74\" text-anchor=\"middle\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#233044\">DESCRIBE</text><rect x=\"83\" y=\"24\" width=\"72\" height=\"60\" rx=\"8\" fill=\"#fff3e0\" stroke=\"#233044\" stroke-width=\"1.5\"/><path d=\"M107 38 Q119 33 131 38 L131 55 Q119 50 107 55 Z\" fill=\"#ffffff\" stroke=\"#233044\" stroke-width=\"2\"/><line x1=\"119\" y1=\"35\" x2=\"119\" y2=\"52\" stroke=\"#233044\" stroke-width=\"1.5\"/><text x=\"119\" y=\"74\" text-anchor=\"middle\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#233044\">STORY</text><rect x=\"160\" y=\"24\" width=\"72\" height=\"60\" rx=\"8\" fill=\"#e8f5e9\" stroke=\"#233044\" stroke-width=\"1.5\"/><circle cx=\"196\" cy=\"46\" r=\"10\" fill=\"#ffffff\" stroke=\"#233044\" stroke-width=\"2\"/><line x1=\"196\" y1=\"46\" x2=\"196\" y2=\"39\" stroke=\"#233044\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"196\" y1=\"46\" x2=\"201\" y2=\"46\" stroke=\"#233044\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"196\" y=\"74\" text-anchor=\"middle\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#233044\">RETELL</text><rect x=\"237\" y=\"24\" width=\"72\" height=\"60\" rx=\"8\" fill=\"#fce4ec\" stroke=\"#233044\" stroke-width=\"1.5\"/><circle cx=\"273\" cy=\"44\" r=\"8\" fill=\"#fff59d\" stroke=\"#233044\" stroke-width=\"2\"/><line x1=\"269\" y1=\"54\" x2=\"277\" y2=\"54\" stroke=\"#233044\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"270\" y1=\"57\" x2=\"276\" y2=\"57\" stroke=\"#233044\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"265\" y1=\"37\" x2=\"262\" y2=\"34\" stroke=\"#233044\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><line x1=\"281\" y1=\"37\" x2=\"284\" y2=\"34\" stroke=\"#233044\" stroke-width=\"1.5\" stroke-linecap=\"round\"/><text x=\"273\" y=\"74\" text-anchor=\"middle\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#233044\">EXPLAIN</text><rect x=\"6\" y=\"92\" width=\"72\" height=\"60\" rx=\"8\" fill=\"#f3e5f5\" stroke=\"#233044\" stroke-width=\"1.5\"/><polygon points=\"31,111 48,104 48,122 31,117\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"2\"/><line x1=\"36\" y1=\"119\" x2=\"34\" y2=\"126\" stroke=\"#233044\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M52 108 Q56 114 52 120\" fill=\"none\" stroke=\"#233044\" stroke-width=\"2\" stroke-linecap=\"round\"/><text x=\"42\" y=\"142\" text-anchor=\"middle\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#233044\">CONVINCE</text><rect x=\"83\" y=\"92\" width=\"72\" height=\"60\" rx=\"8\" fill=\"#fffde7\" stroke=\"#233044\" stroke-width=\"1.5\"/><text x=\"108\" y=\"111\" text-anchor=\"middle\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#233044\">1</text><text x=\"108\" y=\"119\" text-anchor=\"middle\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#233044\">2</text><text x=\"108\" y=\"127\" text-anchor=\"middle\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"9\" fill=\"#233044\">3</text><rect x=\"114\" y=\"106\" width=\"18\" height=\"5\" rx=\"2\" fill=\"#2d8cff\" stroke=\"#233044\" stroke-width=\"1\"/><rect x=\"114\" y=\"114\" width=\"18\" height=\"5\" rx=\"2\" fill=\"#2d8cff\" stroke=\"#233044\" stroke-width=\"1\"/><rect x=\"114\" y=\"122\" width=\"18\" height=\"5\" rx=\"2\" fill=\"#2d8cff\" stroke=\"#233044\" stroke-width=\"1\"/><text x=\"119\" y=\"142\" text-anchor=\"middle\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#233044\">STEPS</text><rect x=\"160\" y=\"92\" width=\"72\" height=\"60\" rx=\"8\" fill=\"#e0f2f1\" stroke=\"#233044\" stroke-width=\"1.5\"/><line x1=\"196\" y1=\"103\" x2=\"196\" y2=\"123\" stroke=\"#233044\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"185\" y1=\"106\" x2=\"207\" y2=\"106\" stroke=\"#233044\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M185 106 L181 116 L189 116 Z\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"1.5\"/><path d=\"M207 106 L203 116 L211 116 Z\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"1.5\"/><circle cx=\"196\" cy=\"103\" r=\"2\" fill=\"#233044\"/><text x=\"196\" y=\"142\" text-anchor=\"middle\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#233044\">COMPARE</text><rect x=\"237\" y=\"92\" width=\"72\" height=\"60\" rx=\"8\" fill=\"#efebe9\" stroke=\"#233044\" stroke-width=\"1.5\"/><rect x=\"261\" y=\"106\" width=\"24\" height=\"16\" rx=\"2\" fill=\"#ffffff\" stroke=\"#233044\" stroke-width=\"2\"/><path d=\"M261 106 L273 115 L285 106\" fill=\"none\" stroke=\"#233044\" stroke-width=\"2\"/><text x=\"273\" y=\"142\" text-anchor=\"middle\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"11\" fill=\"#233044\">LETTER</text></svg>",
+   "fact": "Honeybees tell each other where to find flowers with a special waggle dance — it is like writing directions with your whole body!",
+   "say": {
+    "opener": [
+     "Good morning, writers! How are you today? Wiggle your writing fingers — we are going to need them.",
+     "Today we are going to open a whole toolbox of writing — eight different kinds, and each one has its own special job.",
+     "Buzzy has two guessing questions for you first. There are no wrong guesses — just good thinking.",
+     "Make your best prediction, super thinkers, and tap your answer on your screen.",
+     "When you have guessed, sit up tall — great writers sit up tall."
+    ],
+    "teach": [
+     {
+      "label": "Step 1 — Teach the idea",
+      "lines": [
+       "Here is the big idea, writers: writing comes in different types, and each type has its own job.",
+       "Descriptive writing paints a picture with words. Narrative writing tells a story. Recount writing retells something that really happened.",
+       "Explanatory writing tells how or why something works. Persuasive writing tries to convince the reader.",
+       "Procedural writing gives steps in order. Compare-and-contrast writing shows how two things are alike and different. And a friendly letter is a message to someone you know."
+      ]
+     },
+     {
+      "label": "Step 2 — Look at the picture",
+      "lines": [
+       "Look at the picture on your screen: eight cards, eight kinds of writing — your whole writing toolbox.",
+       "Point to the card for a story. Now point to the card for steps. Which card would you pick to tell a friend about your weekend?",
+       "Tell your partner your favourite kind of writing so far, and why you like it."
+      ]
+     },
+     {
+      "label": "Step 3 — Work the example",
+      "lines": [
+       "Now watch the example: 'The fluffy white cat slept all afternoon in a warm, sunny spot.'",
+       "It paints a picture with words — fluffy, white, warm, sunny — so it is DESCRIPTIVE writing.",
+       "Quick check before we play: show me a thumbs up if you can picture that cat in your mind. Yes — that is what describing words do!"
+      ]
+     }
+    ],
+    "questions": [
+     [
+      "Question 1, everybody — eyes on the screen. Read it with me: 'The fluffy white cat slept all afternoon in a warm, sunny spot by the window. What kind of writing is it?'",
+      "Take ten seconds of quiet think time. No hands yet — just think, and let that brain of yours work.",
+      "The answer is 'Descriptive'. It paints a picture with describing words like fluffy, white, warm and sunny. If you got it, give yourself a quiet pat on the back — great work!"
+     ],
+     [
+      "Here comes question 2. Listen carefully, and read along in your head: 'Which kind of writing tells a made-up story with characters?'",
+      "Tell your partner what you think, and why. You have twenty seconds — go, and listen to each other!",
+      "The answer is 'Narrative'. A narrative tells a story with characters, a problem, and a beginning, middle and end. Well done if you chose that — and if you did not, now you know for next time, and that is learning too."
+     ],
+     [
+      "Question 3 — look at the picture on your screen. Here it is: 'Look at the picture. What kind of writing is this?'",
+      "Show me on your fingers when you have an answer. I am looking for lots of hands before anyone taps.",
+      "The answer is 'Friendly letter'. It starts with 'Dear Mia' — a greeting to someone you know — so it is a friendly letter. Fantastic thinking, class. I saw some brilliant strategies out there!"
+     ],
+     [
+      "Ready for question 4? Read it out loud with me: 'True or false: A recount tells about something that really happened.'",
+      "Think in your head first, then tap your answer when you are sure. Remember, your first careful thought is your best thought.",
+      "The answer is 'True'. A recount retells something that really happened — like what you did on the weekend. Give a thumbs up if you got it. Thumbs sideways if you almost had it — almost is how learning grows!"
+     ],
+     [
+      "Number 5, class. Let us say it together: 'First, put on your shoes. Next, tie your laces. Last, grab your bag. What kind of writing is it?'",
+      "Talk it over with your partner first: what is this question really asking us? Then make your choice together.",
+      "The answer is 'Procedural'. It gives steps in order — first, next, last — so it is procedural, or how-to, writing. Buzzy is doing a happy loop-the-loop for everyone who gave it a real try!"
+     ],
+     [
+      "Question 6, everybody — eyes on the screen. Read it with me: 'Which sentence is trying to PERSUADE you?'",
+      "Take ten seconds of quiet think time. No hands yet — just think, and let that brain of yours work.",
+      "The answer is 'You should join the art club — it is the most fun club in school!' That sentence is trying to convince you, so it is persuasive writing. If you got it, give yourself a quiet pat on the back — great work!"
+     ],
+     [
+      "Here comes question 7. Listen carefully, and look at the picture: 'What kind of writing compares two things like this?'",
+      "Tell your partner what you think, and why. You have twenty seconds — go, and listen to each other!",
+      "The answer is 'Compare and contrast'. It shows how two things — a cat and a dog — are alike and different. Well done if you chose that — and if you did not, now you know for next time, and that is learning too."
+     ],
+     [
+      "Question 8 — this one is a real thinker. Here it is: 'Which kind of writing explains HOW or WHY something works?'",
+      "Show me on your fingers when you have an answer. I am looking for lots of hands before anyone taps.",
+      "The answer is 'Explanatory'. Explanatory writing explains how or why something works — like how a seed grows into a plant. Fantastic thinking, class. I saw some brilliant strategies out there!"
+     ],
+     [
+      "Ready for question 9? Read it out loud with me: 'On Sunday, my family and I went to the beach. We built a big sandcastle. What kind of writing is it?'",
+      "Think in your head first, then tap your answer when you are sure. Remember, your first careful thought is your best thought.",
+      "The answer is 'Recount'. It retells something that really happened — a real day at the beach — so it is a recount. Give a thumbs up if you got it. Thumbs sideways if you almost had it — almost is how learning grows!"
+     ],
+     [
+      "Number 10, class — our last one! Let us say it together: 'Look at the picture. What kind of writing is this?'",
+      "Talk it over with your partner first: what is this question really asking us? Then make your choice together.",
+      "The answer is 'Procedural'. It lists steps in order to show how to do something — that is procedural writing. Buzzy is doing a happy loop-the-loop for everyone who gave it a real try!"
+     ]
+    ],
+    "closing": [
+     "Brilliant work, writers! Today you met all eight kinds of writing — describe, story, retell, explain, convince, steps, compare, and letter.",
+     "You spotted each type like pros, and Buzzy is very impressed.",
+     "Tonight, pick one kind and write three sentences in it — a tiny story, a little letter, or steps for your favourite sandwich.",
+     "Thank you, class. Buzzy and I will see you at the next writing adventure!"
+    ]
+   }
   }
  ]
 }
