@@ -4524,6 +4524,334 @@
      "Thank you, class. Buzzy and I will see you at the next writing adventure!"
     ]
    }
+  },
+  {
+   "id": "read-1-interactive",
+   "group": "Starter Reading",
+   "title": "Reading 1: The Sun and the Cat — Interactive",
+   "words": [
+    "sun",
+    "cat"
+   ],
+   "passage": "The sun is up. The sun is hot. A cat sits in the sun. The cat is happy. The cat naps in the warm sun.",
+   "passage_graphic": "<svg viewBox=\"0 0 320 190\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"A happy cat napping in the warm sun\">\n<rect x=\"0\" y=\"0\" width=\"320\" height=\"190\" fill=\"#eaf6ff\"/>\n<rect x=\"0\" y=\"140\" width=\"320\" height=\"50\" fill=\"#a8dba8\"/>\n<g stroke=\"#e09f00\" stroke-width=\"5\" stroke-linecap=\"round\">\n<line x1=\"160\" y1=\"15\" x2=\"160\" y2=\"27\"/><line x1=\"160\" y1=\"93\" x2=\"160\" y2=\"105\"/>\n<line x1=\"115\" y1=\"60\" x2=\"127\" y2=\"60\"/><line x1=\"193\" y1=\"60\" x2=\"205\" y2=\"60\"/>\n<line x1=\"128\" y1=\"28\" x2=\"137\" y2=\"37\"/><line x1=\"183\" y1=\"83\" x2=\"192\" y2=\"92\"/>\n<line x1=\"192\" y1=\"28\" x2=\"183\" y2=\"37\"/><line x1=\"137\" y1=\"83\" x2=\"128\" y2=\"92\"/></g>\n<circle cx=\"160\" cy=\"60\" r=\"27\" fill=\"#ffb703\" stroke=\"#e09f00\" stroke-width=\"2\"/>\n<circle cx=\"151\" cy=\"56\" r=\"2.6\" fill=\"#233044\"/><circle cx=\"169\" cy=\"56\" r=\"2.6\" fill=\"#233044\"/>\n<path d=\"M152 66 Q160 72 168 66\" fill=\"none\" stroke=\"#233044\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<ellipse cx=\"160\" cy=\"152\" rx=\"46\" ry=\"17\" fill=\"#f4a259\" stroke=\"#233044\" stroke-width=\"2\"/>\n<path d=\"M118 146 Q100 138 104 124\" fill=\"none\" stroke=\"#f4a259\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n<circle cx=\"202\" cy=\"140\" r=\"16\" fill=\"#f4a259\" stroke=\"#233044\" stroke-width=\"2\"/>\n<polygon points=\"191,129 193,114 202,125\" fill=\"#f4a259\" stroke=\"#233044\" stroke-width=\"2\"/>\n<polygon points=\"206,125 215,114 217,129\" fill=\"#f4a259\" stroke=\"#233044\" stroke-width=\"2\"/>\n<path d=\"M194 140 Q197 143 200 140\" fill=\"none\" stroke=\"#233044\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M204 140 Q207 143 210 140\" fill=\"none\" stroke=\"#233044\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n<path d=\"M199 148 Q202 150 205 148\" fill=\"none\" stroke=\"#233044\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n</svg>",
+   "opener": [
+    {
+     "q": "Look outside! What gives us light and makes us warm?",
+     "choices": [
+      "The sun",
+      "The moon",
+      "A lamp"
+     ],
+     "reply": "Good thinking! Let's find out together…"
+    },
+    {
+     "q": "Which animal says 'meow' and loves to nap?",
+     "choices": [
+      "A cat",
+      "A pig",
+      "A fish"
+     ],
+     "reply": "Interesting guess! Let's read the story and see…"
+    }
+   ],
+   "teach": "Today we read two sight words: SUN and CAT. Sight words are words we can read right away, without sounding them out. Look at the word SUN — it names the big, hot light in the sky. CAT names a small pet with whiskers and a tail. But today we will do more than read — we will type the words, drag them to their pictures, and match them to the story. Buzzy will play along with us, so watch your screen and get your fingers ready!",
+   "graphic": "<svg viewBox=\"0 0 320 190\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"The sun shining on a cat\">\n<g stroke=\"#e09f00\" stroke-width=\"4\" stroke-linecap=\"round\">\n<line x1=\"55\" y1=\"8\" x2=\"55\" y2=\"18\"/><line x1=\"55\" y1=\"92\" x2=\"55\" y2=\"102\"/>\n<line x1=\"13\" y1=\"50\" x2=\"23\" y2=\"50\"/><line x1=\"87\" y1=\"50\" x2=\"97\" y2=\"50\"/>\n<line x1=\"25\" y1=\"20\" x2=\"32\" y2=\"27\"/><line x1=\"78\" y1=\"73\" x2=\"85\" y2=\"80\"/>\n<line x1=\"85\" y1=\"20\" x2=\"78\" y2=\"27\"/><line x1=\"32\" y1=\"73\" x2=\"25\" y2=\"80\"/></g>\n<circle cx=\"55\" cy=\"50\" r=\"24\" fill=\"#ffb703\" stroke=\"#e09f00\" stroke-width=\"2\"/>\n<rect x=\"0\" y=\"156\" width=\"320\" height=\"34\" fill=\"#a8dba8\"/>\n<ellipse cx=\"215\" cy=\"136\" rx=\"36\" ry=\"20\" fill=\"#f4a259\" stroke=\"#233044\" stroke-width=\"2\"/>\n<path d=\"M182 130 Q160 114 170 96\" fill=\"none\" stroke=\"#f4a259\" stroke-width=\"7\" stroke-linecap=\"round\"/>\n<circle cx=\"247\" cy=\"114\" r=\"17\" fill=\"#f4a259\" stroke=\"#233044\" stroke-width=\"2\"/>\n<polygon points=\"235,102 238,86 247,98\" fill=\"#f4a259\" stroke=\"#233044\" stroke-width=\"2\"/>\n<polygon points=\"253,98 262,86 265,102\" fill=\"#f4a259\" stroke=\"#233044\" stroke-width=\"2\"/>\n<circle cx=\"241\" cy=\"112\" r=\"2.4\" fill=\"#233044\"/><circle cx=\"253\" cy=\"112\" r=\"2.4\" fill=\"#233044\"/>\n<path d=\"M243 120 Q247 123 251 120\" fill=\"none\" stroke=\"#233044\" stroke-width=\"2\"/>\n<text x=\"55\" y=\"128\" text-anchor=\"middle\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#233044\">SUN</text>\n<text x=\"218\" y=\"180\" text-anchor=\"middle\" font-family=\"Trebuchet MS, Arial\" font-weight=\"bold\" font-size=\"14\" fill=\"#233044\">CAT</text>\n</svg>",
+   "example": "Point and read: 'The SUN is up.' The word SUN is the thing that shines in the sky. 'A CAT sits in the sun.' The word CAT is the animal that is sitting. Now we will play with these words — type them, drag them, and match them!",
+   "fact": "The sun is a star — it is the closest star to Earth!",
+   "questions": [
+    {
+     "kind": "type",
+     "q": "Look at the picture. Type the word you see!",
+     "graphic": "<svg viewBox=\"0 0 220 130\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><line x1=\"144\" y1=\"62\" x2=\"154\" y2=\"62\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"134\" y1=\"86\" x2=\"141\" y2=\"93\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"110\" y1=\"96\" x2=\"110\" y2=\"106\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"86\" y1=\"86\" x2=\"79\" y2=\"93\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"76\" y1=\"62\" x2=\"66\" y2=\"62\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"86\" y1=\"38\" x2=\"79\" y2=\"31\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"110\" y1=\"28\" x2=\"110\" y2=\"18\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"134\" y1=\"38\" x2=\"141\" y2=\"31\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"110\" cy=\"62\" r=\"30\" fill=\"#ffcf3f\" stroke=\"#233044\" stroke-width=\"3\"/></svg>",
+     "letters": 3,
+     "answer_text": "sun",
+     "explain": "The picture shows the sun. S-U-N spells SUN!"
+    },
+    {
+     "kind": "type",
+     "q": "Look at the picture. Type the word you see!",
+     "graphic": "<svg viewBox=\"0 0 220 130\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><ellipse cx=\"128\" cy=\"92\" rx=\"40\" ry=\"20\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"3\"/><circle cx=\"84\" cy=\"70\" r=\"17\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"3\"/><polygon points=\"72,58 76,42 86,54\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"3\"/><polygon points=\"88,54 98,42 100,60\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"3\"/><path d=\"M166 88 Q196 78 190 56\" fill=\"none\" stroke=\"#233044\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"79\" cy=\"68\" r=\"2.4\" fill=\"#233044\"/><circle cx=\"91\" cy=\"68\" r=\"2.4\" fill=\"#233044\"/><line x1=\"66\" y1=\"76\" x2=\"52\" y2=\"73\" stroke=\"#233044\" stroke-width=\"2\"/><line x1=\"66\" y1=\"80\" x2=\"52\" y2=\"82\" stroke=\"#233044\" stroke-width=\"2\"/><line x1=\"100\" y1=\"76\" x2=\"114\" y2=\"73\" stroke=\"#233044\" stroke-width=\"2\"/><line x1=\"100\" y1=\"80\" x2=\"114\" y2=\"82\" stroke=\"#233044\" stroke-width=\"2\"/></svg>",
+     "letters": 3,
+     "answer_text": "cat",
+     "explain": "The picture shows a cat. C-A-T spells CAT!"
+    },
+    {
+     "kind": "drag",
+     "mode": "letters",
+     "q": "Drag the letters into the boxes to build the word.",
+     "tiles": [
+      "N",
+      "S",
+      "U"
+     ],
+     "slots": 3,
+     "answer_text": "sun",
+     "explain": "S-U-N spells SUN — the big, hot light in the sky!"
+    },
+    {
+     "kind": "drag",
+     "mode": "word-picture",
+     "q": "Drag each word to its picture.",
+     "tiles": [
+      "SUN",
+      "CAT"
+     ],
+     "targets": [
+      {
+       "id": "sun",
+       "graphic": "<svg viewBox=\"0 0 220 130\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><line x1=\"144\" y1=\"62\" x2=\"154\" y2=\"62\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"134\" y1=\"86\" x2=\"141\" y2=\"93\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"110\" y1=\"96\" x2=\"110\" y2=\"106\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"86\" y1=\"86\" x2=\"79\" y2=\"93\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"76\" y1=\"62\" x2=\"66\" y2=\"62\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"86\" y1=\"38\" x2=\"79\" y2=\"31\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"110\" y1=\"28\" x2=\"110\" y2=\"18\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"134\" y1=\"38\" x2=\"141\" y2=\"31\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"110\" cy=\"62\" r=\"30\" fill=\"#ffcf3f\" stroke=\"#233044\" stroke-width=\"3\"/></svg>"
+      },
+      {
+       "id": "cat",
+       "graphic": "<svg viewBox=\"0 0 220 130\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><ellipse cx=\"128\" cy=\"92\" rx=\"40\" ry=\"20\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"3\"/><circle cx=\"84\" cy=\"70\" r=\"17\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"3\"/><polygon points=\"72,58 76,42 86,54\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"3\"/><polygon points=\"88,54 98,42 100,60\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"3\"/><path d=\"M166 88 Q196 78 190 56\" fill=\"none\" stroke=\"#233044\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"79\" cy=\"68\" r=\"2.4\" fill=\"#233044\"/><circle cx=\"91\" cy=\"68\" r=\"2.4\" fill=\"#233044\"/><line x1=\"66\" y1=\"76\" x2=\"52\" y2=\"73\" stroke=\"#233044\" stroke-width=\"2\"/><line x1=\"66\" y1=\"80\" x2=\"52\" y2=\"82\" stroke=\"#233044\" stroke-width=\"2\"/><line x1=\"100\" y1=\"76\" x2=\"114\" y2=\"73\" stroke=\"#233044\" stroke-width=\"2\"/><line x1=\"100\" y1=\"80\" x2=\"114\" y2=\"82\" stroke=\"#233044\" stroke-width=\"2\"/></svg>"
+      }
+     ],
+     "answer_map": {
+      "SUN": "sun",
+      "CAT": "cat"
+     },
+     "explain": "SUN goes with the sun, and CAT goes with the cat!"
+    },
+    {
+     "kind": "drag",
+     "mode": "letters",
+     "q": "Drag the letters into the boxes to build the word.",
+     "tiles": [
+      "T",
+      "C",
+      "A"
+     ],
+     "slots": 3,
+     "answer_text": "cat",
+     "explain": "C-A-T spells CAT — the pet that says meow!"
+    },
+    {
+     "kind": "match",
+     "q": "Match each word to its picture. Tap a word, then tap its picture.",
+     "left": [
+      {
+       "id": "w-sun",
+       "text": "SUN"
+      },
+      {
+       "id": "w-cat",
+       "text": "CAT"
+      },
+      {
+       "id": "w-buzzy",
+       "text": "BUZZY"
+      }
+     ],
+     "right": [
+      {
+       "id": "p-cat",
+       "graphic": "<svg viewBox=\"0 0 220 130\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><ellipse cx=\"128\" cy=\"92\" rx=\"40\" ry=\"20\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"3\"/><circle cx=\"84\" cy=\"70\" r=\"17\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"3\"/><polygon points=\"72,58 76,42 86,54\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"3\"/><polygon points=\"88,54 98,42 100,60\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"3\"/><path d=\"M166 88 Q196 78 190 56\" fill=\"none\" stroke=\"#233044\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"79\" cy=\"68\" r=\"2.4\" fill=\"#233044\"/><circle cx=\"91\" cy=\"68\" r=\"2.4\" fill=\"#233044\"/><line x1=\"66\" y1=\"76\" x2=\"52\" y2=\"73\" stroke=\"#233044\" stroke-width=\"2\"/><line x1=\"66\" y1=\"80\" x2=\"52\" y2=\"82\" stroke=\"#233044\" stroke-width=\"2\"/><line x1=\"100\" y1=\"76\" x2=\"114\" y2=\"73\" stroke=\"#233044\" stroke-width=\"2\"/><line x1=\"100\" y1=\"80\" x2=\"114\" y2=\"82\" stroke=\"#233044\" stroke-width=\"2\"/></svg>"
+      },
+      {
+       "id": "p-buzzy",
+       "graphic": "<svg viewBox=\"0 0 130 110\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Buzzy the Bee\">\n    <ellipse cx=\"56\" cy=\"28\" rx=\"21\" ry=\"11\" fill=\"#bfe3ff\" opacity=\"0.85\" transform=\"rotate(-25 56 28)\"/>\n    <ellipse cx=\"76\" cy=\"24\" rx=\"17\" ry=\"10\" fill=\"#d8f0ff\" transform=\"rotate(-15 76 24)\"/>\n    <path d=\"M24 66 L9 59 L11 75 Z\" fill=\"#233044\"/>\n    <ellipse cx=\"62\" cy=\"66\" rx=\"38\" ry=\"27\" fill=\"#ffcf3f\" stroke=\"#233044\" stroke-width=\"2\"/>\n    <path d=\"M50 43 Q46 66 50 89\" fill=\"none\" stroke=\"#233044\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n    <path d=\"M68 41 Q65 66 68 91\" fill=\"none\" stroke=\"#233044\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n    <path d=\"M52 91 L50 101\" stroke=\"#233044\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    <path d=\"M72 92 L72 102\" stroke=\"#233044\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    <circle cx=\"97\" cy=\"58\" r=\"17\" fill=\"#ffcf3f\" stroke=\"#233044\" stroke-width=\"2\"/>\n    <path d=\"M92 44 Q87 31 79 29\" fill=\"none\" stroke=\"#233044\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n    <circle cx=\"78\" cy=\"29\" r=\"3.5\" fill=\"#233044\"/>\n    <path d=\"M102 43 Q105 30 112 26\" fill=\"none\" stroke=\"#233044\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n    <circle cx=\"113\" cy=\"25\" r=\"3.5\" fill=\"#233044\"/>\n    <circle cx=\"102\" cy=\"54\" r=\"2.6\" fill=\"#233044\"/>\n    <circle cx=\"95\" cy=\"63\" r=\"3\" fill=\"#ffb3a7\" opacity=\"0.85\"/>\n    <path d=\"M100 64 Q105 69 110 64\" fill=\"none\" stroke=\"#233044\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  </svg>"
+      },
+      {
+       "id": "p-sun",
+       "graphic": "<svg viewBox=\"0 0 220 130\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><line x1=\"144\" y1=\"62\" x2=\"154\" y2=\"62\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"134\" y1=\"86\" x2=\"141\" y2=\"93\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"110\" y1=\"96\" x2=\"110\" y2=\"106\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"86\" y1=\"86\" x2=\"79\" y2=\"93\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"76\" y1=\"62\" x2=\"66\" y2=\"62\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"86\" y1=\"38\" x2=\"79\" y2=\"31\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"110\" y1=\"28\" x2=\"110\" y2=\"18\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><line x1=\"134\" y1=\"38\" x2=\"141\" y2=\"31\" stroke=\"#ffb703\" stroke-width=\"4\" stroke-linecap=\"round\"/><circle cx=\"110\" cy=\"62\" r=\"30\" fill=\"#ffcf3f\" stroke=\"#233044\" stroke-width=\"3\"/></svg>"
+      }
+     ],
+     "correct_pairs": [
+      [
+       "w-sun",
+       "p-sun"
+      ],
+      [
+       "w-cat",
+       "p-cat"
+      ],
+      [
+       "w-buzzy",
+       "p-buzzy"
+      ]
+     ],
+     "explain": "SUN matches the sun, CAT matches the cat, and BUZZY matches our bee!"
+    },
+    {
+     "kind": "match",
+     "q": "Match the beginning of each sentence to its ending.",
+     "left": [
+      {
+       "id": "s1",
+       "text": "The sun is"
+      },
+      {
+       "id": "s2",
+       "text": "A cat sits"
+      },
+      {
+       "id": "s3",
+       "text": "The cat naps"
+      }
+     ],
+     "right": [
+      {
+       "id": "e1",
+       "text": "in the sun."
+      },
+      {
+       "id": "e2",
+       "text": "up."
+      },
+      {
+       "id": "e3",
+       "text": "in the warm sun."
+      }
+     ],
+     "correct_pairs": [
+      [
+       "s1",
+       "e2"
+      ],
+      [
+       "s2",
+       "e1"
+      ],
+      [
+       "s3",
+       "e3"
+      ]
+     ],
+     "explain": "The sun is up. A cat sits in the sun. The cat naps in the warm sun."
+    },
+    {
+     "kind": "type",
+     "q": "One letter is missing! Type the missing letter.",
+     "prompt": "C _ T",
+     "graphic": "<svg viewBox=\"0 0 220 130\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\"><ellipse cx=\"128\" cy=\"92\" rx=\"40\" ry=\"20\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"3\"/><circle cx=\"84\" cy=\"70\" r=\"17\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"3\"/><polygon points=\"72,58 76,42 86,54\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"3\"/><polygon points=\"88,54 98,42 100,60\" fill=\"#ffb703\" stroke=\"#233044\" stroke-width=\"3\"/><path d=\"M166 88 Q196 78 190 56\" fill=\"none\" stroke=\"#233044\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"79\" cy=\"68\" r=\"2.4\" fill=\"#233044\"/><circle cx=\"91\" cy=\"68\" r=\"2.4\" fill=\"#233044\"/><line x1=\"66\" y1=\"76\" x2=\"52\" y2=\"73\" stroke=\"#233044\" stroke-width=\"2\"/><line x1=\"66\" y1=\"80\" x2=\"52\" y2=\"82\" stroke=\"#233044\" stroke-width=\"2\"/><line x1=\"100\" y1=\"76\" x2=\"114\" y2=\"73\" stroke=\"#233044\" stroke-width=\"2\"/><line x1=\"100\" y1=\"80\" x2=\"114\" y2=\"82\" stroke=\"#233044\" stroke-width=\"2\"/></svg>",
+     "letters": 1,
+     "answer_text": "a",
+     "explain": "The missing letter is A — C-A-T spells CAT!"
+    },
+    {
+     "kind": "mc",
+     "q": "What is up in the sky in the story?",
+     "options": [
+      "The sun",
+      "The moon",
+      "A bird",
+      "A cloud"
+     ],
+     "answer": 0,
+     "explain": "The story says: 'The sun is up.'"
+    },
+    {
+     "kind": "mc",
+     "q": "What does the cat do in the warm sun?",
+     "options": [
+      "It runs",
+      "It swims",
+      "It naps",
+      "It sings"
+     ],
+     "answer": 2,
+     "explain": "The story says: 'The cat naps in the warm sun.'"
+    }
+   ],
+   "say": {
+    "opener": [
+     "Good morning, class! How are you today? I am so happy to see your smiling faces.",
+     "We are excited to show you our very first reading lesson, and Buzzy the Bee is here to learn with us.",
+     "Today we are going to read a little story about the sun and a cat, and by the end, you will read it all by yourselves.",
+     "First, Buzzy has two guessing questions for you. There are no wrong answers, so be brave and tap the answer your heart tells you.",
+     "When you have made your guess, sit tall and show me those beautiful listening ears.",
+     "And after we read, we will play with the words — typing them, dragging them, and matching them. It will be so much fun!"
+    ],
+    "teach": [
+     {
+      "label": "Step 1 — Read the passage together",
+      "lines": [
+       "Now look at our picture, everybody. I can see the big, warm sun, and a happy cat having a little nap in the sunshine.",
+       "This picture is our story in one look, so keep it in your mind while we read.",
+       "Read the story with me, nice and slow, and point to every word as we say it: 'The sun is up. The sun is hot.'",
+       "Beautiful reading! Now read the rest with your partner, and tap the words SUN and CAT every time you spot them."
+      ]
+     },
+     {
+      "label": "Step 2 — Teach the words",
+      "lines": [
+       "Our two superstar words today are SUN and CAT, and these are sight words, so we read them right away without sounding them out.",
+       "Say it with me: SUN! The sun is the big, hot light in the sky that keeps us warm.",
+       "Now say: CAT! A cat is a small pet with whiskers and a tail, and it says meow.",
+       "Every time you see SUN or CAT today, I want you to read them super fast, like this — SUN! CAT! Wonderful!",
+       "And today, knowing these words fast will help you in our games — you will type them, drag them, and match them!"
+      ]
+     },
+     {
+      "label": "Step 3 — Work the example",
+      "lines": [
+       "Now watch this example, and read along with me: 'The SUN is up.'",
+       "How did I know that word so fast? Because SUN is a sight word, and my eyes already know it.",
+       "Here is the next one: 'A CAT sits in the sun.' Point to the word CAT and read it out loud — yes, you did it!",
+       "After this example, the games begin — first you will type SUN and CAT all by yourselves. Fingers ready!"
+      ]
+     }
+    ],
+    "questions": [
+     [
+      "Activity 1, everybody — eyes on the screen. Look at the picture and type the word you see!",
+      "Take your time and type it letter by letter. If it is not quite right, Buzzy will let you try again.",
+      "The word is SUN — S, U, N. If you typed SUN, give yourself a quiet pat on the back — great spelling!"
+     ],
+     [
+      "Activity 2 — look at the picture and type the word you see!",
+      "Sound it out slowly in your head if it helps: c-a-t.",
+      "The word is CAT — C, A, T. Great spelling, super readers!"
+     ],
+     [
+      "Activity 3 — drag the letters into the boxes to build a word. The word starts with S!",
+      "Drag each letter into place. You can also tap a letter, then tap a box.",
+      "The letters make SUN — S first, then U, then N. You built a word!"
+     ],
+     [
+      "Activity 4 — drag each word to its picture. Which picture is the sun?",
+      "Drag the word SUN to the sun, and the word CAT to the cat. Take your time.",
+      "SUN goes with the sun picture, and CAT goes with the cat picture. Perfect matching!"
+     ],
+     [
+      "Activity 5 — drag the letters into the boxes to build a word. This word starts with C!",
+      "Drag each letter into place, or tap a letter and then tap a box.",
+      "The letters make CAT — C first, then A, then T. You built another word!"
+     ],
+     [
+      "Activity 6 — match each word to its picture. Tap a word, then tap the picture it goes with.",
+      "SUN, CAT and BUZZY are all waiting for their pictures. Think before you tap!",
+      "SUN matches the sun, CAT matches the cat, and BUZZY matches our bee. Three perfect pairs!"
+     ],
+     [
+      "Activity 7 — match the beginning of each sentence to its ending. The story will help you!",
+      "Tap the first half, then tap the ending that finishes it. Look back at the story panel if you need to.",
+      "The sun is up. A cat sits in the sun. The cat naps in the warm sun. You put the story back together!"
+     ],
+     [
+      "Activity 8 — one letter is missing! Look at the picture and the word C _ T.",
+      "Which letter is hiding? Type just that one missing letter.",
+      "The missing letter is A — C-A-T spells CAT! Great detective work!"
+     ],
+     [
+      "Question 1, everybody — eyes on the screen. Read it with me: 'What is up in the sky in the story?'",
+      "Take ten seconds of quiet think time. No hands yet — just think, and let that brain of yours work.",
+      "The answer is 'The sun'. The story says: 'The sun is up.' If you got it, give yourself a quiet pat on the back — great work!"
+     ],
+     [
+      "Ready for question 4? Read it out loud with me: 'What does the cat do in the warm sun?'",
+      "Think in your head first, then tap your answer when you are sure. Remember, your first careful thought is your best thought.",
+      "The answer is 'It naps'. The story says: 'The cat naps in the warm sun.' Give a thumbs up if you got it. Thumbs sideways if you almost had it — almost is how learning grows!"
+     ]
+    ],
+    "closing": [
+     "Class, give yourselves a big round of applause, because today you read a whole story with the words SUN and CAT — and you typed them, dragged them, and matched them too!",
+     "Buzzy is buzzing with pride, and so am I — you read those sight words faster and faster every time.",
+     "Tonight, tell someone at home our story about the cat who naps in the warm sun, and read them the words SUN and CAT if you can.",
+     "Thank you for a wonderful lesson, super readers. Buzzy and I will see you next time!"
+    ]
+   }
   }
  ]
 }

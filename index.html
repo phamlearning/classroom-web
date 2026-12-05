@@ -195,6 +195,65 @@
   @keyframes starPop { from { transform:scale(0) rotate(-40deg); opacity:0; } }
   .opts button.tapped { animation:tapPulse .25s ease; }
   @keyframes tapPulse { 0% { transform:scale(1); } 40% { transform:scale(.94); } }
+  /* --- interactive activities: typing, drag & drop, matching ---
+     Big targets for young fingers; drag works with mouse AND touch
+     (pointer events + touch-action:none), with tap-to-select then
+     tap-to-place as a fallback for children who cannot drag yet. --- */
+  .type-clue { text-align:center; flex:0 1 auto; min-height:0; }
+  .type-clue svg { max-height:22dvh; max-width:100%; height:auto; }
+  .type-prompt { font-size:clamp(30px, 6dvh, 44px); font-weight:bold;
+          letter-spacing:10px; text-align:center; margin:6px 0; }
+  .type-box { display:flex; gap:10px; flex:0 0 auto; margin-top:8px; }
+  .type-box input[type=text] { flex:1 1 auto; min-width:0; font-size:clamp(26px, 5dvh, 36px);
+          font-weight:bold; text-transform:uppercase; letter-spacing:6px;
+          text-align:center; padding:12px; border:3px solid #1d4e89;
+          border-radius:12px; }
+  .type-box button { flex:0 0 auto; }
+  .act-check { width:100%; margin-top:10px; }
+  .act-clear { background:#eef4fb; border:3px solid #1d4e89; color:#1d4e89;
+          width:100%; margin-top:8px; }
+  .act-msg { min-height:26px; font-weight:bold; font-size:17px;
+          text-align:center; margin-top:8px; }
+  .act-msg .ok { color:#2e7d32; }
+  .drag-slots { display:flex; gap:10px; justify-content:center; margin:12px 0; }
+  .drag-slot { width:64px; height:64px; border:3px dashed #1d4e89; border-radius:12px;
+          display:flex; align-items:center; justify-content:center;
+          font-size:34px; font-weight:bold; background:#fff; cursor:pointer; }
+  .drag-slot.filled { border-style:solid; border-color:#2e7d32; background:#dff5df; }
+  .drag-slot.drop-here { border-color:#ffb703; background:#fff3cd; }
+  .drag-tray { display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
+          margin-top:10px; }
+  .drag-tile { min-width:64px; min-height:64px; padding:10px 18px; background:#ffb703;
+          border:3px solid #233044; border-radius:12px;
+          font-size:clamp(22px, 4dvh, 30px); font-weight:bold;
+          display:flex; align-items:center; justify-content:center;
+          cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
+  .drag-tile.selected { outline:4px solid #1d4e89; background:#fff3cd; }
+  .drag-tile.placed { visibility:hidden; }
+  .drag-tile.dragging { position:fixed; z-index:90; pointer-events:none;
+          opacity:.92; box-shadow:0 8px 20px rgba(0,0,0,.3); margin:0; }
+  .drag-targets { display:flex; gap:12px; justify-content:center; margin:10px 0; }
+  .drag-target { flex:1 1 0; max-width:250px; border:3px dashed #1d4e89;
+          border-radius:14px; padding:8px; text-align:center; background:#fff;
+          min-height:130px; display:flex; flex-direction:column; align-items:center;
+          justify-content:center; gap:6px; cursor:pointer; }
+  .drag-target svg { max-width:100%; height:auto; max-height:13dvh; }
+  .drag-target.drop-here { border-color:#ffb703; background:#fff3cd; }
+  .drag-target.filled { border-style:solid; border-color:#2e7d32; background:#dff5df; }
+  .drag-target .docked { font-size:24px; font-weight:bold; background:#ffb703;
+          border:2px solid #233044; border-radius:10px; padding:4px 12px; }
+  .match-cols { display:flex; gap:12px; flex:1 1 auto; min-height:0; margin-top:8px; }
+  .match-col { flex:1 1 0; display:flex; flex-direction:column; gap:10px; min-width:0; }
+  .match-card { flex:1 1 0; min-height:64px; background:#eef4fb; border:3px solid #1d4e89;
+          border-radius:12px; font-size:clamp(18px, 3.4dvh, 25px); font-weight:bold;
+          display:flex; align-items:center; justify-content:center; padding:8px;
+          text-align:center; cursor:pointer; }
+  .match-card svg { max-height:11dvh; max-width:100%; height:auto; }
+  .match-card.picked { background:#fff3cd; border-color:#ffb703; }
+  .match-card.paired { background:#dff5df; border-color:#2e7d32; }
+  .match-num { display:inline-flex; align-items:center; justify-content:center;
+          width:30px; height:30px; border-radius:50%; background:#1d4e89; color:#fff;
+          font-size:17px; margin-right:8px; flex:0 0 auto; }
   /* floating stars/shapes on waiting screens (decorative, never in the way) */
   .floaties { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
   .floaties span { position:absolute; bottom:-30px; color:#ffb703; opacity:.55;
@@ -568,6 +627,12 @@ function renderClass(s) {
       body.innerHTML = html;
       return;
     }
+    /* Interactive activities (typing / drag & drop / matching) branch
+       off the plain multiple-choice layout. */
+    const kind = q.kind || "mc";
+    if (kind === "type") { renderTypeActivity(body, s, q); return; }
+    if (kind === "drag") { renderDragActivity(body, s, q); return; }
+    if (kind === "match") { renderMatchActivity(body, s, q); return; }
     html += `<p class="big-q">${esc(q.q)}</p>`;
     if (q.graphic) html += `<div class="q-graphic">${q.graphic}</div>`;
     html += `<div class="opts">${q.options.map((o, i) =>
@@ -624,6 +689,291 @@ async function classAnswer(qIndex, choice, btn) {
 /* ---------- view switching ---------- */
 function show(id) {
   ["view-home", "view-class"].forEach(v => $(v).classList.toggle("hidden", v !== id));
+}
+
+/* ---------- interactive activities (typing / drag & drop / matching) ----------
+   All three post to the same /api/student/answer endpoint as the
+   multiple-choice questions, with a kind-specific payload. Wrong tries
+   are counted the same way; the student keeps trying until it is right.
+   The server never tells the browser the correct answer — for drag and
+   matching it only reports HOW MANY placements are right. */
+async function submitActivity(qIndex, payload, msgEl, onWrong) {
+  try {
+    const r = await api("/api/student/answer", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(Object.assign({code: classState.code,
+        student_id: classState.studentId, q_index: qIndex}, payload))
+    });
+    if (r.correct) {
+      beeReact("bee-happy");   // Buzzy does a happy bounce
+      if (r.attempts === 1) {
+        celebratePopup("First try!", "Buzzy does a happy loop-the-loop — you got it right away!");
+      }
+      classState.lastKey = "";  // force re-render into waiting screen
+      pollClass();
+    } else {
+      beeReact("bee-nod");     // Buzzy gives a gentle, encouraging nod
+      let msg = "Not quite — try again!";
+      if (r.correct_count != null && r.total != null) {
+        msg = `You have ${r.correct_count} of ${r.total} right — fix the rest and check again!`;
+      }
+      msgEl.innerHTML = `<p class="err">${esc(msg)}</p>`;
+      if (onWrong) onWrong(r);
+    }
+  } catch (e) {
+    msgEl.innerHTML = `<p class="err">${esc(e.message)}</p>`;
+  }
+}
+
+/* Typing: picture clue + a big input. The server checks the spelling
+   case-insensitively; extra spaces do not count against the speller. */
+function renderTypeActivity(box, s, q) {
+  let html = questionHead(q.index, s.total_questions) + progressHTML(s) + storyRefHTML(s);
+  html += `<p class="big-q">${esc(q.q)}</p>`;
+  if (q.graphic) html += `<div class="type-clue">${q.graphic}</div>`;
+  if (q.prompt) html += `<div class="type-prompt">${esc(q.prompt)}</div>`;
+  html += `<div class="type-box"><input type="text" id="type-in" maxlength="${q.letters || 12}"
+      autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+      placeholder="Type here"><button id="type-check" class="secondary">Check ✓</button></div>
+    <div class="act-msg" id="act-msg">${q.my_attempts ? '<p class="err">Not quite — try again!</p>' : ""}</div>`;
+  box.innerHTML = html;
+  const input = $("type-in");
+  input.focus();
+  const submit = () => {
+    const v = input.value.trim();
+    if (!v) { input.focus(); return; }
+    submitActivity(q.index, {text: v}, $("act-msg"),
+      () => { input.select(); input.focus(); });
+  };
+  $("type-check").addEventListener("click", submit);
+  input.addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
+}
+
+/* Pointer drag that works with mouse AND touch: a drag starts after the
+   pointer moves a little (a plain tap selects the tile instead), a ghost
+   follows the finger, and the drop target under the pointer lights up.
+   Tap a tile, then tap a slot/target, also works — for children who
+   cannot drag yet. */
+function enableDrag(tileEl, onDrop, onTap) {
+  tileEl.addEventListener("pointerdown", e => {
+    if (tileEl.classList.contains("placed")) return;
+    e.preventDefault();
+    const startX = e.clientX, startY = e.clientY;
+    let dragging = false, ghost = null;
+    const move = ev => {
+      if (!dragging && Math.hypot(ev.clientX - startX, ev.clientY - startY) > 10) {
+        dragging = true;
+        ghost = tileEl.cloneNode(true);
+        ghost.classList.add("dragging");
+        ghost.style.width = tileEl.offsetWidth + "px";
+        ghost.style.height = tileEl.offsetHeight + "px";
+        document.body.appendChild(ghost);
+      }
+      if (dragging) {
+        ghost.style.left = (ev.clientX - ghost.offsetWidth / 2) + "px";
+        ghost.style.top = (ev.clientY - ghost.offsetHeight / 2) + "px";
+        const el = document.elementFromPoint(ev.clientX, ev.clientY);
+        const t = el && el.closest("[data-slot], [data-target]");
+        document.querySelectorAll(".drop-here").forEach(x => x.classList.remove("drop-here"));
+        if (t) t.classList.add("drop-here");
+      }
+    };
+    const up = ev => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      document.querySelectorAll(".drop-here").forEach(x => x.classList.remove("drop-here"));
+      if (dragging) {
+        if (ghost) ghost.remove();
+        const el = document.elementFromPoint(ev.clientX, ev.clientY);
+        const t = el && el.closest("[data-slot], [data-target]");
+        if (t) onDrop(tileEl, t);
+      } else {
+        onTap(tileEl);
+      }
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  });
+}
+
+/* Drag & drop, two shapes:
+   - mode "letters": drag letter tiles into boxes to build a word.
+   - mode "word-picture": drag word tiles onto the picture they name. */
+function renderDragActivity(box, s, q) {
+  let html = questionHead(q.index, s.total_questions) + progressHTML(s) + storyRefHTML(s);
+  html += `<p class="big-q">${esc(q.q)}</p>`;
+  if (q.mode === "letters") {
+    html += `<div class="drag-slots">${q.tiles.map((_, i) =>
+      `<div class="drag-slot" data-slot="${i}"></div>`).join("")}</div>`;
+  } else {
+    html += `<div class="drag-targets">${q.targets.map(t =>
+      `<div class="drag-target" data-target="${esc(t.id)}">${t.graphic}<div class="dock"></div></div>`).join("")}</div>`;
+  }
+  html += `<div class="drag-tray">${q.tiles.map(t =>
+    `<div class="drag-tile" data-tile="${esc(t)}">${esc(t)}</div>`).join("")}</div>
+    <button id="act-check" class="act-check" disabled>Check ✓</button>
+    <button id="act-clear" class="act-clear">Start over</button>
+    <div class="act-msg" id="act-msg">${q.my_attempts ? '<p class="err">Not quite — try again!</p>' : ""}</div>`;
+  box.innerHTML = html;
+
+  const checkBtn = $("act-check"), msgEl = $("act-msg");
+  let selected = null;   // the tile chosen by tapping (tap-to-place)
+  const slots = q.mode === "letters" ? Array(q.slots).fill(null) : null;
+  const docked = q.mode === "letters" ? null : {};   // tile -> target id
+
+  function refresh() {
+    if (q.mode === "letters") {
+      box.querySelectorAll(".drag-slot").forEach((slotEl, i) => {
+        slotEl.textContent = slots[i] || "";
+        slotEl.classList.toggle("filled", !!slots[i]);
+      });
+      checkBtn.disabled = slots.some(v => !v);
+    } else {
+      box.querySelectorAll(".drag-target").forEach(tEl => {
+        const tid = tEl.getAttribute("data-target");
+        const tile = Object.keys(docked).find(k => docked[k] === tid);
+        tEl.querySelector(".dock").innerHTML = tile
+          ? `<span class="docked">${esc(tile)}</span>` : "";
+        tEl.classList.toggle("filled", !!tile);
+      });
+      checkBtn.disabled = Object.keys(docked).length !== q.tiles.length;
+    }
+    box.querySelectorAll(".drag-tile").forEach(tEl => {
+      const t = tEl.getAttribute("data-tile");
+      const used = q.mode === "letters" ? slots.includes(t) : (t in docked);
+      tEl.classList.toggle("placed", used);
+      tEl.classList.toggle("selected", selected === t);
+    });
+  }
+  function clearTile(t) {
+    if (q.mode === "letters") {
+      const i = slots.indexOf(t);
+      if (i >= 0) slots[i] = null;
+    } else {
+      delete docked[t];
+    }
+  }
+  function place(tileEl, dropEl) {
+    const t = tileEl.getAttribute("data-tile");
+    clearTile(t);
+    if (q.mode === "letters") {
+      const i = parseInt(dropEl.getAttribute("data-slot"), 10);
+      if (slots[i]) { /* slot taken: its letter goes back to the tray */ }
+      slots[i] = t;
+    } else {
+      const tid = dropEl.getAttribute("data-target");
+      const old = Object.keys(docked).find(k => docked[k] === tid);
+      if (old) delete docked[old];
+      docked[t] = tid;
+    }
+    selected = null;
+    refresh();
+  }
+  function tapTile(tileEl) {
+    const t = tileEl.getAttribute("data-tile");
+    selected = (selected === t) ? null : t;
+    refresh();
+  }
+  box.querySelectorAll(".drag-tile").forEach(tEl =>
+    enableDrag(tEl, place, tapTile));
+  box.querySelectorAll("[data-slot], [data-target]").forEach(dEl =>
+    dEl.addEventListener("click", () => {
+      if (selected) {   // tap-to-place: a tile is waiting
+        const tileEl = box.querySelector(`[data-tile="${CSS.escape(selected)}"]`);
+        if (tileEl) place(tileEl, dEl);
+        return;
+      }
+      // No tile selected: tapping a filled slot/target sends its tile back.
+      if (q.mode === "letters") {
+        const i = parseInt(dEl.getAttribute("data-slot"), 10);
+        if (slots[i]) { slots[i] = null; refresh(); }
+      } else {
+        const tid = dEl.getAttribute("data-target");
+        const old = Object.keys(docked).find(k => docked[k] === tid);
+        if (old) { delete docked[old]; refresh(); }
+      }
+    }));
+  $("act-clear").addEventListener("click", () => {
+    if (q.mode === "letters") slots.fill(null);
+    else for (const k of Object.keys(docked)) delete docked[k];
+    selected = null;
+    msgEl.innerHTML = "";
+    refresh();
+  });
+  checkBtn.addEventListener("click", () => {
+    const payload = q.mode === "letters"
+      ? {placement: slots.slice()}
+      : {placement: Object.assign({}, docked)};
+    submitActivity(q.index, payload, msgEl);
+  });
+  refresh();
+}
+
+/* Matching: tap a card on the left, then tap its partner on the right.
+   Paired cards share a number; tapping a paired card un-pairs it.
+   The Check button only enables once every left card has a partner. */
+function renderMatchActivity(box, s, q) {
+  let html = questionHead(q.index, s.total_questions) + progressHTML(s) + storyRefHTML(s);
+  html += `<p class="big-q">${esc(q.q)}</p>
+    <div class="match-cols">
+      <div class="match-col" id="match-left"></div>
+      <div class="match-col" id="match-right"></div>
+    </div>
+    <button id="act-check" class="act-check" disabled>Check ✓</button>
+    <button id="act-clear" class="act-clear">Start over</button>
+    <div class="act-msg" id="act-msg">${q.my_attempts ? '<p class="err">Not quite — try again!</p>' : ""}</div>`;
+  box.innerHTML = html;
+
+  const checkBtn = $("act-check"), msgEl = $("act-msg");
+  let pairs = {};        // leftId -> rightId
+  let pickedLeft = null; // the left card waiting for its partner
+
+  function pairNum(leftId) {
+    return Object.keys(pairs).indexOf(leftId) + 1;
+  }
+  function cardHTML(item, side) {
+    const inner = item.graphic ? item.graphic : esc(item.text);
+    return side === "left"
+      ? `<div class="match-card" data-left="${esc(item.id)}">${pairs[item.id]
+          ? `<span class="match-num">${pairNum(item.id)}</span>` : ""}${inner}</div>`
+      : `<div class="match-card" data-right="${esc(item.id)}">${inner}</div>`;
+  }
+  function draw() {
+    $("match-left").innerHTML = q.left.map(it => cardHTML(it, "left")).join("");
+    $("match-right").innerHTML = q.right.map(it => {
+      const leftId = Object.keys(pairs).find(k => pairs[k] === it.id);
+      const inner = it.graphic ? it.graphic : esc(it.text);
+      return `<div class="match-card${leftId ? " paired" : ""}" data-right="${esc(it.id)}">${leftId
+        ? `<span class="match-num">${pairNum(leftId)}</span>` : ""}${inner}</div>`;
+    }).join("");
+    $("match-left").querySelectorAll(".match-card").forEach(c => {
+      const id = c.getAttribute("data-left");
+      c.classList.toggle("paired", !!pairs[id]);
+      c.classList.toggle("picked", pickedLeft === id);
+      c.addEventListener("click", () => {
+        if (pairs[id]) { delete pairs[id]; if (pickedLeft === id) pickedLeft = null; }
+        else { pickedLeft = (pickedLeft === id) ? null : id; }
+        draw();
+      });
+    });
+    $("match-right").querySelectorAll(".match-card").forEach(c => {
+      const id = c.getAttribute("data-right");
+      c.addEventListener("click", () => {
+        const leftId = Object.keys(pairs).find(k => pairs[k] === id);
+        if (leftId) { delete pairs[leftId]; draw(); return; }
+        if (pickedLeft) { pairs[pickedLeft] = id; pickedLeft = null; draw(); }
+      });
+    });
+    checkBtn.disabled = Object.keys(pairs).length !== q.left.length;
+  }
+  $("act-clear").addEventListener("click", () => {
+    pairs = {}; pickedLeft = null; msgEl.innerHTML = ""; draw();
+  });
+  checkBtn.addEventListener("click", () => {
+    const payload = {pairs: Object.keys(pairs).map(l => [l, pairs[l]])};
+    submitActivity(q.index, payload, msgEl);
+  });
+  draw();
 }
 </script>
 </body>

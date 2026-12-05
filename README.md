@@ -15,7 +15,7 @@ external assets or CDNs. Everything is served by one file.
 | `server.py` | The whole server: pages, JSON API, in-memory class state |
 | `index.html` | Student page: join a class + solo practice |
 | `teacher.html` | Teacher console (PIN protected) |
-| `lessons.json` | All lesson content (19 lessons) |
+| `lessons.json` | All lesson content (20 lessons) |
 | `config.json` | Teacher PIN and saved Zoom link |
 | `README.md` | This file |
 
@@ -70,6 +70,13 @@ the student's own browser (localStorage). No account, no code.
 
 - 5 starter reading lessons on the sight words: sun, pig, cat, cup,
   hen, egg, bed, fox (lesson 5 reviews all eight).
+- Reading 1 — Interactive (`read-1-interactive`): the same Sun and Cat
+  story rebuilt as 10 activities — typing (spell SUN, spell CAT, one
+  missing-letter spell), drag & drop (build SUN and CAT from letter
+  tiles, drag the words to their pictures) and matching (words to
+  pictures, sentence halves from the passage), plus 2 comprehension
+  questions. Wrong tries are counted like multiple choice; the teacher
+  board shows each activity's kind and how the class is doing on it.
 - 3 starter math lessons: adding/subtracting to 20, multiplication as
   groups, place value (tens and ones).
 - Grade 6 Math, Unit 1: Number (Ontario 2020, Strand B) — 10 chapters,

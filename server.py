@@ -86,6 +86,36 @@ def lesson_meta(lesson):
     }
 
 
+# Activity kinds. "mc" is the default for lessons written before the
+# interactive activities existed. Answer-bearing fields must NEVER reach
+# a student: public_question() strips them for every payload.
+ANSWER_KEYS = {"answer", "answer_text", "answer_map", "correct_pairs"}
+KIND_LABELS = {
+    "mc": "Multiple choice",
+    "type": "Typing",
+    "drag": "Drag & drop",
+    "match": "Matching",
+}
+
+
+def question_kind(q):
+    return q.get("kind", "mc")
+
+
+def public_question(q):
+    """The student-safe form of one activity: everything the student
+    needs to play it, with every answer field removed."""
+    return {k: v for k, v in q.items() if k not in ANSWER_KEYS}
+
+
+def public_lesson(lesson):
+    """The student-safe form of a whole lesson: no 'say' scripts, no
+    'prompts', and no answer field on any activity."""
+    safe = {k: v for k, v in lesson.items() if k not in ("prompts", "say")}
+    safe["questions"] = [public_question(q) for q in lesson["questions"]]
+    return safe
+
+
 def split_sentences(text):
     """Same sentence split the student page used for teach panels."""
     parts = re.split(r"(?<=[.!?])\s+", str(text).strip())
@@ -135,7 +165,11 @@ def slide_label(lesson, slides, idx):
     if kind == "example":
         return "The example"
     if kind == "question":
-        return f"Question {sl['index'] + 1} of {len(lesson['questions'])}"
+        base = f"Question {sl['index'] + 1} of {len(lesson['questions'])}"
+        qkind = question_kind(lesson["questions"][sl["index"]])
+        if qkind != "mc":
+            base += f" — {KIND_LABELS.get(qkind, qkind)}"
+        return base
     return kind
 
 
@@ -198,7 +232,10 @@ def slide_say(lesson, slide):
                          "screen — the answer is right there in the "
                          "passage. Say: 'Look back at the story and "
                          "find it!'")
-        return {"label": f"Question {qi + 1} — say this", "lines": lines}
+        kind_label = KIND_LABELS.get(
+            question_kind(lesson["questions"][qi]), "Question")
+        return {"label": f"Question {qi + 1} — {kind_label} — say this",
+                "lines": lines}
     return {"label": "", "lines": []}
 
 
@@ -245,6 +282,29 @@ def student_stats(cls, st):
         "wrong_picks": wrong,
         "score_pct": score,
         "finished": answered >= total,
+    }
+
+
+def question_stats(cls, lesson, qi):
+    """How the whole class is doing on ONE activity: how many tried it,
+    finished it, and got it first try. The teacher board shows this for
+    the activity on the currently released slide."""
+    students = list(cls["students"].values())
+    attempted = sum(1 for st in students if qi in st["per_q"])
+    done = sum(1 for st in students
+               if st["per_q"].get(qi, {}).get("done"))
+    first = sum(1 for st in students
+                if st["per_q"].get(qi, {}).get("first_correct"))
+    return {
+        "index": qi,
+        "kind": question_kind(lesson["questions"][qi]),
+        "kind_label": KIND_LABELS.get(
+            question_kind(lesson["questions"][qi]), "Question"),
+        "q": lesson["questions"][qi]["q"],
+        "students": len(students),
+        "attempted": attempted,
+        "done": done,
+        "first_try": first,
     }
 
 
@@ -308,13 +368,11 @@ class Handler(BaseHTTPRequestHandler):
             lesson = LESSON_BY_ID.get(lid)
             if not lesson:
                 return self.send_json({"error": "no such lesson"}, 404)
-            # Full lesson incl. answer keys — used by solo practice only.
-            # The teacher 'say' scripts are teacher-only: never send them
-            # to a student client, so strip them here just like the
-            # class state does.
-            safe = {k: v for k, v in lesson.items()
-                    if k not in ("prompts", "say")}
-            return self.send_json({"lesson": safe})
+            # Full lesson — used by solo practice only. The teacher
+            # 'say' scripts are teacher-only, and every activity's
+            # answer fields are never sent to a student client, so
+            # strip them here just like the class state does.
+            return self.send_json({"lesson": public_lesson(lesson)})
         if path == "/api/teacher/board":
             return self.api_board(qs)
         if path == "/api/student/state":
@@ -407,7 +465,6 @@ class Handler(BaseHTTPRequestHandler):
             code = (body.get("code") or "").strip().upper()
             sid = body.get("student_id", "")
             qi = body.get("q_index")
-            choice = body.get("choice")
             with LOCK:
                 cls = CLASSES.get(code)
                 if not cls:
@@ -415,9 +472,9 @@ class Handler(BaseHTTPRequestHandler):
                 st = cls["students"].get(sid)
                 if st is None:
                     return self.send_json({"error": "student not in class"}, 403)
-                # Server-side gate: only the question on the slide the
+                # Server-side gate: only the activity on the slide the
                 # teacher has currently released can be answered. A
-                # student can never fetch or answer a later question
+                # student can never fetch or answer a later activity
                 # early — there is no endpoint that returns one.
                 lesson = LESSON_BY_ID[cls["lesson_id"]]
                 slides = lesson_slides(lesson)
@@ -428,16 +485,82 @@ class Handler(BaseHTTPRequestHandler):
                     return self.send_json(
                         {"error": "that question is not open yet"}, 400)
                 question = lesson["questions"][qi]
-                if not isinstance(choice, int) or not (0 <= choice < len(question["options"])):
-                    return self.send_json({"error": "bad choice"}, 400)
+                qkind = question_kind(question)
                 rec = st["per_q"].setdefault(
                     qi, {"attempts": 0, "first_correct": False, "done": False})
                 if rec["done"]:
                     return self.send_json({"ok": True, "correct": True,
                                            "already": True,
                                            "explain": question["explain"]})
+                # Validate the answer for this activity kind. A malformed
+                # or incomplete submission is rejected WITHOUT counting
+                # as an attempt — only a real try counts.
+                correct = False
+                extra = {}
+                if qkind == "mc":
+                    choice = body.get("choice")
+                    if not isinstance(choice, int) or not (
+                            0 <= choice < len(question["options"])):
+                        return self.send_json({"error": "bad choice"}, 400)
+                    correct = choice == question["answer"]
+                elif qkind == "type":
+                    text = body.get("text")
+                    if not isinstance(text, str):
+                        return self.send_json({"error": "bad text"}, 400)
+                    # Spelling is checked case-insensitively; extra
+                    # spaces do not count against a young speller.
+                    correct = (text.strip().lower()
+                               == question["answer_text"].strip().lower())
+                elif qkind == "drag":
+                    placement = body.get("placement")
+                    if question.get("mode") == "letters":
+                        want = question["answer_text"].lower()
+                        if (not isinstance(placement, list)
+                                or len(placement) != len(want)
+                                or any(not isinstance(x, str)
+                                       or len(x) != 1 for x in placement)
+                                or sorted(x.lower() for x in placement)
+                                != sorted(t.lower()
+                                          for t in question["tiles"])):
+                            return self.send_json(
+                                {"error": "bad placement"}, 400)
+                        joined = "".join(placement).lower()
+                        correct = joined == want
+                        extra["correct_count"] = sum(
+                            1 for a, b in zip(joined, want) if a == b)
+                        extra["total"] = len(want)
+                    else:  # word-picture: tile -> target id
+                        amap = question["answer_map"]
+                        if (not isinstance(placement, dict)
+                                or set(placement) != set(amap)):
+                            return self.send_json(
+                                {"error": "bad placement"}, 400)
+                        correct = all(placement[k] == v
+                                      for k, v in amap.items())
+                        extra["correct_count"] = sum(
+                            1 for k, v in amap.items()
+                            if placement.get(k) == v)
+                        extra["total"] = len(amap)
+                elif qkind == "match":
+                    pairs = body.get("pairs")
+                    want = {tuple(p) for p in question["correct_pairs"]}
+                    left_ids = {it["id"] for it in question["left"]}
+                    right_ids = {it["id"] for it in question["right"]}
+                    if (not isinstance(pairs, list)
+                            or len(pairs) != len(want)
+                            or any(not isinstance(p, list) or len(p) != 2
+                                   or not all(isinstance(x, str) for x in p)
+                                   for p in pairs)
+                            or {p[0] for p in pairs} != left_ids
+                            or {p[1] for p in pairs} != right_ids):
+                        return self.send_json({"error": "bad pairs"}, 400)
+                    got = {tuple(p) for p in pairs}
+                    correct = got == want
+                    extra["correct_count"] = len(got & want)
+                    extra["total"] = len(want)
+                else:
+                    return self.send_json({"error": "unknown activity"}, 400)
                 rec["attempts"] += 1
-                correct = choice == question["answer"]
                 if correct:
                     rec["done"] = True
                     rec["first_correct"] = rec["attempts"] == 1
@@ -446,6 +569,7 @@ class Handler(BaseHTTPRequestHandler):
                     "correct": correct,
                     "explain": question["explain"] if correct else "",
                     "attempts": rec["attempts"],
+                    **extra,
                 })
 
         return self.send_json({"error": "not found"}, 404)
@@ -463,16 +587,21 @@ class Handler(BaseHTTPRequestHandler):
             students = [student_stats(cls, st) for st in cls["students"].values()]
             students.sort(key=lambda s: s["name"].lower())
             slides = lesson_slides(lesson)
+            current_activity = None
+            cq = class_current_q(cls, lesson)
+            if cq >= 0:
+                current_activity = question_stats(cls, lesson, cq)
             return self.send_json({
                 "code": code,
                 "lesson_title": lesson["title"],
                 "phase": class_phase(cls, lesson),
-                "current_q": class_current_q(cls, lesson),
+                "current_q": cq,
                 "total_questions": len(lesson["questions"]),
                 "slide": cls["slide"],
                 "total_slides": len(slides),
                 "slide_label": slide_label(lesson, slides, cls["slide"]),
                 "students": students,
+                "current_activity": current_activity,
                 "say": current_say(cls, lesson),
             })
 
@@ -526,16 +655,13 @@ class Handler(BaseHTTPRequestHandler):
                     qi = slide["index"]
                     q = lesson["questions"][qi]
                     rec = st["per_q"].get(qi, {"attempts": 0, "done": False})
-                    out["question"] = {
-                        "index": qi,
-                        "q": q["q"],
-                        "options": q["options"],
-                        "my_attempts": rec["attempts"],
-                        "my_done": rec["done"],
-                        "explain": q["explain"] if rec["done"] else "",
-                    }
-                    if q.get("graphic"):
-                        out["question"]["graphic"] = q["graphic"]
+                    # Student-safe activity: no answer fields of any kind.
+                    pq = public_question(q)
+                    pq["index"] = qi
+                    pq["my_attempts"] = rec["attempts"]
+                    pq["my_done"] = rec["done"]
+                    pq["explain"] = q["explain"] if rec["done"] else ""
+                    out["question"] = pq
                     if lesson.get("fact"):
                         out["fact"] = lesson["fact"]
                     # Reading lessons: the passage (text + scene picture)

@@ -147,6 +147,7 @@
     <div class="card board-card">
       <h2>Class board</h2>
       <p class="meta">Buzzy's opening predictions are just for fun — they are never scored and do not appear on this board.</p>
+      <p class="meta hidden" id="activity-now"></p>
       <div class="board-scroll" id="board"><p class="meta">No students yet.</p></div>
     </div>
   </section>
@@ -311,6 +312,20 @@ async function pollBoard() {
   if (!b.students.length) {
     $("board").innerHTML = '<p class="meta">No students yet.</p>';
     return;
+  }
+  /* The activity on the released slide: its kind and how the class is
+     doing on it — typing, drag & drop and matching report exactly like
+     multiple choice (attempted / done / first-try correct). */
+  const actEl = $("activity-now");
+  if (b.current_activity) {
+    const a = b.current_activity;
+    actEl.classList.remove("hidden");
+    actEl.innerHTML = `Now: <b>Activity ${a.index + 1} — ${esc(a.kind_label)}</b> · ` +
+      `“${esc(a.q)}” · ${a.done}/${a.students} done · ` +
+      `${a.first_try} first try · ${a.attempted} tried it`;
+  } else {
+    actEl.classList.add("hidden");
+    actEl.innerHTML = "";
   }
   let html = `<table><tr><th>Student</th><th class="num">Answered</th>
     <th class="num">First-try correct</th><th class="num">Wrong picks</th>
