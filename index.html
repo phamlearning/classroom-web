@@ -82,7 +82,6 @@
   .qtop { display:flex; align-items:center; gap:10px; flex:0 0 auto; }
   .qtop .meta { font-size:15px; font-weight:bold; color:#1d4e89; }
   .qtop .spacer { flex:1; }
-  .back-btn { width:auto; min-height:44px; padding:8px 14px; font-size:16px; margin:0; }
   .big-q { font-size:clamp(22px, 4.4dvh, 33px); font-weight:bold; line-height:1.3;
           margin:8px 0; flex:0 0 auto; }
   .q-graphic { text-align:center; flex:0 1 auto; min-height:0; }
@@ -100,11 +99,10 @@
           font-size:clamp(15px, 2.6dvh, 19px); line-height:1.45; max-height:24dvh;
           overflow-y:auto; }
   .saved-note { font-size:14px; color:#5a6b82; margin:6px 0 0; }
-  /* Listen button */
-  .listen { width:auto; min-height:44px; padding:8px 14px; font-size:16px; margin:0;
-          display:inline-flex; align-items:center; gap:7px;
-          background:#1d4e89; color:#fff; flex:0 0 auto; }
-  /* teach step panels */
+  /* passage scene picture, shown big with the passage text */
+  .passage-scene { text-align:center; flex:0 1 auto; min-height:0; }
+  .passage-scene svg { max-height:30dvh; max-width:100%; height:auto; }
+  /* teacher-released slides */
   .panel { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
   .panel-inner { flex:1 1 auto; min-height:0; display:flex; flex-direction:column;
           justify-content:center; gap:10px; }
@@ -120,9 +118,6 @@
   .graphic svg { max-height:34dvh; max-width:100%; height:auto; }
   .connect { background:#fdf0e2; border-left:6px solid #e67e22; border-radius:8px;
           padding:12px 14px; font-size:clamp(18px, 3.4dvh, 25px); line-height:1.45; }
-  .stepnav { flex:0 0 auto; display:flex; align-items:center; gap:10px; margin-top:10px; }
-  .stepnav button { flex:1; margin:0; }
-  .step-count { font-weight:bold; color:#5a6b82; font-size:15px; flex:0 0 auto; }
   /* opener */
   .opener-head { display:flex; align-items:center; gap:12px; }
   .bubble { background:#fff8e1; border:2px solid #ffb703; border-radius:14px;
@@ -139,12 +134,6 @@
           justify-content:center; gap:8px; }
   .stars { font-size:30px; letter-spacing:6px; color:#ffb703; text-align:center; }
   .star-off { color:#d8dee7; }
-  /* re-check the lesson while answering */
-  .recheck { flex:0 0 auto; margin-top:8px; }
-  .recheck summary { cursor:pointer; font-weight:bold; color:#1d4e89; font-size:15px; }
-  .recheck-body { max-height:30dvh; overflow-y:auto; font-size:15px; line-height:1.5;
-          background:#fbfcfe; border:1px solid #e3e9f2; border-radius:10px;
-          padding:10px 12px; margin-top:6px; }
   /* pop-ups */
   .popup-overlay { position:fixed; inset:0; background:rgba(35,48,68,.45); z-index:60;
           display:flex; align-items:center; justify-content:center; padding:18px; }
@@ -213,7 +202,7 @@
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-let classState = null;   // {code, studentId, timer, opener, panel, factShown, celebShown, lastState, lastKey, puzzle}
+let classState = null;   // {code, studentId, timer, picks, factShown, celebShown, lastState, lastKey, puzzle}
 
 async function api(path, opts) {
   const r = await fetch(path, opts);
@@ -247,51 +236,6 @@ function beeSVG(cls) {
   </svg>`;
 }
 
-/* ---------- audio: Listen (speechSynthesis) + tones (WebAudio) ---------- */
-const SPEAKER = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 8.8a4.5 4.5 0 010 6.4M18.5 6a8 8 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
-const speakMap = {};
-let speakSeq = 0;
-function speakBtn(text) {
-  const id = "sp" + (++speakSeq);
-  speakMap[id] = String(text);
-  return `<button type="button" class="listen" data-sp="${id}">${SPEAKER}<span>Listen</span></button>`;
-}
-function speak(text) {
-  try {
-    if (!("speechSynthesis" in window) || !text) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(String(text).replace(/\s+/g, " "));
-    u.rate = 0.95;
-    window.speechSynthesis.speak(u);
-  } catch (e) { /* no speech on this device — carry on silently */ }
-}
-document.addEventListener("click", e => {
-  const b = e.target.closest ? e.target.closest("[data-sp]") : null;
-  if (b) speak(speakMap[b.getAttribute("data-sp")] || "");
-});
-let actx = null;
-function tone(freq, delay, dur, type, vol) {
-  try {
-    if (!actx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      actx = new AC();
-    }
-    if (actx.state === "suspended") actx.resume();
-    const t = actx.currentTime + (delay || 0);
-    const o = actx.createOscillator(), g = actx.createGain();
-    o.type = type || "sine";
-    o.frequency.value = freq;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(actx.destination);
-    o.start(t); o.stop(t + dur + 0.05);
-  } catch (e) { /* no audio on this device — carry on silently */ }
-}
-function playCorrect() { tone(659.25, 0, 0.16); tone(987.77, 0.1, 0.26); }
-function playWrong() { tone(196, 0, 0.22, "triangle", 0.07); }
-
 /* ---------- pop-ups (tap to dismiss) ---------- */
 function showPopup(inner) {
   closePopup();
@@ -317,111 +261,70 @@ function factPopup(fact) {
     <p>${esc(fact)}</p>`);
 }
 
-/* ---------- Socratic opener (predictions are never scored) ---------- */
-function mountOpener(box, opener, store, onDone) {
-  if (!opener || !opener.length || store.step >= opener.length) { onDone(); return; }
-  const item = opener[store.step];
+/* ---------- teacher-released slides ----------
+   In class mode the TEACHER releases one slide at a time and the
+   student page shows only that slide. There is NO student-side
+   navigation of any kind: no next/previous buttons, no question
+   picker, no way to tap ahead. A student can only tap a prediction
+   on the released opener slide and answer the released question —
+   then wait for the teacher. */
+function renderOpenerSlide(box, item, index) {
+  const picked = classState.picks[index];
   box.innerHTML =
-    `<div class="panel-inner">
+    `<div class="panel"><div class="panel-inner">
+       <p class="panel-label">First — what do <b>you</b> think? Guesses are never marked.</p>
        <div class="opener-head">${beeSVG("bee-sm")}<div class="bubble">Think about it!</div></div>
        <p class="big-q">${esc(item.q)}</p>
-       <div class="opener-opts">${item.choices.map((c, i) =>
-         `<button data-pick="${i}">${esc(c)}</button>`).join("")}</div>
-       <div class="opener-reply"></div>
-     </div>`;
+       <div class="opener-opts">${item.choices.map(c =>
+         `<button data-pick="${esc(c)}" ${picked ? "disabled" : ""} class="${picked === c ? "picked" : ""}">${esc(c)}</button>`).join("")}</div>
+       <div class="opener-reply">${picked
+         ? `<div class="reply"><b>Buzzy:</b> ${esc(item.reply)}</div>
+            <p class="saved-note">Waiting for your teacher…</p>` : ""}</div>
+     </div></div>`;
   box.querySelectorAll("[data-pick]").forEach(b =>
     b.addEventListener("click", () => {
-      const pick = item.choices[parseInt(b.getAttribute("data-pick"), 10)];
-      store.picks.push(pick);
-      box.querySelectorAll("[data-pick]").forEach(x => {
-        x.disabled = true;
-        if (x === b) x.classList.add("picked");
-      });
-      const last = store.step + 1 >= opener.length;
-      box.querySelector(".opener-reply").innerHTML =
-        `<div class="reply"><b>Buzzy:</b> ${esc(item.reply)}</div>
-         <button class="opener-next" style="width:100%;margin-top:10px">${last ? "Let's learn!" : "Next question"}</button>`;
-      box.querySelector(".opener-next").addEventListener("click", () => {
-        store.step++;
-        if (store.step >= opener.length) onDone();
-        else mountOpener(box, opener, store, onDone);
-      });
+      classState.picks[index] = b.getAttribute("data-pick");
+      renderOpenerSlide(box, item, index);
     }));
 }
-
-/* ---------- teach content as one-screen step panels ---------- */
-function splitSentences(text) {
-  return String(text).split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
-}
-function buildPanels(s, picks) {
-  const panels = [];
-  if (picks && picks.length) panels.push({kind: "connect"});
-  if (s.passage) panels.push({kind: "passage", text: s.passage});
-  splitSentences(s.teach).forEach(t => panels.push({kind: "teach", text: t}));
-  if (s.graphic) panels.push({kind: "graphic", graphic: s.graphic});
-  panels.push({kind: "example", text: s.example});
-  return panels;
-}
-function panelHTML(p, picks) {
-  if (p.kind === "connect") {
-    const parts = picks.map(x => `“${esc(x)}”`).join(" and ");
-    return `<div class="panel-inner"><div class="connect">You guessed ${parts} — now here's what really happens…</div></div>`;
+function slidePanelHTML(s) {
+  if (s.slide_kind === "connect") {
+    const picks = classState.picks.filter(Boolean);
+    const what = picks.length
+      ? `You guessed ${picks.map(x => `“${esc(x)}”`).join(" and ")} — now here's what really happens…`
+      : "You made your guesses — now here's what really happens…";
+    return `<div class="panel"><div class="panel-inner"><div class="connect">${what}</div></div></div>`;
   }
-  if (p.kind === "passage") {
-    return `<div class="panel-inner">
-      <p class="panel-label">Read the passage ${speakBtn(p.text)}</p>
-      <div class="passage">${esc(p.text)}</div></div>`;
+  if (s.slide_kind === "passage") {
+    return `<div class="panel"><div class="panel-inner">
+      <p class="panel-label">Read the passage</p>
+      ${s.passage_graphic ? `<div class="passage-scene">${s.passage_graphic}</div>` : ""}
+      <div class="passage">${esc(s.passage)}</div></div></div>`;
   }
-  if (p.kind === "graphic") {
-    return `<div class="panel-inner"><div class="graphic">${p.graphic}</div></div>`;
+  if (s.slide_kind === "graphic") {
+    return `<div class="panel"><div class="panel-inner"><div class="graphic">${s.graphic}</div></div></div>`;
   }
-  if (p.kind === "example") {
-    return `<div class="panel-inner">
-      <p class="panel-label">Example ${speakBtn(p.text)}</p>
-      <div class="example">${esc(p.text)}</div></div>`;
+  if (s.slide_kind === "example") {
+    return `<div class="panel"><div class="panel-inner">
+      <p class="panel-label">Example</p>
+      <div class="example">${esc(s.example)}</div></div></div>`;
   }
-  return `<div class="panel-inner">
-    <p class="panel-text">${esc(p.text)}</p>
-    <div>${speakBtn(p.text)}</div></div>`;
+  /* teach slide: one idea at a time */
+  return `<div class="panel"><div class="panel-inner">
+    <p class="panel-text">${esc(s.teach_item)}</p></div></div>`;
 }
-/* Renders one panel + Back/Next nav into box. opts: {picks, lastHTML}
-   lastHTML replaces the Next button on the final panel. */
-function renderPanel(box, panels, store, picks, lastHTML, onNav) {
-  const last = store.panel >= panels.length - 1;
-  box.innerHTML = `<div class="panel">${panelHTML(panels[store.panel], picks)}</div>
-    <div class="stepnav">
-      <button class="secondary" data-nav="back" ${store.panel === 0 ? "disabled" : ""}>◀ Back</button>
-      <span class="step-count">${store.panel + 1} / ${panels.length}</span>
-      ${last ? (lastHTML || "") : `<button data-nav="next">Next ▶</button>`}
-    </div>`;
-  const back = box.querySelector('[data-nav="back"]');
-  if (back) back.addEventListener("click", () => { if (store.panel > 0) { store.panel--; onNav(); } });
-  const next = box.querySelector('[data-nav="next"]');
-  if (next) next.addEventListener("click", () => { store.panel++; onNav(); });
-}
-function recheckHTML(s) {
-  return `<details class="recheck"><summary>See the lesson again</summary>
-    <div class="recheck-body">
-      ${s.passage ? `<p><b>Passage:</b> ${esc(s.passage)}</p>` : ""}
-      <p><b>Lesson:</b> ${esc(s.teach)}</p>
-      <p><b>Example:</b> ${esc(s.example)}</p>
-    </div></details>`;
-}
-function questionHead(index, total, listenText, backFn) {
+function questionHead(index, total) {
   return `<div class="qtop">
-    ${backFn ? `<button class="secondary back-btn" id="q-back">◀ Back</button>` : ""}
     <span class="meta">Question ${index + 1} of ${total}</span>
     <span class="spacer"></span>
-    ${speakBtn(listenText)}
   </div>`;
 }
-function listenTextFor(q) {
-  return q.q + " " + q.options.map((o, i) => `Option ${i + 1}: ${o}.`).join(" ");
-}
 
-/* ---------- "While you wait" puzzles (busy-fun only: never scored,
-   nothing saved, and the class content always takes over the moment the
-   teacher starts or releases a question) ---------- */
+/* ---------- "While you wait" puzzles (LOBBY ONLY: busy-fun while the
+   student waits for the teacher to START the class. Once the lesson has
+   begun there are no puzzles — the between-questions screen is a plain
+   waiting message. Never scored, nothing saved, and the class content
+   always takes over the moment the teacher starts the lesson) ---------- */
 const PUZZLES = [
   {type: "reveal", q: "Riddle: What has keys but cannot open a lock?", a: "A piano!"},
   {type: "reveal", q: "Riddle: What gets wetter the more it dries?", a: "A towel!"},
@@ -479,8 +382,8 @@ function mountPuzzle(box) {
     b.addEventListener("click", () => {
       if (pz.solved) return;
       const ix = parseInt(b.getAttribute("data-pz"), 10);
-      if (ix === p.answer) { pz.solved = true; playCorrect(); }
-      else { if (!pz.wrong.includes(ix)) pz.wrong.push(ix); playWrong(); }
+      if (ix === p.answer) { pz.solved = true; }
+      else { if (!pz.wrong.includes(ix)) pz.wrong.push(ix); }
       mountPuzzle(box);
     }));
 }
@@ -500,8 +403,8 @@ async function doJoin() {
       body: JSON.stringify({code, name})
     });
     classState = { code: data.code, studentId: data.student_id, lastKey: "",
-                   opener: { step: 0, picks: [], done: false }, panel: 0,
-                   factShown: false, celebShown: false, lastState: null, puzzle: null };
+                   picks: [], factShown: false, celebShown: false,
+                   lastState: null, puzzle: null };
     show("view-class");
     pollClass();
     classState.timer = setInterval(pollClass, 2000);
@@ -530,10 +433,9 @@ async function pollClass() {
   $("class-title").textContent = s.lesson_title;
   $("class-meta").textContent = `Class code ${classState.code} · ${s.my_stats.name}`;
   if (s.zoom) { $("class-zoom").href = s.zoom; $("class-zoom").classList.remove("hidden"); }
-  const key = s.phase + ":" + s.current_q + ":" + (s.question ? s.question.my_done : "");
+  const key = s.phase + ":" + s.slide + ":" + (s.question ? s.question.my_done : "");
   if (key === classState.lastKey) return;
   classState.lastKey = key;
-  classState.panel = 0;
   renderClass(s);
 }
 
@@ -546,41 +448,29 @@ function renderClass(s) {
     return;
   }
   if (s.phase === "teach") {
-    if (s.opener && s.opener.length && !classState.opener.done) {
-      body.innerHTML =
-        `<p class="panel-label">First — what do <b>you</b> think? Guesses are never marked.</p>
-         <div id="opener-box" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>`;
-      mountOpener($("opener-box"), s.opener, classState.opener, () => {
-        classState.opener.done = true;
-        classState.panel = 0;
-        if (classState.lastState) renderClass(classState.lastState);
-      });
+    /* Show ONLY the slide the teacher has released — nothing else. */
+    if (s.slide_kind === "opener") {
+      renderOpenerSlide(body, s.opener_item, s.opener_index);
       return;
     }
-    const panels = buildPanels(s, classState.opener.picks);
-    const lastHTML = `<span class="meta" style="align-self:center">Listen to your teacher — questions are coming!</span>`;
-    renderPanel(body, panels, classState, classState.opener.picks, lastHTML,
-                () => renderClass(classState.lastState));
+    body.innerHTML = slidePanelHTML(s);
     return;
   }
   if (s.phase === "question") {
     if (s.fact && !classState.factShown) { classState.factShown = true; factPopup(s.fact); }
     const q = s.question;
-    let html = questionHead(q.index, s.total_questions, listenTextFor(q), null);
+    let html = questionHead(q.index, s.total_questions);
     if (q.my_done) {
       html += `<div class="wait-head"><div>Great job — you answered this one!<br>Waiting for your teacher…</div></div>
-        <div class="feedback"><div class="explain">${esc(q.explain)}</div></div>
-        <div id="wait-puzzle"></div>`;
+        <div class="feedback"><div class="explain">${esc(q.explain)}</div></div>`;
       body.innerHTML = html;
-      mountPuzzle($("wait-puzzle"));
       return;
     }
     html += `<p class="big-q">${esc(q.q)}</p>`;
     if (q.graphic) html += `<div class="q-graphic">${q.graphic}</div>`;
     html += `<div class="opts">${q.options.map((o, i) =>
       `<button data-opt="${i}">${esc(o)}</button>`).join("")}</div>
-      <div class="feedback" id="cls-msg">${q.my_attempts ? '<p class="err">Not quite — try again!</p>' : ""}</div>
-      ${recheckHTML(s)}`;
+      <div class="feedback" id="cls-msg">${q.my_attempts ? '<p class="err">Not quite — try again!</p>' : ""}</div>`;
     body.innerHTML = html;
     document.querySelectorAll("[data-opt]").forEach(b =>
       b.addEventListener("click", () => classAnswer(q.index, parseInt(b.getAttribute("data-opt"), 10), b)));
@@ -610,14 +500,12 @@ async function classAnswer(qIndex, choice, btn) {
                             q_index: qIndex, choice})
     });
     if (r.correct) {
-      playCorrect();
       if (r.attempts === 1) {
         celebratePopup("First try!", "Buzzy does a happy loop-the-loop — you got it right away!");
       }
       classState.lastKey = "";  // force re-render into waiting screen
       pollClass();
     } else {
-      playWrong();
       btn.classList.add("picked-wrong");
       btn.disabled = true;
       $("cls-msg").innerHTML = `<p class="err">Not quite — try again!</p>`;

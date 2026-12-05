@@ -4,8 +4,12 @@
 Python 3 standard library only. Run:  python3 server.py
 Port: env PORT, default 8765.
 
-Pages:  /         student home (join a class + solo practice)
+Pages:  /         student home (join a class with the teacher's code)
         /teacher  teacher console (PIN protected)
+
+In class mode the teacher releases the lesson ONE SLIDE AT A TIME
+(opener, passage, teach, picture, example, then the 10 questions);
+students only ever receive the currently released slide.
 
 Class state is held in memory. The teacher PIN and the saved Zoom link
 live in config.json next to this file.
@@ -13,6 +17,7 @@ live in config.json next to this file.
 
 import json
 import os
+import re
 import secrets
 import string
 import threading
@@ -51,8 +56,10 @@ LESSON_BY_ID = {lesson["id"]: lesson for lesson in LESSONS}
 TEACHER_TOKENS = set()
 
 # Classes: code -> {
-#   code, lesson_id, zoom, phase ('lobby'|'teach'|'question'|'done'),
-#   current_q (int, valid when phase == 'question'),
+#   code, lesson_id, zoom,
+#   slide (int: -1 = lobby / not started; 0..N-1 = the slide the teacher
+#          has currently released; N = finished, where N = number of
+#          slides in the lesson — see lesson_slides()),
 #   students: { sid: {name, per_q: {qi: {attempts, first_correct, done}},
 #                      finished: bool} }
 # }
@@ -79,22 +86,134 @@ def lesson_meta(lesson):
     }
 
 
-def current_prompts(cls, lesson):
-    """Teacher-only Say/Ask prompts for the class's current step.
-    Only ever included in the teacher board payload — never in any
-    student-facing response."""
-    p = lesson.get("prompts") or {}
-    items = []
-    if cls["phase"] in ("lobby", "teach"):
-        items += [{"label": "Opener — ask", "text": t} for t in p.get("opener", [])]
-        items += [{"label": "Teach — say / ask", "text": t} for t in p.get("teach", [])]
-    elif cls["phase"] == "question":
-        qs = p.get("questions", [])
-        qi = cls["current_q"]
-        if 0 <= qi < len(qs):
-            items = [{"label": f"Question {qi + 1} — say / ask", "text": t}
-                     for t in qs[qi]]
-    return items
+def split_sentences(text):
+    """Same sentence split the student page used for teach panels."""
+    parts = re.split(r"(?<=[.!?])\s+", str(text).strip())
+    return [p.strip() for p in parts if p.strip()]
+
+
+def lesson_slides(lesson):
+    """The full slide sequence of a lesson, in teaching order. The
+    teacher releases these ONE AT A TIME in class mode; students only
+    ever see the currently released slide."""
+    slides = []
+    opener = lesson.get("opener") or []
+    for i in range(len(opener)):
+        slides.append({"kind": "opener", "index": i})
+    if opener:
+        slides.append({"kind": "connect"})
+    if lesson.get("passage"):
+        slides.append({"kind": "passage"})
+    for i in range(len(split_sentences(lesson["teach"]))):
+        slides.append({"kind": "teach", "index": i})
+    if lesson.get("graphic"):
+        slides.append({"kind": "graphic"})
+    slides.append({"kind": "example"})
+    for qi in range(len(lesson["questions"])):
+        slides.append({"kind": "question", "index": qi})
+    return slides
+
+
+def slide_label(lesson, slides, idx):
+    if idx < 0:
+        return "Not started"
+    if idx >= len(slides):
+        return "Finished"
+    sl = slides[idx]
+    kind = sl["kind"]
+    if kind == "opener":
+        return f"Opener question {sl['index'] + 1} of {len(lesson.get('opener') or [])}"
+    if kind == "connect":
+        return "Your guesses — the reveal"
+    if kind == "passage":
+        return "The passage"
+    if kind == "teach":
+        n = len(split_sentences(lesson["teach"]))
+        return f"Teach {sl['index'] + 1} of {n}"
+    if kind == "graphic":
+        return "The picture"
+    if kind == "example":
+        return "The example"
+    if kind == "question":
+        return f"Question {sl['index'] + 1} of {len(lesson['questions'])}"
+    return kind
+
+
+def class_phase(cls, lesson):
+    """Derived phase for display/compat: lobby | teach | question | done."""
+    idx = cls["slide"]
+    if idx < 0:
+        return "lobby"
+    slides = lesson_slides(lesson)
+    if idx >= len(slides):
+        return "done"
+    return "question" if slides[idx]["kind"] == "question" else "teach"
+
+
+def class_current_q(cls, lesson):
+    """Index of the current question slide, or -1 when not on one."""
+    idx = cls["slide"]
+    slides = lesson_slides(lesson)
+    if 0 <= idx < len(slides) and slides[idx]["kind"] == "question":
+        return slides[idx]["index"]
+    return -1
+
+
+def slide_say(lesson, slide):
+    """The 'Say this' script step for one slide, chosen from the
+    lesson's say scripts (opener / teach steps / per-question / closing)."""
+    s = lesson.get("say") or {}
+    steps = s.get("teach", [])
+    kind = slide["kind"]
+
+    def step(i, fallback_label):
+        if 0 <= i < len(steps):
+            return {"label": steps[i]["label"] + " — say this",
+                    "lines": steps[i]["lines"]}
+        return {"label": fallback_label, "lines": []}
+
+    if kind in ("opener", "connect"):
+        return {"label": "Opening — say this", "lines": s.get("opener", [])}
+    if kind == "passage":
+        return step(0, "The passage — say this")
+    if kind == "teach":
+        # Reading lessons: teach steps are [passage, words, example];
+        # other lessons: [idea, picture, example].
+        return step(1 if lesson.get("passage") else 0, "Teach — say this")
+    if kind == "graphic":
+        return step(1, "The picture — say this")
+    if kind == "example":
+        if steps:
+            return {"label": steps[-1]["label"] + " — say this",
+                    "lines": steps[-1]["lines"]}
+        return {"label": "The example — say this", "lines": []}
+    if kind == "question":
+        qs = s.get("questions", [])
+        qi = slide["index"]
+        lines = qs[qi] if 0 <= qi < len(qs) else []
+        return {"label": f"Question {qi + 1} — say this", "lines": lines}
+    return {"label": "", "lines": []}
+
+
+def current_say(cls, lesson):
+    """Teacher-only word-for-word 'Say this' script for the CURRENT
+    slide: the opening script in the lobby, the current slide's script
+    while the lesson runs (it follows the teacher forward AND back),
+    and the closing script when the class is done. Only ever included
+    in the teacher board payload — never in any student-facing
+    response."""
+    s = lesson.get("say") or {}
+    slides = lesson_slides(lesson)
+    idx = cls["slide"]
+    if idx < 0:
+        if s.get("opener"):
+            return [{"label": "Opening — say this", "lines": s["opener"]}]
+        return []
+    if idx >= len(slides):
+        if s.get("closing"):
+            return [{"label": "Closing — say this", "lines": s["closing"]}]
+        return []
+    return [slide_say(lesson, slides[idx])]
 
 
 def student_stats(cls, st):
@@ -183,9 +302,11 @@ class Handler(BaseHTTPRequestHandler):
             if not lesson:
                 return self.send_json({"error": "no such lesson"}, 404)
             # Full lesson incl. answer keys — used by solo practice only.
-            # Teacher talk prompts are teacher-only: never send them to a
-            # student client, so strip them here just like the class state.
-            safe = {k: v for k, v in lesson.items() if k != "prompts"}
+            # The teacher 'say' scripts are teacher-only: never send them
+            # to a student client, so strip them here just like the
+            # class state does.
+            safe = {k: v for k, v in lesson.items()
+                    if k not in ("prompts", "say")}
             return self.send_json({"lesson": safe})
         if path == "/api/teacher/board":
             return self.api_board(qs)
@@ -222,8 +343,7 @@ class Handler(BaseHTTPRequestHandler):
                     "code": code,
                     "lesson_id": lesson["id"],
                     "zoom": zoom or CONFIG.get("zoom_link", ""),
-                    "phase": "lobby",
-                    "current_q": -1,
+                    "slide": -1,
                     "students": {},
                 }
             return self.send_json({"ok": True, "code": code})
@@ -238,36 +358,30 @@ class Handler(BaseHTTPRequestHandler):
                 if not cls:
                     return self.send_json({"error": "no such class"}, 404)
                 lesson = LESSON_BY_ID[cls["lesson_id"]]
-                total = len(lesson["questions"])
+                total_slides = len(lesson_slides(lesson))
+                # The TEACHER alone advances the lesson, one slide at a
+                # time. Stepping back or forward again never touches
+                # recorded answers: a student who already answered keeps
+                # that result (the answer endpoint returns "already" for
+                # them), while a student who has not answered yet can
+                # answer while the question slide is re-shown.
                 if action == "show_lesson":
-                    if cls["phase"] == "lobby":
-                        cls["phase"] = "teach"
-                elif action == "release":
-                    if cls["phase"] == "teach":
-                        cls["phase"] = "question"
-                        cls["current_q"] = 0
-                    elif cls["phase"] == "question" and cls["current_q"] < total - 1:
-                        cls["current_q"] += 1
-                    elif cls["phase"] == "question":
-                        cls["phase"] = "done"
-                elif action == "back":
-                    # Step back to re-teach an earlier question. Recorded
-                    # answers are never touched: a student who already
-                    # answered keeps that result (the answer endpoint
-                    # returns "already" for them), while a student who has
-                    # not answered yet can answer while it is re-shown.
-                    if cls["phase"] == "question" and cls["current_q"] > 0:
-                        cls["current_q"] -= 1
-                    elif cls["phase"] == "done":
-                        cls["phase"] = "question"
-                        cls["current_q"] = total - 1
+                    if cls["slide"] < 0:
+                        cls["slide"] = 0
+                elif action in ("next_slide", "release"):
+                    if cls["slide"] < total_slides:
+                        cls["slide"] += 1
+                elif action in ("prev_slide", "back"):
+                    if cls["slide"] > 0:
+                        cls["slide"] -= 1
                 elif action == "end":
                     del CLASSES[code]
                     return self.send_json({"ok": True, "ended": True})
                 else:
                     return self.send_json({"error": "unknown action"}, 400)
-            return self.send_json({"ok": True, "phase": cls["phase"],
-                                   "current_q": cls["current_q"]})
+            return self.send_json({"ok": True, "slide": cls["slide"],
+                                   "phase": class_phase(cls, lesson),
+                                   "current_q": class_current_q(cls, lesson)})
 
         if path == "/api/student/join":
             code = (body.get("code") or "").strip().upper()
@@ -294,12 +408,18 @@ class Handler(BaseHTTPRequestHandler):
                 st = cls["students"].get(sid)
                 if st is None:
                     return self.send_json({"error": "student not in class"}, 403)
-                # Server-side gate: only the currently released question
-                # can be answered.
-                if cls["phase"] != "question" or qi != cls["current_q"]:
+                # Server-side gate: only the question on the slide the
+                # teacher has currently released can be answered. A
+                # student can never fetch or answer a later question
+                # early — there is no endpoint that returns one.
+                lesson = LESSON_BY_ID[cls["lesson_id"]]
+                slides = lesson_slides(lesson)
+                idx = cls["slide"]
+                if (not (0 <= idx < len(slides))
+                        or slides[idx]["kind"] != "question"
+                        or slides[idx]["index"] != qi):
                     return self.send_json(
                         {"error": "that question is not open yet"}, 400)
-                lesson = LESSON_BY_ID[cls["lesson_id"]]
                 question = lesson["questions"][qi]
                 if not isinstance(choice, int) or not (0 <= choice < len(question["options"])):
                     return self.send_json({"error": "bad choice"}, 400)
@@ -335,14 +455,18 @@ class Handler(BaseHTTPRequestHandler):
             lesson = LESSON_BY_ID[cls["lesson_id"]]
             students = [student_stats(cls, st) for st in cls["students"].values()]
             students.sort(key=lambda s: s["name"].lower())
+            slides = lesson_slides(lesson)
             return self.send_json({
                 "code": code,
                 "lesson_title": lesson["title"],
-                "phase": cls["phase"],
-                "current_q": cls["current_q"],
+                "phase": class_phase(cls, lesson),
+                "current_q": class_current_q(cls, lesson),
                 "total_questions": len(lesson["questions"]),
+                "slide": cls["slide"],
+                "total_slides": len(slides),
+                "slide_label": slide_label(lesson, slides, cls["slide"]),
                 "students": students,
-                "say_ask": current_prompts(cls, lesson),
+                "say": current_say(cls, lesson),
             })
 
     def api_student_state(self, qs):
@@ -356,40 +480,58 @@ class Handler(BaseHTTPRequestHandler):
             if st is None:
                 return self.send_json({"error": "student not in class"}, 403)
             lesson = LESSON_BY_ID[cls["lesson_id"]]
+            slides = lesson_slides(lesson)
+            idx = cls["slide"]
+            phase = class_phase(cls, lesson)
+            # Students receive ONLY the slide the teacher has currently
+            # released — never later teach content, never later
+            # questions, and never the teacher's "say" scripts.
             out = {
-                "phase": cls["phase"],
+                "phase": phase,
                 "lesson_title": lesson["title"],
                 "zoom": cls["zoom"],
                 "total_questions": len(lesson["questions"]),
-                "current_q": cls["current_q"],
+                "current_q": class_current_q(cls, lesson),
+                "slide": idx,
+                "total_slides": len(slides),
+                "slide_kind": None,
                 "my_stats": student_stats(cls, st),
             }
-            if cls["phase"] in ("teach", "question", "done"):
-                out["teach"] = lesson["teach"]
-                out["example"] = lesson["example"]
-                if lesson.get("passage"):
+            if 0 <= idx < len(slides):
+                slide = slides[idx]
+                out["slide_kind"] = slide["kind"]
+                kind = slide["kind"]
+                if kind == "opener":
+                    out["opener_item"] = lesson["opener"][slide["index"]]
+                    out["opener_index"] = slide["index"]
+                elif kind == "passage":
                     out["passage"] = lesson["passage"]
-                if lesson.get("opener"):
-                    out["opener"] = lesson["opener"]
-                if lesson.get("graphic"):
+                    if lesson.get("passage_graphic"):
+                        out["passage_graphic"] = lesson["passage_graphic"]
+                elif kind == "teach":
+                    sentences = split_sentences(lesson["teach"])
+                    out["teach_item"] = sentences[slide["index"]]
+                elif kind == "graphic":
                     out["graphic"] = lesson["graphic"]
-                if lesson.get("fact"):
-                    out["fact"] = lesson["fact"]
-            if cls["phase"] == "question":
-                qi = cls["current_q"]
-                q = lesson["questions"][qi]
-                rec = st["per_q"].get(qi, {"attempts": 0, "done": False})
-                out["question"] = {
-                    "index": qi,
-                    "q": q["q"],
-                    "options": q["options"],
-                    "my_attempts": rec["attempts"],
-                    "my_done": rec["done"],
-                    "explain": q["explain"] if rec["done"] else "",
-                }
-                if q.get("graphic"):
-                    out["question"]["graphic"] = q["graphic"]
-            if cls["phase"] == "done":
+                elif kind == "example":
+                    out["example"] = lesson["example"]
+                elif kind == "question":
+                    qi = slide["index"]
+                    q = lesson["questions"][qi]
+                    rec = st["per_q"].get(qi, {"attempts": 0, "done": False})
+                    out["question"] = {
+                        "index": qi,
+                        "q": q["q"],
+                        "options": q["options"],
+                        "my_attempts": rec["attempts"],
+                        "my_done": rec["done"],
+                        "explain": q["explain"] if rec["done"] else "",
+                    }
+                    if q.get("graphic"):
+                        out["question"]["graphic"] = q["graphic"]
+                    if lesson.get("fact"):
+                        out["fact"] = lesson["fact"]
+            if phase == "done":
                 out["final"] = student_stats(cls, st)
             return self.send_json(out)
 
