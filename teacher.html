@@ -58,6 +58,87 @@
   .sayask li { font-size:19px; line-height:1.55; margin:8px 0; }
   .sayask .lbl { font-weight:bold; color:#1d4e89; font-size:15px;
           text-transform:uppercase; letter-spacing:.4px; margin-top:10px; }
+  /* --- the single teaching screen: the teacher teaches from this
+     one screen, which renders the EXACT slide the students see,
+     with the Previous/Next buttons right under it --- */
+  .screen-wrap { position:relative; border:3px solid #1d4e89; border-radius:14px;
+          overflow:hidden; background:#fdf6ec; }
+  .screen-stage { min-height:280px; padding:14px; display:flex;
+          flex-direction:column; justify-content:center; gap:10px; }
+  .screen-stage .panel-text { font-size:clamp(19px, 3.6dvh, 27px); line-height:1.45; margin:0; }
+  .screen-stage .big-q { font-size:clamp(20px, 3.8dvh, 29px); font-weight:bold;
+          line-height:1.3; margin:6px 0; }
+  .screen-stage .panel-label { font-size:15px; font-weight:bold; color:#1d4e89; margin:0; }
+  .screen-stage .passage { background:#fff8e1; border-left:6px solid #ffb703;
+          padding:10px 12px; border-radius:8px;
+          font-size:clamp(17px, 3.2dvh, 24px); line-height:1.5; }
+  .screen-stage .example { background:#eef4fb; border-radius:10px; padding:10px 12px;
+          font-size:clamp(16px, 3dvh, 21px); line-height:1.5; }
+  .screen-stage .connect { background:#fdf0e2; border-left:6px solid #e67e22;
+          border-radius:8px; padding:10px 12px;
+          font-size:clamp(17px, 3.2dvh, 23px); line-height:1.45; }
+  .screen-stage .graphic { background:#fff; border:2px dashed #ffb703;
+          border-radius:12px; padding:8px; text-align:center; }
+  .screen-stage .graphic svg { max-height:30dvh; max-width:100%; height:auto; }
+  .screen-stage .passage-scene { text-align:center; }
+  .screen-stage .passage-scene svg { max-height:26dvh; max-width:100%; height:auto; }
+  .screen-stage .q-graphic { text-align:center; }
+  .screen-stage .q-graphic svg { max-height:20dvh; max-width:100%; height:auto; }
+  .screen-stage .story-ref { display:flex; gap:10px; align-items:stretch;
+          background:#fff8e1; border:2px dashed #ffb703; border-radius:12px;
+          padding:8px; max-height:19dvh; }
+  .screen-stage .story-scene { flex:0 0 120px; width:120px; display:flex; align-items:center; }
+  .screen-stage .story-scene svg { width:120px; height:auto; max-height:15dvh; display:block; }
+  .screen-stage .story-text { flex:1 1 auto; min-width:0; margin:0; overflow-y:auto;
+          background:transparent; padding:2px 4px; border-left:none;
+          font-size:clamp(13px, 2.4dvh, 17px); line-height:1.45; }
+  .screen-stage .story-tag { flex:0 0 auto; writing-mode:vertical-rl; font-weight:bold;
+          color:#1d4e89; font-size:11px; letter-spacing:1px; text-align:center; }
+  .static-opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px; }
+  .static-opt { background:#eef4fb; border:3px solid #1d4e89; border-radius:12px;
+          font-weight:bold; font-size:clamp(16px, 3dvh, 22px); padding:10px 12px;
+          display:flex; align-items:center; }
+  .static-note { color:#5a6b82; font-size:14px; margin:4px 0 0; }
+  .static-slots { display:flex; gap:10px; justify-content:center; margin:10px 0; }
+  .static-slot { width:52px; height:52px; border:3px dashed #1d4e89; border-radius:12px;
+          display:flex; align-items:center; justify-content:center;
+          font-size:26px; font-weight:bold; background:#fff; }
+  .static-tray { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .static-tile { min-width:52px; padding:8px 14px; background:#ffb703;
+          border:3px solid #233044; border-radius:12px; font-size:22px;
+          font-weight:bold; text-align:center; }
+  .static-targets { display:flex; gap:12px; justify-content:center; }
+  .static-target { flex:1 1 0; max-width:220px; border:3px dashed #1d4e89;
+          border-radius:14px; padding:8px; text-align:center; background:#fff; }
+  .static-target svg { max-width:100%; height:auto; max-height:12dvh; }
+  .static-match { display:flex; gap:12px; }
+  .static-match .col { flex:1 1 0; display:flex; flex-direction:column; gap:8px; }
+  .static-card { background:#eef4fb; border:3px solid #1d4e89; border-radius:12px;
+          font-weight:bold; font-size:17px; padding:8px; text-align:center; }
+  .static-card svg { max-height:10dvh; max-width:100%; height:auto; }
+  /* --- marker board layer over the screen --- */
+  .board-layer { position:absolute; inset:0; z-index:5; }
+  .board-layer svg { width:100%; height:100%; display:block; touch-action:none;
+          cursor:crosshair; }
+  .board-tools { display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+          margin-top:12px; }
+  .tool-btn { width:auto; margin-top:0; min-height:44px; padding:8px 14px;
+          font-size:15px; background:#eef4fb; border:2px solid #1d4e89; color:#1d4e89; }
+  .tool-btn.active { background:#1d4e89; color:#fff; }
+  .tool-btn.board-open { background:#ffb703; border-color:#ffb703; color:#233044; }
+  .swatches { display:flex; gap:6px; align-items:center; }
+  .swatch { width:34px; height:34px; min-height:34px; border-radius:50%;
+          border:3px solid #fff; box-shadow:0 0 0 2px #b8c6d8; padding:0; margin:0; }
+  .swatch.active { box-shadow:0 0 0 3px #233044; }
+  /* --- celebration buttons --- */
+  .celeb-row { display:flex; gap:10px; margin-top:12px; }
+  .celeb-row button { flex:1; margin-top:0; font-size:16px; min-height:50px;
+          padding:10px 6px; }
+  /* --- per-student mark buttons in the class board --- */
+  .mark-btn { width:auto; margin:0; min-height:38px; padding:4px 10px;
+          font-size:15px; background:#fff8e1; border:2px solid #ffb703;
+          color:#233044; white-space:nowrap; }
+  .mark-btn:hover { background:#ffb703; }
   /* --- light motion: the live card pulses gently when the teacher
      moves to a new slide, and the script card fades in with it --- */
   button:hover { filter:brightness(1.04); }
@@ -125,20 +206,52 @@
   </section>
 
   <!-- LIVE -->
-  <section id="view-live" class="hidden">
+  <section id="view-live" class="hidden scrollable">
     <div class="card">
       <h2 id="live-lesson">Class</h2>
       <p class="meta">Tell your students this code:</p>
       <div class="bigcode" id="live-code">----</div>
       <p>Status: <span class="phase" id="live-phase"></span></p>
       <p>Slide: <span class="phase" id="live-slidepos">—</span></p>
+      <button id="btn-end" class="danger">End class</button>
+    </div>
+
+    <!-- THE SCREEN: one screen to teach from. It shows the exact
+         slide the students see; the Previous/Next buttons, the
+         marker board and the celebrations all live on it. -->
+    <div class="card" id="screen-card">
+      <h2>Your screen — what students see</h2>
+      <p class="meta">Teach from this one screen: press Next here and your screen and the students' screens move together.</p>
+      <div class="screen-wrap">
+        <div class="screen-stage" id="screen-stage"></div>
+        <div class="board-layer hidden" id="board-layer">
+          <svg id="board-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="Marker board"></svg>
+        </div>
+      </div>
       <button id="btn-show-lesson" class="secondary">Open the lesson — release slide 1</button>
       <div class="btn-row">
         <button id="btn-back" class="secondary" disabled>◀ Previous slide</button>
         <button id="btn-release">Next slide ▶</button>
       </div>
-      <button id="btn-end" class="danger">End class</button>
+      <div class="board-tools">
+        <button class="tool-btn" id="btn-board">✏️ Marker board</button>
+        <span class="swatches hidden" id="board-draw-tools">
+          <span class="swatches" id="swatches"></span>
+          <button class="tool-btn" data-width="8">Thin</button>
+          <button class="tool-btn active" data-width="16">Medium</button>
+          <button class="tool-btn" data-width="28">Thick</button>
+          <button class="tool-btn" id="btn-eraser">Eraser</button>
+          <button class="tool-btn" id="btn-undo">Undo</button>
+          <button class="tool-btn" id="btn-clear">Clear</button>
+        </span>
+      </div>
+      <div class="celeb-row">
+        <button data-celeb="great-job">🎉 Great job!</button>
+        <button data-celeb="applause">👏 Applause</button>
+        <button data-celeb="hearts">❤️ Hearts</button>
+      </div>
     </div>
+
     <div class="card sayask hidden" id="sayask-card">
       <h2>Say this — your script</h2>
       <p class="note">Read these lines out loud, word for word. The script follows you as you move through the lesson — forwards and back.</p>
@@ -152,6 +265,16 @@
     </div>
   </section>
 
+  <!-- SUMMARY (after End class) -->
+  <section id="view-summary" class="hidden scrollable">
+    <div class="card">
+      <h2>Class finished — final summary</h2>
+      <p class="meta" id="summary-lesson"></p>
+      <div id="summary"><p class="meta">No students joined.</p></div>
+      <button id="btn-new-class">Start a new class</button>
+    </div>
+  </section>
+
 </main>
 <script>
 "use strict";
@@ -161,6 +284,15 @@ let liveCode = "";
 let boardTimer = null;
 let phase = "", currentQ = -1, totalQ = 0;
 let lastSlideShown = null;   // to pulse the live card when the slide changes
+/* the single screen + marker board */
+let screenSlide = null;      // slide index currently rendered on the screen
+let boardStrokes = [];       // strokes on the current slide (local copy)
+let boardSlide = null;       // slide index boardStrokes belong to
+let boardRevSeen = -1;       // last board revision adopted from the server
+let boardIsOpen = false;
+let penColor = "#c0392b", penWidth = 16, erasing = false;
+let drawingNow = false;      // a stroke is being drawn right now
+let summaryShown = false;
 
 async function api(path, opts) {
   opts = opts || {};
@@ -175,7 +307,7 @@ function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function show(id) {
-  ["view-login", "view-setup", "view-live"].forEach(v => $(v).classList.toggle("hidden", v !== id));
+  ["view-login", "view-setup", "view-live", "view-summary"].forEach(v => $(v).classList.toggle("hidden", v !== id));
   window.scrollTo(0, 0);
 }
 
@@ -219,6 +351,8 @@ $("btn-create").addEventListener("click", async () => {
     });
     liveCode = data.code;
     $("live-code").textContent = liveCode;
+    screenSlide = null; boardStrokes = []; boardSlide = null;
+    boardRevSeen = -1; boardIsOpen = false; summaryShown = false;
     show("view-live");
     pollBoard();
     boardTimer = setInterval(pollBoard, 2000);
@@ -231,8 +365,13 @@ async function control(action) {
       method: "POST", body: JSON.stringify({code: liveCode, action})
     });
     if (data.ended) {
+      // The class record stays on the server so the board can serve
+      // the final summary — fetch it and show it.
       clearInterval(boardTimer);
-      await loadSetup();
+      try {
+        const b = await api("/api/teacher/board?code=" + liveCode);
+        showSummary(b);
+      } catch (e) { await loadSetup(); }
       return;
     }
     pollBoard();
@@ -245,11 +384,298 @@ $("btn-end").addEventListener("click", () => {
   if (confirm("End this class? The code will stop working.")) control("end");
 });
 
+/* ---------- the single screen ----------
+   Renders slide_view from the teacher board payload: the EXACT slide
+   the students see (the server builds it from the same student-safe
+   slide content), so the teacher teaches from this one screen. */
+function stageHTML(b) {
+  if (b.slide < 0) {
+    return `<p class="panel-text" style="text-align:center">Waiting for students to join.<br>
+      Press “Open the lesson” when you are ready — slide 1 appears here and on every student screen at the same time.</p>`;
+  }
+  const sv = b.slide_view;
+  if (!sv) {
+    return `<p class="panel-text" style="text-align:center">Class finished — the final summary is on its way.</p>`;
+  }
+  if (sv.kind === "opener") {
+    const it = sv.opener_item;
+    return `<p class="panel-label">First — what do you think? Guesses are never marked.</p>
+      <p class="big-q">${esc(it.q)}</p>
+      <div class="static-opts" style="grid-template-columns:1fr">${it.choices.map(c =>
+        `<div class="static-opt">${esc(c)}</div>`).join("")}</div>`;
+  }
+  if (sv.kind === "connect") {
+    return `<div class="connect">You made your guesses — now here's what really happens…</div>`;
+  }
+  if (sv.kind === "passage") {
+    return `<p class="panel-label">Read the passage</p>
+      ${sv.passage_graphic ? `<div class="passage-scene">${sv.passage_graphic}</div>` : ""}
+      <div class="passage">${esc(sv.passage)}</div>`;
+  }
+  if (sv.kind === "teach") {
+    return `<p class="panel-text">${esc(sv.teach_item)}</p>`;
+  }
+  if (sv.kind === "graphic") {
+    return `<div class="graphic">${sv.graphic}</div>`;
+  }
+  if (sv.kind === "example") {
+    return `<p class="panel-label">Example</p><div class="example">${esc(sv.example)}</div>`;
+  }
+  if (sv.kind === "question") {
+    return questionStageHTML(sv);
+  }
+  return "";
+}
+function questionStageHTML(sv) {
+  const q = sv.question;
+  let html = "";
+  if (sv.passage_ref) {
+    html += `<div class="story-ref"><div class="story-tag">THE STORY</div>
+      ${sv.passage_ref.graphic ? `<div class="story-scene">${sv.passage_ref.graphic}</div>` : ""}
+      <p class="passage story-text">${esc(sv.passage_ref.passage)}</p></div>`;
+  }
+  html += `<p class="big-q">${esc(q.q)}</p>`;
+  const kind = q.kind || "mc";
+  if (kind === "mc") {
+    if (q.graphic) html += `<div class="q-graphic">${q.graphic}</div>`;
+    html += `<div class="static-opts">${q.options.map(o =>
+      `<div class="static-opt">${esc(o)}</div>`).join("")}</div>`;
+  } else if (kind === "type") {
+    if (q.graphic) html += `<div class="q-graphic">${q.graphic}</div>`;
+    if (q.prompt) html += `<p class="big-q" style="text-align:center; letter-spacing:8px">${esc(q.prompt)}</p>`;
+    html += `<p class="static-note">Students type the word on their screens.</p>`;
+  } else if (kind === "drag" && q.mode === "letters") {
+    html += `<div class="static-slots">${q.tiles.map(() =>
+      `<div class="static-slot"></div>`).join("")}</div>
+      <div class="static-tray">${q.tiles.map(t =>
+        `<div class="static-tile">${esc(t)}</div>`).join("")}</div>
+      <p class="static-note">Students drag the letters into the boxes on their screens.</p>`;
+  } else if (kind === "drag") {
+    html += `<div class="static-targets">${q.targets.map(t =>
+      `<div class="static-target">${t.graphic}</div>`).join("")}</div>
+      <div class="static-tray">${q.tiles.map(t =>
+        `<div class="static-tile">${esc(t)}</div>`).join("")}</div>
+      <p class="static-note">Students drag each word onto its picture.</p>`;
+  } else if (kind === "match") {
+    html += `<div class="static-match">
+      <div class="col">${q.left.map(it =>
+        `<div class="static-card">${it.graphic ? it.graphic : esc(it.text)}</div>`).join("")}</div>
+      <div class="col">${q.right.map(it =>
+        `<div class="static-card">${it.graphic ? it.graphic : esc(it.text)}</div>`).join("")}</div>
+      </div><p class="static-note">Students tap a card, then tap its partner.</p>`;
+  }
+  return html;
+}
+
+/* ---------- marker board ----------
+   The teacher draws on an SVG layer over the screen; strokes are
+   normalized 0..1 coordinates on a 1000x1000 stage (the same stage
+   the student page replays them on). The console is the only writer:
+   after every change it sends the slide's whole stroke list, which
+   keeps pen, eraser, undo and clear in one simple operation. */
+const BOARD_COLORS = ["#c0392b", "#1d4e89", "#233044", "#2e7d32", "#e67e22", "#8e44ad"];
+function strokeSVG(st) {
+  return `<polyline points="${st.points.map(p =>
+    `${Math.round(p[0] * 1000)},${Math.round(p[1] * 1000)}`).join(" ")}"
+    fill="none" stroke="${st.color}" stroke-width="${st.width}"
+    stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+function drawBoard() {
+  $("board-svg").innerHTML = boardStrokes.map(strokeSVG).join("");
+}
+function syncBoardChrome() {
+  $("board-layer").classList.toggle("hidden", !boardIsOpen);
+  $("board-draw-tools").classList.toggle("hidden", !boardIsOpen);
+  const btn = $("btn-board");
+  btn.classList.toggle("board-open", boardIsOpen);
+  btn.textContent = boardIsOpen ? "✏️ Marker board — ON" : "✏️ Marker board";
+}
+async function boardPost(payload) {
+  try {
+    const r = await api("/api/teacher/board", {
+      method: "POST",
+      body: JSON.stringify(Object.assign({code: liveCode}, payload))
+    });
+    if (r.board) {
+      boardRevSeen = r.board.rev;
+      boardIsOpen = r.board.open;
+      syncBoardChrome();
+    }
+    return r;
+  } catch (e) { alert(e.message); }
+}
+$("btn-board").addEventListener("click", () =>
+  boardPost({action: boardIsOpen ? "close" : "open"}));
+$("swatches").innerHTML = BOARD_COLORS.map(c =>
+  `<button class="swatch${c === penColor ? " active" : ""}" data-color="${c}" style="background:${c}" aria-label="Pen colour ${c}"></button>`).join("");
+$("swatches").addEventListener("click", e => {
+  const sw = e.target.closest("[data-color]");
+  if (!sw) return;
+  penColor = sw.getAttribute("data-color");
+  erasing = false;
+  $("btn-eraser").classList.remove("active");
+  document.querySelectorAll(".swatch").forEach(s =>
+    s.classList.toggle("active", s.getAttribute("data-color") === penColor));
+});
+document.querySelectorAll("#board-draw-tools [data-width]").forEach(b =>
+  b.addEventListener("click", () => {
+    penWidth = parseInt(b.getAttribute("data-width"), 10);
+    document.querySelectorAll("#board-draw-tools [data-width]").forEach(x =>
+      x.classList.toggle("active", x === b));
+  }));
+$("btn-eraser").addEventListener("click", () => {
+  erasing = !erasing;
+  $("btn-eraser").classList.toggle("active", erasing);
+});
+$("btn-undo").addEventListener("click", () => {
+  boardStrokes.pop();
+  drawBoard();
+  boardPost({action: "set", strokes: boardStrokes});
+});
+$("btn-clear").addEventListener("click", () => {
+  boardStrokes = [];
+  drawBoard();
+  boardPost({action: "set", strokes: boardStrokes});
+});
+function boardPoint(e) {
+  const r = $("board-svg").getBoundingClientRect();
+  return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)),
+          Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))];
+}
+function distToStroke(p, st) {
+  let best = Infinity;
+  for (let i = 0; i < st.points.length; i++) {
+    const a = st.points[i];
+    best = Math.min(best, Math.hypot(p[0] - a[0], p[1] - a[1]));
+    if (i > 0) {
+      const a0 = st.points[i - 1];
+      const vx = a[0] - a0[0], vy = a[1] - a0[1];
+      const wx = p[0] - a0[0], wy = p[1] - a0[1];
+      const len2 = vx * vx + vy * vy || 1e-9;
+      let t = (wx * vx + wy * vy) / len2;
+      t = Math.min(1, Math.max(0, t));
+      best = Math.min(best, Math.hypot(wx - t * vx, wy - t * vy));
+    }
+  }
+  return best;
+}
+function eraseAt(p) {
+  const before = boardStrokes.length;
+  boardStrokes = boardStrokes.filter(st => distToStroke(p, st) > 0.03);
+  if (boardStrokes.length !== before) { drawBoard(); return true; }
+  return false;
+}
+let curStroke = null, eraseChanged = false;
+$("board-svg").addEventListener("pointerdown", e => {
+  if (!boardIsOpen) return;
+  e.preventDefault();
+  try { $("board-svg").setPointerCapture(e.pointerId); } catch (err) {}
+  drawingNow = true;
+  const p = boardPoint(e);
+  if (erasing) {
+    eraseChanged = eraseAt(p);
+  } else {
+    curStroke = {color: penColor, width: penWidth, points: [p]};
+    boardStrokes.push(curStroke);
+    drawBoard();
+  }
+});
+$("board-svg").addEventListener("pointermove", e => {
+  if (!drawingNow) return;
+  const p = boardPoint(e);
+  if (erasing) {
+    if (eraseAt(p)) eraseChanged = true;
+  } else if (curStroke) {
+    const last = curStroke.points[curStroke.points.length - 1];
+    if (Math.hypot(p[0] - last[0], p[1] - last[1]) > 0.004) {
+      curStroke.points.push(p);
+      drawBoard();
+    }
+  }
+});
+function endStroke() {
+  if (!drawingNow) return;
+  drawingNow = false;
+  curStroke = null;
+  if (erasing) {
+    if (eraseChanged) {
+      eraseChanged = false;
+      boardPost({action: "set", strokes: boardStrokes});
+    }
+  } else {
+    boardPost({action: "set", strokes: boardStrokes});
+  }
+}
+$("board-svg").addEventListener("pointerup", endStroke);
+$("board-svg").addEventListener("pointercancel", endStroke);
+
+/* ---------- celebrations (whole class) ---------- */
+document.querySelectorAll("[data-celeb]").forEach(b =>
+  b.addEventListener("click", async () => {
+    try {
+      await api("/api/teacher/celebrate", {
+        method: "POST",
+        body: JSON.stringify({code: liveCode,
+          celebration: b.getAttribute("data-celeb")})
+      });
+    } catch (e) { alert(e.message); }
+  }));
+
+/* ---------- per-student marks (delegated: the board table is
+   rebuilt on every poll, so the listener lives on the container) --- */
+$("board").addEventListener("click", async e => {
+  const b = e.target.closest("[data-mark]");
+  if (!b) return;
+  try {
+    await api("/api/teacher/mark", {
+      method: "POST",
+      body: JSON.stringify({code: liveCode,
+        student_id: b.getAttribute("data-sid"),
+        mark: b.getAttribute("data-mark")})
+    });
+    pollBoard();
+  } catch (e) { alert(e.message); }
+});
+
+/* ---------- shared stats table + final summary ---------- */
+function statsTable(students, buttons) {
+  let html = `<table><tr><th>Student</th><th class="num">Answered</th>
+    <th class="num">First-try correct</th><th class="num">Wrong picks</th>
+    <th class="num">Score</th><th class="num">⭐ Stars</th>
+    <th class="num">👍 Good</th><th class="num">👎 Bad</th></tr>`;
+  for (const s of students) {
+    const cell = (val, mark, label) => buttons
+      ? `<button class="mark-btn" data-sid="${esc(s.student_id)}" data-mark="${mark}" title="${label}">${val}</button>`
+      : val;
+    html += `<tr><td>${esc(s.name)}${s.finished ? " ✓" : ""}</td>
+      <td class="num">${s.answered}/${s.total_questions}</td>
+      <td class="num">${s.first_try_correct}</td>
+      <td class="num">${s.wrong_picks}</td>
+      <td class="num">${s.score_pct}%</td>
+      <td class="num">${cell("⭐ " + s.stars, "star", "Give a star")}</td>
+      <td class="num">${cell("👍 " + s.good_marks, "good", "Give a good mark")}</td>
+      <td class="num">${cell("👎 " + s.bad_marks, "bad", "Give a bad mark")}</td></tr>`;
+  }
+  return html + "</table>";
+}
+function showSummary(b) {
+  if (summaryShown) return;
+  summaryShown = true;
+  clearInterval(boardTimer);
+  $("summary-lesson").textContent = b ? b.lesson_title : "";
+  $("summary").innerHTML = (b && b.students.length)
+    ? statsTable(b.students, false)
+    : '<p class="meta">No students joined.</p>';
+  show("view-summary");
+}
+$("btn-new-class").addEventListener("click", () => loadSetup());
+
 async function pollBoard() {
   if (!liveCode) return;
   let b;
   try { b = await api("/api/teacher/board?code=" + liveCode); }
   catch (e) { return; }
+  if (b.ended) { showSummary(b); return; }
   phase = b.phase; currentQ = b.current_q; totalQ = b.total_questions;
   $("live-lesson").textContent = b.lesson_title;
   /* Gentle pulse when the teacher moves to a new slide (motion only —
@@ -280,6 +706,26 @@ async function pollBoard() {
   } else {
     $("live-phase").textContent = b.slide_label;
     $("live-slidepos").textContent = `Slide ${b.slide + 1} of ${b.total_slides}`;
+  }
+  /* The single screen: re-render the stage only when the slide
+     changes (the slide's content never changes under the teacher). */
+  if (b.slide !== screenSlide) {
+    screenSlide = b.slide;
+    $("screen-stage").innerHTML = stageHTML(b);
+  }
+  /* Marker board: adopt the server's strokes when the slide or the
+     revision changed — never while the teacher is mid-stroke. */
+  const bv = b.board;
+  if (bv) {
+    if (!drawingNow && (bv.slide !== boardSlide || bv.rev !== boardRevSeen)) {
+      boardStrokes = bv.strokes.map(s => ({color: s.color, width: s.width,
+        points: s.points.map(p => [p[0], p[1]])}));
+      boardSlide = bv.slide;
+      boardRevSeen = bv.rev;
+      drawBoard();
+    }
+    if (bv.open !== boardIsOpen) boardIsOpen = bv.open;
+    syncBoardChrome();
   }
   $("btn-show-lesson").disabled = b.slide >= 0;
   const back = $("btn-back");
@@ -327,17 +773,7 @@ async function pollBoard() {
     actEl.classList.add("hidden");
     actEl.innerHTML = "";
   }
-  let html = `<table><tr><th>Student</th><th class="num">Answered</th>
-    <th class="num">First-try correct</th><th class="num">Wrong picks</th>
-    <th class="num">Score</th></tr>`;
-  for (const s of b.students) {
-    html += `<tr><td>${esc(s.name)}${s.finished ? " ✓" : ""}</td>
-      <td class="num">${s.answered}/${s.total_questions}</td>
-      <td class="num">${s.first_try_correct}</td>
-      <td class="num">${s.wrong_picks}</td>
-      <td class="num">${s.score_pct}%</td></tr>`;
-  }
-  $("board").innerHTML = html + "</table>";
+  $("board").innerHTML = statsTable(b.students, true);
 }
 
 // If we already have a token this session, skip the PIN screen.

@@ -61,9 +61,35 @@ TEACHER_TOKENS = set()
 #          has currently released; N = finished, where N = number of
 #          slides in the lesson — see lesson_slides()),
 #   students: { sid: {name, per_q: {qi: {attempts, first_correct, done}},
-#                      finished: bool} }
+#                      marks: {stars, good, bad}, seen_seq: int} },
+#   boards: {slide_index: [stroke, ...]} — the teacher's marker-board
+#          drawings, kept per slide; a stroke is
+#          {color, width, points: [[x, y], ...]} with x/y normalized
+#          to 0..1 across the slide stage,
+#   board_open: bool — students see the board layer only while open,
+#   board_rev: int — bumped on every board change so clients can tell
+#          when to redraw,
+#   events: [{seq, kind, celebration, target}] — celebrations and
+#          per-student stars waiting to be shown on student screens;
+#          each student receives every event once (seen_seq),
+#   event_seq: int — the last event sequence number issued,
+#   mark_log: [{student_id, mark}] — every teacher-given star / good /
+#          bad mark, in order (the tallies live on each student),
+#   ended: bool — set by End class; the class stays readable on the
+#          teacher board (final summary) but students can no longer
+#          join or poll it.
 # }
 CLASSES = {}
+
+# Marker-board pen colours the teacher can pick from.
+BOARD_COLORS = {"#c0392b", "#1d4e89", "#233044", "#2e7d32", "#e67e22",
+                "#8e44ad"}
+BOARD_MAX_STROKES = 300        # per slide
+BOARD_MAX_POINTS = 1000        # per stroke
+# Whole-class celebrations the teacher can send to every screen.
+CELEBRATIONS = {"great-job", "applause", "hearts"}
+# Teacher-given per-student marks (distinct from answer scores).
+MARKS = {"star", "good", "bad"}
 
 CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ"  # no I, L, O — easy to read aloud
 
@@ -260,6 +286,87 @@ def current_say(cls, lesson):
     return [slide_say(lesson, slides[idx])]
 
 
+def slide_view(lesson, idx):
+    """The student-view content of ONE slide (the one at index idx):
+    exactly what a student screen renders for the released slide —
+    no 'say' scripts, no answer fields, no per-student data. The
+    teacher console renders its single teaching screen from this same
+    payload, so the teacher sees precisely what the students see.
+    Returns None outside the slide range."""
+    slides = lesson_slides(lesson)
+    if not (0 <= idx < len(slides)):
+        return None
+    slide = slides[idx]
+    kind = slide["kind"]
+    out = {"kind": kind}
+    if kind == "opener":
+        out["opener_item"] = lesson["opener"][slide["index"]]
+        out["opener_index"] = slide["index"]
+    elif kind == "passage":
+        out["passage"] = lesson["passage"]
+        if lesson.get("passage_graphic"):
+            out["passage_graphic"] = lesson["passage_graphic"]
+    elif kind == "teach":
+        out["teach_item"] = split_sentences(lesson["teach"])[slide["index"]]
+    elif kind == "graphic":
+        out["graphic"] = lesson["graphic"]
+    elif kind == "example":
+        out["example"] = lesson["example"]
+    elif kind == "question":
+        qi = slide["index"]
+        pq = public_question(lesson["questions"][qi])
+        pq["index"] = qi
+        out["question"] = pq
+        if lesson.get("fact"):
+            out["fact"] = lesson["fact"]
+        # Reading lessons: the passage stays on screen as a reference
+        # while students work (reference only — no controls, no later
+        # questions, no answers).
+        if lesson.get("passage"):
+            out["passage_ref"] = {
+                "passage": lesson["passage"],
+                "graphic": lesson.get("passage_graphic", ""),
+            }
+    return out
+
+
+def board_view(cls):
+    """The marker-board state for the slide the teacher is currently
+    on: whether it is open, its strokes, and a revision counter.
+    Students receive this only in their state payload; the teacher
+    board carries the same shape so both sides draw the same board."""
+    idx = cls["slide"]
+    return {
+        "open": bool(cls.get("board_open")),
+        "slide": idx,
+        "strokes": cls.get("boards", {}).get(idx, []),
+        "rev": cls.get("board_rev", 0),
+    }
+
+
+def valid_stroke(stroke):
+    """One marker stroke as sent by the teacher console:
+    {color, width, points: [[x, y], ...]} with normalized 0..1
+    coordinates. Anything malformed is rejected whole."""
+    if not isinstance(stroke, dict):
+        return False
+    if stroke.get("color") not in BOARD_COLORS:
+        return False
+    width = stroke.get("width")
+    if not isinstance(width, (int, float)) or not (1 <= width <= 40):
+        return False
+    points = stroke.get("points")
+    if (not isinstance(points, list) or not points
+            or len(points) > BOARD_MAX_POINTS):
+        return False
+    for p in points:
+        if (not isinstance(p, list) or len(p) != 2
+                or not all(isinstance(v, (int, float)) for v in p)
+                or not (0 <= p[0] <= 1) or not (0 <= p[1] <= 1)):
+            return False
+    return True
+
+
 def student_stats(cls, st):
     lesson = LESSON_BY_ID[cls["lesson_id"]]
     total = len(lesson["questions"])
@@ -274,6 +381,7 @@ def student_stats(cls, st):
                 first_try += 1
     denom = answered if answered else 0
     score = round(100 * first_try / denom) if denom else 0
+    marks = st.get("marks") or {"stars": 0, "good": 0, "bad": 0}
     return {
         "name": st["name"],
         "answered": answered,
@@ -282,6 +390,10 @@ def student_stats(cls, st):
         "wrong_picks": wrong,
         "score_pct": score,
         "finished": answered >= total,
+        # Teacher-given marks — kept apart from the answer score above.
+        "stars": marks["stars"],
+        "good_marks": marks["good"],
+        "bad_marks": marks["bad"],
     }
 
 
@@ -403,6 +515,11 @@ class Handler(BaseHTTPRequestHandler):
                 if zoom:
                     CONFIG["zoom_link"] = zoom
                     save_config(CONFIG)
+                # Ended classes are kept only so the teacher can read
+                # the final summary; once a new class starts they are
+                # no longer needed.
+                for old in [c for c, cl in CLASSES.items() if cl.get("ended")]:
+                    del CLASSES[old]
                 code = new_code()
                 CLASSES[code] = {
                     "code": code,
@@ -410,6 +527,13 @@ class Handler(BaseHTTPRequestHandler):
                     "zoom": zoom or CONFIG.get("zoom_link", ""),
                     "slide": -1,
                     "students": {},
+                    "boards": {},
+                    "board_open": False,
+                    "board_rev": 0,
+                    "events": [],
+                    "event_seq": 0,
+                    "mark_log": [],
+                    "ended": False,
                 }
             return self.send_json({"ok": True, "code": code})
 
@@ -430,6 +554,7 @@ class Handler(BaseHTTPRequestHandler):
                 # that result (the answer endpoint returns "already" for
                 # them), while a student who has not answered yet can
                 # answer while the question slide is re-shown.
+                before = cls["slide"]
                 if action == "show_lesson":
                     if cls["slide"] < 0:
                         cls["slide"] = 0
@@ -440,13 +565,120 @@ class Handler(BaseHTTPRequestHandler):
                     if cls["slide"] > 0:
                         cls["slide"] -= 1
                 elif action == "end":
-                    del CLASSES[code]
+                    # The class stops for students (their state polls
+                    # 404 and joins are refused) but the record stays
+                    # so the teacher board can show the final summary.
+                    cls["ended"] = True
+                    cls["board_open"] = False
                     return self.send_json({"ok": True, "ended": True})
                 else:
                     return self.send_json({"error": "unknown action"}, 400)
+                if cls["slide"] != before:
+                    # Moving to another slide closes the marker board;
+                    # its strokes stay saved on the slide they were
+                    # drawn on, ready if the teacher comes back.
+                    cls["board_open"] = False
             return self.send_json({"ok": True, "slide": cls["slide"],
                                    "phase": class_phase(cls, lesson),
                                    "current_q": class_current_q(cls, lesson)})
+
+        if path == "/api/teacher/board":
+            # The marker board: open/close it over the current slide,
+            # or replace the current slide's strokes (the teacher
+            # console is the only writer, so replace-all keeps the
+            # pen, eraser, undo and clear in one simple operation).
+            if not self.is_teacher():
+                return self.send_json({"error": "teacher login required"}, 403)
+            code = (body.get("code") or "").upper()
+            action = body.get("action", "")
+            with LOCK:
+                cls = CLASSES.get(code)
+                if not cls:
+                    return self.send_json({"error": "no such class"}, 404)
+                if action == "open":
+                    if not (0 <= cls["slide"]):
+                        return self.send_json(
+                            {"error": "open the lesson first"}, 400)
+                    cls["board_open"] = True
+                elif action == "close":
+                    cls["board_open"] = False
+                elif action == "set":
+                    strokes = body.get("strokes")
+                    if (not isinstance(strokes, list)
+                            or len(strokes) > BOARD_MAX_STROKES
+                            or not all(valid_stroke(s) for s in strokes)):
+                        return self.send_json({"error": "bad strokes"}, 400)
+                    clean = [{"color": s["color"],
+                              "width": s["width"],
+                              "points": [[float(p[0]), float(p[1])]
+                                         for p in s["points"]]}
+                             for s in strokes]
+                    cls["boards"][cls["slide"]] = clean
+                    cls["board_rev"] += 1
+                else:
+                    return self.send_json({"error": "unknown action"}, 400)
+                if action in ("open", "close"):
+                    cls["board_rev"] += 1
+            return self.send_json({"ok": True, "board": board_view(cls)})
+
+        if path == "/api/teacher/celebrate":
+            # A whole-class celebration: every connected student
+            # screen plays the animation once. Visual only — there is
+            # no audio anywhere in the classroom.
+            if not self.is_teacher():
+                return self.send_json({"error": "teacher login required"}, 403)
+            code = (body.get("code") or "").upper()
+            celebration = body.get("celebration", "")
+            if celebration not in CELEBRATIONS:
+                return self.send_json({"error": "unknown celebration"}, 400)
+            with LOCK:
+                cls = CLASSES.get(code)
+                if not cls:
+                    return self.send_json({"error": "no such class"}, 404)
+                cls["event_seq"] += 1
+                cls["events"].append({
+                    "seq": cls["event_seq"],
+                    "kind": "celebration",
+                    "celebration": celebration,
+                    "target": None,
+                })
+                cls["events"] = cls["events"][-100:]
+            return self.send_json({"ok": True, "seq": cls["event_seq"]})
+
+        if path == "/api/teacher/mark":
+            # A teacher-given mark for ONE student: a star (which also
+            # plays a star celebration on that student's screen only),
+            # a good mark, or a bad mark. Recorded in the class mark
+            # log and tallied on the student — separate from the
+            # student's answer score.
+            if not self.is_teacher():
+                return self.send_json({"error": "teacher login required"}, 403)
+            code = (body.get("code") or "").upper()
+            sid = body.get("student_id", "")
+            mark = body.get("mark", "")
+            if mark not in MARKS:
+                return self.send_json({"error": "unknown mark"}, 400)
+            with LOCK:
+                cls = CLASSES.get(code)
+                if not cls:
+                    return self.send_json({"error": "no such class"}, 404)
+                st = cls["students"].get(sid)
+                if st is None:
+                    return self.send_json({"error": "student not in class"}, 404)
+                key = {"star": "stars", "good": "good", "bad": "bad"}[mark]
+                st["marks"][key] += 1
+                cls["mark_log"].append({"student_id": sid, "mark": mark})
+                if mark == "star":
+                    cls["event_seq"] += 1
+                    cls["events"].append({
+                        "seq": cls["event_seq"],
+                        "kind": "star",
+                        "celebration": None,
+                        "target": sid,
+                    })
+                    cls["events"] = cls["events"][-100:]
+                stats = student_stats(cls, st)
+            return self.send_json({"ok": True, "student": stats})
 
         if path == "/api/student/join":
             code = (body.get("code") or "").strip().upper()
@@ -455,10 +687,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_json({"error": "please enter a first name"}, 400)
             with LOCK:
                 cls = CLASSES.get(code)
-                if not cls:
+                if not cls or cls.get("ended"):
                     return self.send_json({"error": "that class code was not found"}, 404)
                 sid = secrets.token_hex(8)
-                cls["students"][sid] = {"name": name[:30], "per_q": {}}
+                cls["students"][sid] = {
+                    "name": name[:30],
+                    "per_q": {},
+                    "marks": {"stars": 0, "good": 0, "bad": 0},
+                    "seen_seq": 0,
+                }
             return self.send_json({"ok": True, "student_id": sid, "code": code})
 
         if path == "/api/student/answer":
@@ -467,7 +704,7 @@ class Handler(BaseHTTPRequestHandler):
             qi = body.get("q_index")
             with LOCK:
                 cls = CLASSES.get(code)
-                if not cls:
+                if not cls or cls.get("ended"):
                     return self.send_json({"error": "no such class"}, 404)
                 st = cls["students"].get(sid)
                 if st is None:
@@ -584,7 +821,11 @@ class Handler(BaseHTTPRequestHandler):
             if not cls:
                 return self.send_json({"error": "no such class"}, 404)
             lesson = LESSON_BY_ID[cls["lesson_id"]]
-            students = [student_stats(cls, st) for st in cls["students"].values()]
+            students = []
+            for sid, st in cls["students"].items():
+                stats = student_stats(cls, st)
+                stats["student_id"] = sid
+                students.append(stats)
             students.sort(key=lambda s: s["name"].lower())
             slides = lesson_slides(lesson)
             current_activity = None
@@ -603,6 +844,12 @@ class Handler(BaseHTTPRequestHandler):
                 "students": students,
                 "current_activity": current_activity,
                 "say": current_say(cls, lesson),
+                # The single teaching screen: the exact slide content
+                # the students see, plus the marker board drawn over
+                # it. slide_view carries no answers and no scripts.
+                "slide_view": slide_view(lesson, cls["slide"]),
+                "board": board_view(cls),
+                "ended": bool(cls.get("ended")),
             })
 
     def api_student_state(self, qs):
@@ -610,7 +857,7 @@ class Handler(BaseHTTPRequestHandler):
         sid = qs.get("student_id", [""])[0]
         with LOCK:
             cls = CLASSES.get(code)
-            if not cls:
+            if not cls or cls.get("ended"):
                 return self.send_json({"error": "class has ended"}, 404)
             st = cls["students"].get(sid)
             if st is None:
@@ -633,47 +880,42 @@ class Handler(BaseHTTPRequestHandler):
                 "slide_kind": None,
                 "my_stats": student_stats(cls, st),
             }
-            if 0 <= idx < len(slides):
-                slide = slides[idx]
-                out["slide_kind"] = slide["kind"]
-                kind = slide["kind"]
-                if kind == "opener":
-                    out["opener_item"] = lesson["opener"][slide["index"]]
-                    out["opener_index"] = slide["index"]
-                elif kind == "passage":
-                    out["passage"] = lesson["passage"]
-                    if lesson.get("passage_graphic"):
-                        out["passage_graphic"] = lesson["passage_graphic"]
-                elif kind == "teach":
-                    sentences = split_sentences(lesson["teach"])
-                    out["teach_item"] = sentences[slide["index"]]
-                elif kind == "graphic":
-                    out["graphic"] = lesson["graphic"]
-                elif kind == "example":
-                    out["example"] = lesson["example"]
-                elif kind == "question":
-                    qi = slide["index"]
+            view = slide_view(lesson, idx)
+            if view is not None:
+                out["slide_kind"] = view.pop("kind")
+                if "question" in view:
+                    # Add this student's own progress on the activity:
+                    # attempts, done, and the explanation once done.
+                    qi = view["question"]["index"]
                     q = lesson["questions"][qi]
                     rec = st["per_q"].get(qi, {"attempts": 0, "done": False})
-                    # Student-safe activity: no answer fields of any kind.
-                    pq = public_question(q)
-                    pq["index"] = qi
-                    pq["my_attempts"] = rec["attempts"]
-                    pq["my_done"] = rec["done"]
-                    pq["explain"] = q["explain"] if rec["done"] else ""
-                    out["question"] = pq
-                    if lesson.get("fact"):
-                        out["fact"] = lesson["fact"]
-                    # Reading lessons: the passage (text + scene picture)
-                    # stays on screen as a reference while the student
-                    # works through every question. Reference only — it
-                    # carries no controls and no later questions or
-                    # answers.
-                    if lesson.get("passage"):
-                        out["passage_ref"] = {
-                            "passage": lesson["passage"],
-                            "graphic": lesson.get("passage_graphic", ""),
-                        }
+                    view["question"]["my_attempts"] = rec["attempts"]
+                    view["question"]["my_done"] = rec["done"]
+                    view["question"]["explain"] = (
+                        q["explain"] if rec["done"] else "")
+                out.update(view)
+            # The marker board: while the teacher has it open, its
+            # strokes for THIS slide ride along (view-only — the
+            # payload carries drawings, never controls or answers).
+            bv = board_view(cls)
+            out["board"] = {
+                "open": bv["open"],
+                "strokes": bv["strokes"] if bv["open"] else [],
+                "rev": bv["rev"],
+            }
+            # Celebrations and stars the teacher sent since this
+            # student's last poll: each is delivered exactly once.
+            pending = [e for e in cls["events"]
+                       if e["seq"] > st["seen_seq"]
+                       and (e["target"] is None or e["target"] == sid)]
+            if pending:
+                st["seen_seq"] = max(st["seen_seq"],
+                                      max(e["seq"] for e in pending))
+            out["events"] = [{
+                "seq": e["seq"],
+                "kind": e["kind"],
+                "celebration": e["celebration"],
+            } for e in pending]
             if phase == "done":
                 out["final"] = student_stats(cls, st)
             return self.send_json(out)

@@ -269,10 +269,44 @@
     100% { transform:translateY(-105dvh) rotate(120deg); opacity:0; }
   }
   #class-body { position:relative; }
+  /* --- teacher's marker board: while the teacher has the board open,
+     their drawing floats over the slide (view-only — pointer-events
+     stay off so students can still tap answers underneath). The SVG
+     uses a 1000x1000 stage with normalized stroke coordinates, the
+     same stage the teacher draws on. --- */
+  .board-overlay { position:absolute; inset:0; z-index:40; pointer-events:none; }
+  .board-overlay svg { width:100%; height:100%; display:block; }
+  /* --- teacher celebrations: a short full-screen burst of motion when
+     the teacher presses Great job / Applause / Hearts, or awards this
+     student a star. Never blocks tapping (pointer-events:none) and
+     never makes a sound — motion only, like everything else here. --- */
+  .celeb-layer { position:fixed; inset:0; z-index:55; pointer-events:none;
+          display:flex; flex-direction:column; align-items:center;
+          justify-content:center; gap:6px; text-align:center; }
+  .celeb-emoji { font-size:92px; line-height:1; animation:celebPop 2.6s ease forwards; }
+  .celeb-text { font-size:clamp(22px, 4.4dvh, 32px); font-weight:bold; color:#1d4e89;
+          background:rgba(255,248,225,.92); border-radius:999px; padding:8px 22px;
+          animation:celebPop 2.6s ease forwards; }
+  .celeb-bits { position:absolute; inset:0; overflow:hidden; }
+  .celeb-bits span { position:absolute; bottom:-40px; font-size:30px;
+          animation:celebFloat 2.6s ease-in forwards; }
+  @keyframes celebPop {
+    0% { transform:scale(0) rotate(-14deg); opacity:0; }
+    14% { transform:scale(1.15) rotate(4deg); opacity:1; }
+    24% { transform:scale(1) rotate(0); }
+    82% { opacity:1; }
+    100% { transform:scale(1.04); opacity:0; }
+  }
+  @keyframes celebFloat {
+    0% { transform:translateY(0) rotate(0); opacity:0; }
+    15% { opacity:.9; }
+    85% { opacity:.9; }
+    100% { transform:translateY(-100dvh) rotate(140deg); opacity:0; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .bee, .bee-sm, .bee-lg, #class-body > *, .q-graphic, .passage-scene,
     .graphic, .floaties span, .progress-bee, .starburst span,
-    .opts button.tapped { animation:none !important; }
+    .opts button.tapped, .celeb-emoji, .celeb-text, .celeb-bits span { animation:none !important; }
     .progress-fill, .progress-bee { transition:none; }
   }
 </style>
@@ -322,6 +356,7 @@
     <div class="card grow">
       <h2 id="class-title">Class</h2>
       <p class="meta" id="class-meta"></p>
+      <p class="meta" id="class-marks"></p>
       <a id="class-zoom" class="zoom-btn hidden" target="_blank" rel="noopener">Open Zoom</a>
       <div id="class-body" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>
     </div>
@@ -331,7 +366,7 @@
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
-let classState = null;   // {code, studentId, timer, picks, factShown, celebShown, lastState, lastKey, puzzle}
+let classState = null;   // {code, studentId, timer, picks, factShown, celebShown, lastState, lastKey, puzzle, boardRev}
 
 async function api(path, opts) {
   const r = await fetch(path, opts);
@@ -564,7 +599,7 @@ async function doJoin() {
     });
     classState = { code: data.code, studentId: data.student_id, lastKey: "",
                    picks: [], factShown: false, celebShown: false,
-                   lastState: null, puzzle: null };
+                   lastState: null, puzzle: null, boardRev: -1 };
     show("view-class");
     pollClass();
     classState.timer = setInterval(pollClass, 2000);
@@ -592,11 +627,74 @@ async function pollClass() {
   classState.lastState = s;
   $("class-title").textContent = s.lesson_title;
   $("class-meta").textContent = `Class code ${classState.code} · ${s.my_stats.name}`;
+  $("class-marks").textContent =
+    `Teacher marks — ⭐ ${s.my_stats.stars} · 👍 ${s.my_stats.good_marks} · 👎 ${s.my_stats.bad_marks}`;
   if (s.zoom) { $("class-zoom").href = s.zoom; $("class-zoom").classList.remove("hidden"); }
   const key = s.phase + ":" + s.slide + ":" + (s.question ? s.question.my_done : "");
-  if (key === classState.lastKey) return;
-  classState.lastKey = key;
-  renderClass(s);
+  if (key !== classState.lastKey) {
+    classState.lastKey = key;
+    renderClass(s);
+  }
+  /* The marker board and the teacher's celebrations ride along on
+     every poll, separately from the slide rendering: the board must
+     update stroke-by-stroke without disturbing a half-answered
+     question, and each celebration plays exactly once. */
+  updateBoardOverlay(s);
+  playEvents(s);
+}
+
+/* The teacher's marker board, drawn over the current slide. Strokes
+   arrive as normalized coordinates on a 1000x1000 stage — the same
+   stage the teacher draws on — and are replayed as SVG polylines.
+   View-only: this layer never takes pointer events. */
+function updateBoardOverlay(s) {
+  const body = $("class-body");
+  let ov = body.querySelector(".board-overlay");
+  if (!s.board || !s.board.open) {
+    if (ov) ov.remove();
+    classState.boardRev = -1;
+    return;
+  }
+  if (ov && classState.boardRev === s.board.rev) return;
+  classState.boardRev = s.board.rev;
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.className = "board-overlay";
+    body.appendChild(ov);
+  }
+  const lines = (s.board.strokes || []).map(st =>
+    `<polyline points="${st.points.map(p =>
+      `${Math.round(p[0] * 1000)},${Math.round(p[1] * 1000)}`).join(" ")}"
+      fill="none" stroke="${esc(st.color)}" stroke-width="${st.width}"
+      stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+  ov.innerHTML = `<svg viewBox="0 0 1000 1000" preserveAspectRatio="none"
+    aria-hidden="true">${lines}</svg>`;
+}
+
+/* Celebrations from the teacher: whole-class (Great job / Applause /
+   Hearts) and a star for this student alone. The server delivers each
+   event once; this plays a short burst of motion and nothing else. */
+const CELEBRATIONS_UI = {
+  "great-job": { emoji: "🎉", bits: "🎉", text: "Great job, everyone!" },
+  "applause": { emoji: "👏", bits: "👏", text: "Applause!" },
+  "hearts": { emoji: "❤️", bits: "❤️", text: "Your teacher sends hearts!" },
+  "star": { emoji: "⭐", bits: "⭐", text: "You earned a star!" },
+};
+function playEvents(s) {
+  for (const e of s.events || []) {
+    const ui = e.kind === "star" ? CELEBRATIONS_UI.star
+             : CELEBRATIONS_UI[e.celebration];
+    if (!ui) continue;
+    const layer = document.createElement("div");
+    layer.className = "celeb-layer";
+    const bits = Array.from({length: 8}, (_, i) =>
+      `<span style="left:${6 + i * 12}%; animation-delay:${(i % 4) * 0.18}s">${ui.bits}</span>`).join("");
+    layer.innerHTML = `<div class="celeb-bits">${bits}</div>
+      <div class="celeb-emoji">${ui.emoji}</div>
+      <div class="celeb-text">${esc(ui.text)}</div>`;
+    document.body.appendChild(layer);
+    setTimeout(() => layer.remove(), 2800);
+  }
 }
 
 function renderClass(s) {
@@ -651,7 +749,8 @@ function renderClass(s) {
        <div>Class is finished!<br>
        You answered ${f.answered} of ${f.total_questions} questions.<br>
        First-try correct: ${f.first_try_correct}<br>
-       Score: ${f.score_pct}%</div></div>${floatiesHTML()}`;
+       Score: ${f.score_pct}%<br>
+       Teacher marks — ⭐ ${f.stars} · 👍 ${f.good_marks} · 👎 ${f.bad_marks}</div></div>${floatiesHTML()}`;
     if (!classState.celebShown) {
       classState.celebShown = true;
       celebratePopup("Class finished!", "Buzzy is buzzing with pride — great learning today!", stars);
