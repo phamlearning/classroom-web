@@ -219,9 +219,57 @@ def class_current_q(cls, lesson):
     return -1
 
 
+# Teacher-only pointers appended to reading-lesson question scripts:
+# the students can see the story on their question slide, so the
+# teacher is reminded to point them at it. The wording rotates and
+# names the question, so consecutive question slides never show the
+# identical line (the pre-Dec-7 server appended one fixed sentence to
+# all ten). {n} is the 1-based question number.
+STORY_POINTERS = [
+    "Point to the story panel at the top of their screen — the answer "
+    "to question {n} is right there in the passage. Say: 'Look back "
+    "at the story and find it!'",
+    "For question {n}, the story panel at the top of their screen has "
+    "the answer hiding in it. Say: 'Check the story — who can find "
+    "the line that helps us?'",
+    "Question {n} is a story question: point up at the story panel "
+    "and say: 'Read the story again in your head — the answer is "
+    "sitting right there.'",
+    "Remind them for question {n}: 'The story is still on your "
+    "screen — scroll your eyes over it and find the part that "
+    "answers me.'",
+    "The answer to question {n} lives in the passage at the top of "
+    "their screen. Say: 'Point to the words in the story that tell "
+    "you — then tap your answer.'",
+]
+
+
 def slide_say(lesson, slide):
-    """The 'Say this' script step for one slide, chosen from the
-    lesson's say scripts (opener / teach steps / per-question / closing)."""
+    """The 'Say this' script step for ONE slide. The say scripts are
+    written as ordered line sequences that follow the slide order, so
+    each slide displays its OWN line(s) — the prompt changes every
+    time the teacher presses Next:
+
+    - say.opener = [greeting, opener-Q1 line, opener-Q2 line,
+      connect/reveal line, transition line(s)...]. The greeting is
+      shown in the lobby (see current_say); opener question slide i
+      shows line i+1; the connect slide shows the reveal line and
+      everything after it.
+    - Reading lessons: the passage slide shows teach step 1 whole
+      (the read-together step); teach sentence slide i shows line i
+      of the words step (one line per sentence, in order); the
+      picture slide shows that step's LAST line (the picture line);
+      the example slide shows the example step whole.
+    - Other lessons: teach sentence slide i shows line i of the idea
+      step; the picture slide shows the picture step whole; the
+      example slide shows the example step whole. (A few Grade 6
+      lessons have fewer idea-step lines than teach sentences — their
+      extra slides repeat the step's last line; the say-uniqueness
+      test flags exactly those.)
+    - Question slides show their own per-question script; reading
+      lessons also get a story-panel pointer that varies per
+      question (STORY_POINTERS).
+    """
     s = lesson.get("say") or {}
     steps = s.get("teach", [])
     kind = slide["kind"]
@@ -229,35 +277,61 @@ def slide_say(lesson, slide):
     def step(i, fallback_label):
         if 0 <= i < len(steps):
             return {"label": steps[i]["label"] + " — say this",
-                    "lines": steps[i]["lines"]}
+                    "lines": list(steps[i]["lines"])}
         return {"label": fallback_label, "lines": []}
 
-    if kind in ("opener", "connect"):
-        return {"label": "Opening — say this", "lines": s.get("opener", [])}
+    def step_line(i, line_idx, fallback_label):
+        """A single line of teach step i — the line written for this
+        slide (clamped to the step's last line)."""
+        if 0 <= i < len(steps):
+            lines = steps[i].get("lines") or []
+            if lines:
+                j = max(0, min(line_idx, len(lines) - 1))
+                return {"label": steps[i]["label"] + " — say this",
+                        "lines": [lines[j]]}
+        return {"label": fallback_label, "lines": []}
+
+    if kind == "opener":
+        lines = s.get("opener", [])
+        j = slide["index"] + 1  # line 0 is the lobby greeting
+        return {"label": f"Opening question {slide['index'] + 1}"
+                         " — say this",
+                "lines": [lines[j]] if j < len(lines) else []}
+    if kind == "connect":
+        lines = s.get("opener", [])
+        start = len(lesson.get("opener") or []) + 1
+        return {"label": "Your guesses — the reveal — say this",
+                "lines": list(lines[start:])}
     if kind == "passage":
         return step(0, "The passage — say this")
     if kind == "teach":
         # Reading lessons: teach steps are [passage, words, example];
-        # other lessons: [idea, picture, example].
-        return step(1 if lesson.get("passage") else 0, "Teach — say this")
+        # other lessons: [idea, picture, example]. Either way the
+        # sentence slides walk the step's lines in order.
+        return step_line(1 if lesson.get("passage") else 0,
+                         slide["index"], "Teach — say this")
     if kind == "graphic":
+        if lesson.get("passage") and len(steps) > 1:
+            # The words step carries one extra line past the sentence
+            # lines — the picture line, written for this slide.
+            lines = steps[1].get("lines") or []
+            n_sent = len(split_sentences(lesson["teach"]))
+            if len(lines) > n_sent:
+                return {"label": steps[1]["label"] + " — say this",
+                        "lines": [lines[-1]]}
         return step(1, "The picture — say this")
     if kind == "example":
         if steps:
             return {"label": steps[-1]["label"] + " — say this",
-                    "lines": steps[-1]["lines"]}
+                    "lines": list(steps[-1]["lines"])}
         return {"label": "The example — say this", "lines": []}
     if kind == "question":
         qs = s.get("questions", [])
         qi = slide["index"]
         lines = list(qs[qi]) if 0 <= qi < len(qs) else []
         if lesson.get("passage"):
-            # The students can see the story on their question slide, so
-            # remind the teacher to point them at it.
-            lines.append("Point to the story panel at the top of their "
-                         "screen — the answer is right there in the "
-                         "passage. Say: 'Look back at the story and "
-                         "find it!'")
+            lines.append(STORY_POINTERS[qi % len(STORY_POINTERS)]
+                         .format(n=qi + 1))
         kind_label = KIND_LABELS.get(
             question_kind(lesson["questions"][qi]), "Question")
         return {"label": f"Question {qi + 1} — {kind_label} — say this",
@@ -267,17 +341,19 @@ def slide_say(lesson, slide):
 
 def current_say(cls, lesson):
     """Teacher-only word-for-word 'Say this' script for the CURRENT
-    slide: the opening script in the lobby, the current slide's script
-    while the lesson runs (it follows the teacher forward AND back),
-    and the closing script when the class is done. Only ever included
-    in the teacher board payload — never in any student-facing
-    response."""
+    slide: in the lobby just the opener's greeting line (line 0 of
+    the opener sequence — the per-question lines belong to their
+    slides), the current slide's own script while the lesson runs
+    (it follows the teacher forward AND back), and the closing script
+    when the class is done. Only ever included in the teacher board
+    payload — never in any student-facing response."""
     s = lesson.get("say") or {}
     slides = lesson_slides(lesson)
     idx = cls["slide"]
     if idx < 0:
-        if s.get("opener"):
-            return [{"label": "Opening — say this", "lines": s["opener"]}]
+        opener = s.get("opener") or []
+        if opener:
+            return [{"label": "Opening — say this", "lines": [opener[0]]}]
         return []
     if idx >= len(slides):
         if s.get("closing"):

@@ -10,9 +10,9 @@
   body { margin:0; font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
          background:#fdf6ec; color:#233044;
          height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
-  header { flex:0 0 auto; background:#1d4e89; color:#fff; padding:10px 16px; display:flex;
+  header { flex:0 0 auto; background:#1d4e89; color:#fff; padding:8px 16px; display:flex;
            align-items:center; gap:14px; }
-  .bee { width:48px; height:auto; flex:0 0 auto; animation:buzz 3s ease-in-out infinite; }
+  .bee { width:42px; height:auto; flex:0 0 auto; animation:buzz 3s ease-in-out infinite; }
   @keyframes buzz {
     0%,100% { transform:translateY(0) rotate(-3deg); }
     50% { transform:translateY(-5px) rotate(3deg); }
@@ -20,9 +20,9 @@
   @media (prefers-reduced-motion: reduce) { .bee { animation:none; } }
   header h1 { font-size:20px; margin:0; }
   header p { margin:2px 0 0; font-size:13px; opacity:.9; }
-  main { flex:1 1 auto; min-height:0; width:100%; max-width:680px; margin:0 auto;
-         padding:12px; display:flex; flex-direction:column; }
-  section { display:flex; flex-direction:column; min-height:0; }
+  main { flex:1 1 auto; min-height:0; width:100%;
+         padding:10px 14px; display:flex; flex-direction:column; }
+  section { display:flex; flex-direction:column; min-height:0; flex:1 1 auto; }
   section.scrollable { overflow-y:auto; }
   .card { background:#fff; border-radius:16px; padding:16px; margin-bottom:12px;
           box-shadow:0 2px 8px rgba(35,48,68,.12); flex:0 0 auto; }
@@ -139,6 +139,91 @@
           font-size:15px; background:#fff8e1; border:2px solid #ffb703;
           color:#233044; white-space:nowrap; }
   .mark-btn:hover { background:#ffb703; }
+  /* ============ ONE-SCREEN TEACHER CONSOLE (Dec 7 layout) ============
+     The whole live console fits the viewport — the page never scrolls.
+     A compact info strip (lesson, code, status, End class) sits on top;
+     below it a grid: the teaching screen fills the left and grows into
+     every leftover pixel, while the Say-this script and the class board
+     stack in a right column. Long content scrolls INSIDE its panel
+     only. Login / setup cards keep a readable measure, centred. */
+  #view-login .card, #view-setup .card { width:100%; max-width:640px;
+         margin-left:auto; margin-right:auto; }
+  #view-live { overflow:hidden; display:grid; gap:10px;
+         grid-template-columns:minmax(0,1fr) minmax(320px,400px);
+         grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);
+         grid-template-areas:"info info" "screen say" "screen board"; }
+  #view-live .card { margin-bottom:0; min-height:0; }
+  /* the info strip: one compact row across the top */
+  #view-live .info-card { grid-area:info; display:flex; align-items:center;
+         gap:8px 14px; flex-wrap:wrap; padding:8px 14px; }
+  .info-card h2 { margin:0; font-size:18px; }
+  .info-card p { margin:0; font-size:14px; }
+  .info-card .bigcode { font-size:30px; letter-spacing:6px; padding:2px 14px; margin:0; }
+  .info-card button { width:auto; margin:0 0 0 auto; min-height:44px; padding:10px 18px; }
+  /* the teaching screen: stage flexes to fill the card; the marker
+     board layer stays absolutely positioned over the wrap, so it
+     still aligns with the stage exactly as before */
+  #screen-card { grid-area:screen; display:flex; flex-direction:column; }
+  #screen-card h2 { margin-bottom:2px; font-size:18px; }
+  #screen-card > .meta { margin:0 0 8px; }
+  #screen-card .screen-wrap { flex:1 1 auto; min-height:0; }
+  #screen-card .screen-stage { height:100%; min-height:0; overflow-y:auto;
+         justify-content:safe center; }
+  #screen-card button { margin-top:8px; }
+  #screen-card .btn-row { margin-top:8px; }
+  #screen-card .btn-row button { margin-top:0; }
+  #screen-card .board-tools { margin-top:8px; }
+  #screen-card .celeb-row { margin-top:8px; }
+  #screen-card .celeb-row button { margin-top:0; }
+  /* once the lesson is open this button is disabled for the rest of
+     the class — hide it and give its height to the stage */
+  #btn-show-lesson:disabled { display:none; }
+  /* right column: the script card scrolls inside itself */
+  #sayask-card { grid-area:say; display:flex; flex-direction:column; }
+  #sayask { flex:1 1 auto; min-height:0; overflow-y:auto; }
+  #view-live .board-card { grid-area:board; }
+  #view-live .board-scroll { flex:1 1 auto; }
+  /* while the script card is hidden (no script on this slide yet),
+     the class board takes the whole right column */
+  #view-live:has(> #sayask-card.hidden) .board-card { grid-row:2 / 4; }
+  /* the final summary fits one screen the same way: its table
+     scrolls inside the card */
+  #view-summary { overflow:hidden; }
+  #view-summary .card { flex:1 1 auto; min-height:0; display:flex;
+         flex-direction:column; width:100%; max-width:1100px;
+         margin-left:auto; margin-right:auto; }
+  #summary { flex:1 1 auto; min-height:0; overflow-y:auto; }
+  #view-summary button { flex:0 0 auto; }
+  /* short laptop viewports: trim the in-stage picture caps so even
+     the tallest slides (story panel + picture + options) fit the
+     stage — this only shrinks the teacher's mirror, students keep
+     their own full-size rendering */
+  @media (max-height:820px) {
+    #screen-card .screen-stage { padding:10px 14px; gap:8px; }
+    #screen-card .screen-stage .q-graphic svg { max-height:9dvh; }
+    #screen-card .screen-stage .passage-scene svg { max-height:20dvh; }
+    #screen-card .screen-stage .graphic svg { max-height:24dvh; }
+    #screen-card .screen-stage .story-ref { max-height:11dvh; }
+    #screen-card .screen-stage .big-q { font-size:clamp(19px, 3.3dvh, 26px); }
+    #screen-card .screen-stage .static-opt { padding:8px 12px; }
+    #screen-card .screen-stage .static-target svg { max-height:10dvh; }
+    #screen-card .screen-stage .static-card { padding:5px 8px; }
+    #screen-card .screen-stage .static-card svg { max-height:4.5dvh; }
+    #screen-card .screen-stage .static-match { gap:8px; }
+    #screen-card .screen-stage .static-match .col { gap:6px; }
+  }
+  /* narrow windows: stack the panels and let the section scroll */
+  @media (max-width:1023px) {
+    #view-live { display:flex; flex-direction:column; overflow-y:auto; }
+    #view-live .info-card { display:block; }
+    .info-card .bigcode { font-size:44px; letter-spacing:10px; padding:8px; margin:8px 0; }
+    .info-card button { width:100%; margin:12px 0 0; min-height:54px; }
+    #screen-card .screen-wrap { flex:0 0 auto; }
+    #screen-card .screen-stage { height:auto; min-height:280px; overflow:visible;
+         justify-content:center; }
+    #btn-show-lesson:disabled { display:block; }
+    #sayask { overflow:visible; }
+  }
   /* --- light motion: the live card pulses gently when the teacher
      moves to a new slide, and the script card fades in with it --- */
   button:hover { filter:brightness(1.04); }
@@ -207,7 +292,7 @@
 
   <!-- LIVE -->
   <section id="view-live" class="hidden scrollable">
-    <div class="card">
+    <div class="card info-card">
       <h2 id="live-lesson">Class</h2>
       <p class="meta">Tell your students this code:</p>
       <div class="bigcode" id="live-code">----</div>
