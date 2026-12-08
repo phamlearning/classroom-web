@@ -86,6 +86,28 @@
           margin:8px 0; flex:0 0 auto; }
   .q-graphic { text-align:center; flex:0 1 auto; min-height:0; }
   .q-graphic svg { max-height:23dvh; max-width:100%; height:auto; }
+  /* slide graphics on opener / connect / teach / example slides
+     (Dec 7 pass 2: a picture on every slide). The svg gets a
+     definite clamped height: with height:auto a flex column could
+     crush it to 0 when the panel is tight. */
+  .slide-graphic { text-align:center; flex:0 1 auto; min-height:0; }
+  .slide-graphic svg { height:clamp(88px, 21dvh, 210px); width:auto;
+          max-width:100%; }
+  /* opener layout: question on top, then a row — scene picture on
+     the left, the choice buttons on the right */
+  .opener-row { display:flex; gap:14px; align-items:center; }
+  .opener-side { flex:1 1 auto; min-width:0; display:flex;
+          flex-direction:column; gap:10px; }
+  .opener-graphic svg { height:clamp(100px, 26dvh, 200px); width:auto;
+          max-width:36vw; }
+  @media (max-width:699px) {
+    .opener-row { flex-direction:column; align-items:stretch; }
+    .opener-graphic svg { height:clamp(48px, 10dvh, 96px);
+          max-width:100%; }
+    .panel .big-q { font-size:21px; line-height:1.3; }
+    .panel-inner { gap:6px; }
+    .opener-side { gap:6px; }
+  }
   .opts { display:grid; grid-template-columns:1fr 1fr; gap:10px;
           flex:1 1 auto; min-height:0; margin-top:8px; }
   .opts button { background:#eef4fb; border:3px solid #1d4e89; text-align:left;
@@ -105,7 +127,7 @@
   /* teacher-released slides */
   .panel { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
   .panel-inner { flex:1 1 auto; min-height:0; display:flex; flex-direction:column;
-          justify-content:center; gap:10px; }
+          justify-content:safe center; gap:10px; overflow-y:auto; }
   .panel-text { font-size:clamp(20px, 4.2dvh, 30px); line-height:1.45; margin:0; }
   .panel-label { font-size:16px; font-weight:bold; color:#1d4e89; margin:0;
           display:flex; align-items:center; gap:10px; }
@@ -171,7 +193,7 @@
   /* --- animations throughout (no audio anywhere — motion only) --- */
   #class-body > * { animation:slideIn .3s ease; }
   @keyframes slideIn { from { opacity:0; transform:translateY(10px); } }
-  .q-graphic, .passage-scene, .graphic { animation:graphicIn .4s ease; }
+  .q-graphic, .passage-scene, .graphic, .slide-graphic { animation:graphicIn .4s ease; }
   @keyframes graphicIn { from { opacity:0; transform:scale(.96); } }
   .bee-happy { animation:beeHappy 1.2s ease !important; }
   @keyframes beeHappy {
@@ -278,8 +300,13 @@
   .board-overlay svg { width:100%; height:100%; display:block; }
   /* --- teacher celebrations: a short full-screen burst of motion when
      the teacher presses Great job / Applause / Hearts, or awards this
-     student a star. Never blocks tapping (pointer-events:none) and
-     never makes a sound — motion only, like everything else here. --- */
+     student a star. Never blocks tapping (pointer-events:none). Since
+     Dec 7, 2026 it also plays a synthesized celebration SOUND (kids
+     clapping / cheering / chimes — see playCelebSound); speech stays
+     off, and the speaker button below mutes the sounds. --- */
+  .sound-btn { align-self:flex-end; width:auto; min-height:40px;
+          margin:0 0 4px; padding:6px 12px; font-size:19px; line-height:1;
+          background:#eef4fb; border:2px solid #1d4e89; border-radius:999px; }
   .celeb-layer { position:fixed; inset:0; z-index:55; pointer-events:none;
           display:flex; flex-direction:column; align-items:center;
           justify-content:center; gap:6px; text-align:center; }
@@ -305,7 +332,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .bee, .bee-sm, .bee-lg, #class-body > *, .q-graphic, .passage-scene,
-    .graphic, .floaties span, .progress-bee, .starburst span,
+    .graphic, .slide-graphic, .floaties span, .progress-bee, .starburst span,
     .opts button.tapped, .celeb-emoji, .celeb-text, .celeb-bits span { animation:none !important; }
     .progress-fill, .progress-bee { transition:none; }
   }
@@ -354,6 +381,7 @@
   <!-- CLASS -->
   <section id="view-class" class="view hidden">
     <div class="card grow">
+      <button id="btn-sound" class="sound-btn" title="Celebration sounds are on — tap to turn them off" aria-label="Toggle celebration sounds">🔊</button>
       <h2 id="class-title">Class</h2>
       <p class="meta" id="class-meta"></p>
       <p class="meta" id="class-marks"></p>
@@ -432,23 +460,28 @@ function factPopup(fact) {
    picker, no way to tap ahead. A student can only tap a prediction
    on the released opener slide and answer the released question —
    then wait for the teacher. */
-function renderOpenerSlide(box, item, index) {
+function renderOpenerSlide(box, item, index, graphic) {
   const picked = classState.picks[index];
   box.innerHTML =
     `<div class="panel"><div class="panel-inner">
        <p class="panel-label">First — what do <b>you</b> think? Guesses are never marked.</p>
        <div class="opener-head">${beeSVG("bee-sm")}<div class="bubble">Think about it!</div></div>
        <p class="big-q">${esc(item.q)}</p>
-       <div class="opener-opts">${item.choices.map(c =>
-         `<button data-pick="${esc(c)}" ${picked ? "disabled" : ""} class="${picked === c ? "picked" : ""}">${esc(c)}</button>`).join("")}</div>
-       <div class="opener-reply">${picked
-         ? `<div class="reply"><b>Buzzy:</b> ${esc(item.reply)}</div>
-            <p class="saved-note">Waiting for your teacher…</p>` : ""}</div>
+       <div class="opener-row">
+         ${graphic ? `<div class="slide-graphic opener-graphic">${graphic}</div>` : ""}
+         <div class="opener-side">
+           <div class="opener-opts">${item.choices.map(c =>
+             `<button data-pick="${esc(c)}" ${picked ? "disabled" : ""} class="${picked === c ? "picked" : ""}">${esc(c)}</button>`).join("")}</div>
+           <div class="opener-reply">${picked
+             ? `<div class="reply"><b>Buzzy:</b> ${esc(item.reply)}</div>
+                <p class="saved-note">Waiting for your teacher…</p>` : ""}</div>
+         </div>
+       </div>
      </div></div>`;
   box.querySelectorAll("[data-pick]").forEach(b =>
     b.addEventListener("click", () => {
       classState.picks[index] = b.getAttribute("data-pick");
-      renderOpenerSlide(box, item, index);
+      renderOpenerSlide(box, item, index, graphic);
     }));
 }
 function slidePanelHTML(s) {
@@ -457,7 +490,9 @@ function slidePanelHTML(s) {
     const what = picks.length
       ? `You guessed ${picks.map(x => `“${esc(x)}”`).join(" and ")} — now here's what really happens…`
       : "You made your guesses — now here's what really happens…";
-    return `<div class="panel"><div class="panel-inner"><div class="connect">${what}</div></div></div>`;
+    return `<div class="panel"><div class="panel-inner">
+      ${s.graphic ? `<div class="slide-graphic">${s.graphic}</div>` : ""}
+      <div class="connect">${what}</div></div></div>`;
   }
   if (s.slide_kind === "passage") {
     return `<div class="panel"><div class="panel-inner">
@@ -471,11 +506,13 @@ function slidePanelHTML(s) {
   if (s.slide_kind === "example") {
     return `<div class="panel"><div class="panel-inner">
       <p class="panel-label">Example</p>
+      ${s.graphic ? `<div class="slide-graphic">${s.graphic}</div>` : ""}
       <div class="example">${esc(s.example)}</div></div></div>`;
   }
-  /* teach slide: one idea at a time */
+  /* teach slide: one idea at a time, with its own picture */
   return `<div class="panel"><div class="panel-inner">
-    <p class="panel-text">${esc(s.teach_item)}</p></div></div>`;
+    <p class="panel-text">${esc(s.teach_item)}</p>
+    ${s.graphic ? `<div class="slide-graphic">${s.graphic}</div>` : ""}</div></div>`;
 }
 function questionHead(index, total) {
   return `<div class="qtop">
@@ -671,9 +708,176 @@ function updateBoardOverlay(s) {
     aria-hidden="true">${lines}</svg>`;
 }
 
+/* ---------- celebration sounds (synthesized — Web Audio) ----------
+   Kevin's rule (Dec 7, 2026): celebration sound EFFECTS are ON —
+   when the teacher gives a celebration or a star, the class hears
+   kids clapping, cheering and happy chimes. Speech of any kind
+   stays OFF: every sound here is synthesized in code from filtered
+   noise and simple tones — no sound files, nothing fetched, nothing
+   spoken. Browsers only allow sound after a tap, so the first tap
+   anywhere unlocks the sound; if it is still locked when a
+   celebration arrives, the sound is skipped silently and the
+   animation still plays. The speaker button mutes the sounds. */
+let celebCtx = null;
+let celebMuted = false;
+let celebNoiseBuf = null;
+
+function unlockCelebAudio() {
+  try {
+    if (!celebCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      celebCtx = new AC();
+    }
+    if (celebCtx.state === "suspended") celebCtx.resume();
+  } catch (e) { /* no sound support on this device — stay silent */ }
+}
+document.addEventListener("pointerdown", unlockCelebAudio);
+document.addEventListener("keydown", unlockCelebAudio);
+
+function celebReady() {
+  if (celebMuted || !celebCtx) return null;
+  if (celebCtx.state !== "running") { unlockCelebAudio(); return null; }
+  return celebCtx;
+}
+function celebOut(ctx, vol) {
+  const g = ctx.createGain();
+  g.gain.value = vol;
+  g.connect(ctx.destination);
+  return g;
+}
+function celebNoise(ctx) {
+  if (!celebNoiseBuf) {
+    const len = Math.max(1, Math.floor(ctx.sampleRate * 1.2));
+    celebNoiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = celebNoiseBuf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  }
+  return celebNoiseBuf;
+}
+function celebTone(ctx, out, freq, t0, dur, peak, type) {
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type = type || "sine";
+  o.frequency.setValueAtTime(freq, t0);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(peak, t0 + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g);
+  g.connect(out);
+  o.start(t0);
+  o.stop(t0 + dur + 0.05);
+}
+function celebClap(ctx, out, t0, peak) {
+  /* One hand-clap: a bright burst of filtered noise, panned at
+     random like one child in a crowd of clappers. */
+  const src = ctx.createBufferSource();
+  src.buffer = celebNoise(ctx);
+  src.playbackRate.value = 0.9 + Math.random() * 0.25;
+  const f = ctx.createBiquadFilter();
+  f.type = "bandpass";
+  f.frequency.value = 1100 + Math.random() * 700;
+  f.Q.value = 1.1;
+  const g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(peak, t0 + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.11);
+  src.connect(f);
+  f.connect(g);
+  if (ctx.createStereoPanner) {
+    const pan = ctx.createStereoPanner();
+    pan.pan.value = Math.random() * 1.2 - 0.6;
+    g.connect(pan);
+    pan.connect(out);
+  } else {
+    g.connect(out);
+  }
+  src.start(t0, Math.random() * 0.4);
+  src.stop(t0 + 0.16);
+}
+function playCelebSound(kind) {
+  const ctx = celebReady();
+  if (!ctx) return;
+  try {
+    const t = ctx.currentTime + 0.03;
+    if (kind === "applause") {
+      const out = celebOut(ctx, 0.5);
+      /* a soft crowd bed under the claps: low noise, swelling in
+         and fading away over the clapping */
+      const bed = ctx.createBufferSource();
+      bed.buffer = celebNoise(ctx);
+      const bf = ctx.createBiquadFilter();
+      bf.type = "lowpass";
+      bf.frequency.value = 480;
+      const bg = ctx.createGain();
+      bg.gain.setValueAtTime(0.0001, t);
+      bg.gain.exponentialRampToValueAtTime(0.05, t + 0.25);
+      bg.gain.exponentialRampToValueAtTime(0.0001, t + 1.5);
+      bed.connect(bf);
+      bf.connect(bg);
+      bg.connect(out);
+      bed.start(t, Math.random() * 0.4);
+      bed.stop(t + 1.6);
+      /* many little claps at human, slightly irregular timing */
+      for (let i = 0; i < 16; i++) {
+        celebClap(ctx, out, t + i * 0.055 + Math.random() * 0.09,
+                  0.22 + Math.random() * 0.3);
+      }
+    } else if (kind === "great-job") {
+      const out = celebOut(ctx, 0.45);
+      /* a crowd cheer swell: band-passed noise that rises, holds
+         and falls like a roomful of kids shouting "yay" */
+      const src = ctx.createBufferSource();
+      src.buffer = celebNoise(ctx);
+      const f = ctx.createBiquadFilter();
+      f.type = "bandpass";
+      f.Q.value = 0.9;
+      f.frequency.setValueAtTime(620, t);
+      f.frequency.linearRampToValueAtTime(950, t + 0.5);
+      f.frequency.linearRampToValueAtTime(700, t + 1.7);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.30, t + 0.3);
+      g.gain.setValueAtTime(0.30, t + 0.9);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.8);
+      src.connect(f);
+      f.connect(g);
+      g.connect(out);
+      src.start(t, Math.random() * 0.4);
+      src.stop(t + 1.9);
+      /* rising happy tones over the cheer */
+      [523.25, 587.33, 659.25, 783.99, 1046.5].forEach((fr, i) =>
+        celebTone(ctx, out, fr * (1 + (Math.random() - 0.5) * 0.02),
+                  t + 0.08 + i * 0.09, 0.5, 0.10, "triangle"));
+    } else if (kind === "hearts") {
+      const out = celebOut(ctx, 0.32);
+      /* a warm, gentle chime — the quiet celebration */
+      [659.25, 783.99, 987.77, 1318.5].forEach((fr, i) =>
+        celebTone(ctx, out, fr, t + i * 0.11, 0.7, 0.09, "sine"));
+    } else if (kind === "star") {
+      const out = celebOut(ctx, 0.4);
+      /* a bright little sparkle, for one student only */
+      celebTone(ctx, out, 1567.98, t, 0.35, 0.13, "sine");
+      celebTone(ctx, out, 2093.0, t + 0.07, 0.5, 0.11, "sine");
+      celebTone(ctx, out, 2637.02, t + 0.14, 0.45, 0.05, "triangle");
+    }
+  } catch (e) { /* sound is a bonus — never break the celebration */ }
+}
+const celebSoundBtn = $("btn-sound");
+if (celebSoundBtn) {
+  celebSoundBtn.addEventListener("click", () => {
+    celebMuted = !celebMuted;
+    celebSoundBtn.textContent = celebMuted ? "🔇" : "🔊";
+    celebSoundBtn.title = celebMuted
+      ? "Celebration sounds are off — tap to turn them on"
+      : "Celebration sounds are on — tap to turn them off";
+    if (!celebMuted) { unlockCelebAudio(); playCelebSound("star"); }
+  });
+}
+
 /* Celebrations from the teacher: whole-class (Great job / Applause /
    Hearts) and a star for this student alone. The server delivers each
-   event once; this plays a short burst of motion and nothing else. */
+   event once; this plays the burst of motion AND its sound together. */
 const CELEBRATIONS_UI = {
   "great-job": { emoji: "🎉", bits: "🎉", text: "Great job, everyone!" },
   "applause": { emoji: "👏", bits: "👏", text: "Applause!" },
@@ -685,6 +889,7 @@ function playEvents(s) {
     const ui = e.kind === "star" ? CELEBRATIONS_UI.star
              : CELEBRATIONS_UI[e.celebration];
     if (!ui) continue;
+    playCelebSound(e.kind === "star" ? "star" : e.celebration);
     const layer = document.createElement("div");
     layer.className = "celeb-layer";
     const bits = Array.from({length: 8}, (_, i) =>
@@ -708,7 +913,7 @@ function renderClass(s) {
   if (s.phase === "teach") {
     /* Show ONLY the slide the teacher has released — nothing else. */
     if (s.slide_kind === "opener") {
-      renderOpenerSlide(body, s.opener_item, s.opener_index);
+      renderOpenerSlide(body, s.opener_item, s.opener_index, s.graphic);
       return;
     }
     body.innerHTML = slidePanelHTML(s);
@@ -937,7 +1142,7 @@ function renderDragActivity(box, s, q) {
       });
       checkBtn.disabled = Object.keys(docked).length !== q.tiles.length;
     }
-    box.querySelectorAll(".drag-tile").forEach(tEl => {
+    box.querySelectorAll(".drag-tiles").forEach(tEl => {
       const t = tEl.getAttribute("data-tile");
       const used = q.mode === "letters" ? slots.includes(t) : (t in docked);
       tEl.classList.toggle("placed", used);
