@@ -378,16 +378,29 @@ def slide_view(lesson, idx):
     if kind == "opener":
         out["opener_item"] = lesson["opener"][slide["index"]]
         out["opener_index"] = slide["index"]
+        # Slide graphic (Dec 7 pass 2): every opener item carries its
+        # own scene, drawn beside Buzzy by both clients.
+        if lesson["opener"][slide["index"]].get("graphic"):
+            out["graphic"] = lesson["opener"][slide["index"]]["graphic"]
+    elif kind == "connect":
+        if lesson.get("connect_graphic"):
+            out["graphic"] = lesson["connect_graphic"]
     elif kind == "passage":
         out["passage"] = lesson["passage"]
         if lesson.get("passage_graphic"):
             out["passage_graphic"] = lesson["passage_graphic"]
     elif kind == "teach":
         out["teach_item"] = split_sentences(lesson["teach"])[slide["index"]]
+        # One graphic per teach sentence, parallel to the sentences.
+        tg = lesson.get("teach_graphics") or []
+        if slide["index"] < len(tg) and tg[slide["index"]]:
+            out["graphic"] = tg[slide["index"]]
     elif kind == "graphic":
         out["graphic"] = lesson["graphic"]
     elif kind == "example":
         out["example"] = lesson["example"]
+        if lesson.get("example_graphic"):
+            out["graphic"] = lesson["example_graphic"]
     elif kind == "question":
         qi = slide["index"]
         pq = public_question(lesson["questions"][qi])
@@ -699,8 +712,10 @@ class Handler(BaseHTTPRequestHandler):
 
         if path == "/api/teacher/celebrate":
             # A whole-class celebration: every connected student
-            # screen plays the animation once. Visual only — there is
-            # no audio anywhere in the classroom.
+            # screen plays the animation once, with a synthesized
+            # celebration sound effect in the page (Dec 7, 2026 rule
+            # change: sound EFFECTS on, speech/TTS still banned).
+            # The server stays silent — it only queues the event.
             if not self.is_teacher():
                 return self.send_json({"error": "teacher login required"}, 403)
             code = (body.get("code") or "").upper()
