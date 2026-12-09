@@ -78,6 +78,12 @@ TEACHER_TOKENS = set()
 #   ended: bool — set by End class; the class stays readable on the
 #          teacher board (final summary) but students can no longer
 #          join or poll it.
+#   lesson_ids: [lesson_id, ...] — every lesson this class has been
+#          switched through, in order (the last one is lesson_id).
+#   saved: {lesson_id: {"per_q": {sid: per_q}, "boards": {...}}} —
+#          when the teacher switches lesson mid-class, the outgoing
+#          lesson's answers and marker boards are parked here and
+#          restored if the teacher switches back, so no work is lost.
 # }
 CLASSES = {}
 
@@ -459,13 +465,16 @@ def valid_stroke(stroke):
     return True
 
 
-def student_stats(cls, st):
-    lesson = LESSON_BY_ID[cls["lesson_id"]]
+def student_stats(cls, st, lesson=None, per_q=None):
+    if lesson is None:
+        lesson = LESSON_BY_ID[cls["lesson_id"]]
+    if per_q is None:
+        per_q = st["per_q"]
     total = len(lesson["questions"])
     answered = 0
     first_try = 0
     wrong = 0
-    for qi, rec in st["per_q"].items():
+    for qi, rec in per_q.items():
         wrong += rec["attempts"] - (1 if rec["done"] else 0)
         if rec["done"]:
             answered += 1
@@ -626,6 +635,8 @@ class Handler(BaseHTTPRequestHandler):
                     "event_seq": 0,
                     "mark_log": [],
                     "ended": False,
+                    "lesson_ids": [lesson["id"]],
+                    "saved": {},
                 }
             return self.send_json({"ok": True, "code": code})
 
@@ -647,6 +658,47 @@ class Handler(BaseHTTPRequestHandler):
                 # them), while a student who has not answered yet can
                 # answer while the question slide is re-shown.
                 before = cls["slide"]
+                if action == "switch_lesson":
+                    # Move the WHOLE class to a different lesson under
+                    # the SAME class code — no end, no new code, no
+                    # rejoin. The outgoing lesson's answers and marker
+                    # boards are parked in cls["saved"] and restored
+                    # if the teacher switches back, so no student's
+                    # work is ever lost. Students have no control that
+                    # can do this: only this teacher action (or ending
+                    # the class) changes the lesson. The class restarts
+                    # at the new lesson's first slide; teacher-given
+                    # marks and queued celebrations carry over.
+                    if cls.get("ended"):
+                        return self.send_json(
+                            {"error": "class has ended"}, 400)
+                    new_lesson = LESSON_BY_ID.get(body.get("lesson_id", ""))
+                    if not new_lesson:
+                        return self.send_json(
+                            {"error": "no such lesson"}, 400)
+                    if new_lesson["id"] != cls["lesson_id"]:
+                        cls.setdefault("saved", {})[cls["lesson_id"]] = {
+                            "per_q": {sid: st["per_q"]
+                                      for sid, st in cls["students"].items()},
+                            "boards": cls["boards"],
+                        }
+                        parked = cls["saved"].get(new_lesson["id"])
+                        for sid, st in cls["students"].items():
+                            st["per_q"] = (parked["per_q"].get(sid, {})
+                                           if parked else {})
+                        cls["boards"] = parked["boards"] if parked else {}
+                        cls["lesson_id"] = new_lesson["id"]
+                        cls.setdefault("lesson_ids", []).append(
+                            new_lesson["id"])
+                    cls["slide"] = 0
+                    cls["board_open"] = False
+                    cls["board_rev"] = cls.get("board_rev", 0) + 1
+                    lesson = new_lesson
+                    return self.send_json({
+                        "ok": True, "lesson_id": lesson["id"],
+                        "slide": cls["slide"],
+                        "phase": class_phase(cls, lesson),
+                        "current_q": class_current_q(cls, lesson)})
                 if action == "show_lesson":
                     if cls["slide"] < 0:
                         cls["slide"] = 0
@@ -926,8 +978,29 @@ class Handler(BaseHTTPRequestHandler):
             cq = class_current_q(cls, lesson)
             if cq >= 0:
                 current_activity = question_stats(cls, lesson, cq)
+            # Lessons this class was switched away from earlier, with
+            # each student's parked results, so the final summary can
+            # show every lesson taught — not just the last one.
+            history = []
+            for lid, parked in (cls.get("saved") or {}).items():
+                if lid == cls["lesson_id"]:
+                    continue
+                pl = LESSON_BY_ID[lid]
+                rows = []
+                for sid, st in cls["students"].items():
+                    stats = student_stats(
+                        cls, st, lesson=pl,
+                        per_q=parked["per_q"].get(sid, {}))
+                    stats["student_id"] = sid
+                    rows.append(stats)
+                rows.sort(key=lambda s: s["name"].lower())
+                history.append({"lesson_id": lid, "lesson_title": pl["title"],
+                                "students": rows})
             return self.send_json({
                 "code": code,
+                "lesson_id": cls["lesson_id"],
+                "lesson_ids": cls.get("lesson_ids", [cls["lesson_id"]]),
+                "history": history,
                 "lesson_title": lesson["title"],
                 "phase": class_phase(cls, lesson),
                 "current_q": cq,
@@ -965,6 +1038,7 @@ class Handler(BaseHTTPRequestHandler):
             # questions, and never the teacher's "say" scripts.
             out = {
                 "phase": phase,
+                "lesson_id": cls["lesson_id"],
                 "lesson_title": lesson["title"],
                 "zoom": cls["zoom"],
                 "total_questions": len(lesson["questions"]),

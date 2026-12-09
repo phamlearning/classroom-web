@@ -667,7 +667,11 @@ async function pollClass() {
   $("class-marks").textContent =
     `Teacher marks — ⭐ ${s.my_stats.stars} · 👍 ${s.my_stats.good_marks} · 👎 ${s.my_stats.bad_marks}`;
   if (s.zoom) { $("class-zoom").href = s.zoom; $("class-zoom").classList.remove("hidden"); }
-  const key = s.phase + ":" + s.slide + ":" + (s.question ? s.question.my_done : "");
+  /* The lesson id is part of the key: when the teacher switches the
+     class to another lesson under the same code, the slide number can
+     repeat — the lesson change itself must force a re-render so the
+     student lands on the new lesson's current slide. */
+  const key = (s.lesson_id || "") + ":" + s.phase + ":" + s.slide + ":" + (s.question ? s.question.my_done : "");
   if (key !== classState.lastKey) {
     classState.lastKey = key;
     renderClass(s);
@@ -1142,7 +1146,7 @@ function renderDragActivity(box, s, q) {
       });
       checkBtn.disabled = Object.keys(docked).length !== q.tiles.length;
     }
-    box.querySelectorAll(".drag-tiles").forEach(tEl => {
+    box.querySelectorAll(".drag-tile").forEach(tEl => {
       const t = tEl.getAttribute("data-tile");
       const used = q.mode === "letters" ? slots.includes(t) : (t in docked);
       tEl.classList.toggle("placed", used);

@@ -181,6 +181,10 @@
   #screen-card .btn-row { margin-top:8px; }
   #screen-card .btn-row button { margin-top:0; }
   #screen-card .board-tools { margin-top:8px; }
+  .switcher { margin-top:10px; border-top:1px solid var(--line, #d8dee9); padding-top:8px; }
+  .switcher summary { cursor:pointer; font-weight:700; font-size:15px; }
+  .switcher label { display:block; margin-top:8px; font-size:13px; font-weight:600; }
+  .switcher select { width:100%; }
   #screen-card .celeb-row { margin-top:8px; }
   #screen-card .celeb-row button { margin-top:0; }
   /* once the lesson is open this button is disabled for the rest of
@@ -351,6 +355,30 @@
         <button data-celeb="applause">👏 Applause</button>
         <button data-celeb="hearts">❤️ Hearts</button>
       </div>
+      <!-- Switch lesson WITHOUT ending the class: the whole class
+           moves to the picked lesson under the same code — students
+           stay joined and follow automatically. Answers from the
+           lesson you leave are kept and come back if you switch
+           back. Only the teacher can switch; students have no
+           control that moves them between lessons. -->
+      <details class="switcher" id="switcher">
+        <summary>🔀 Switch lesson — same class, same code</summary>
+        <p class="meta">Pick the next lesson and press Switch: every student moves with you, no new code, no rejoining. Work from the lesson you leave is saved.</p>
+        <label for="sw-subject">Subject</label>
+        <select id="sw-subject"></select>
+        <label for="sw-grade">Grade level</label>
+        <select id="sw-grade"></select>
+        <label for="sw-topic">Topic</label>
+        <select id="sw-topic"></select>
+        <label for="sw-lesson">Lesson</label>
+        <select id="sw-lesson"></select>
+        <div class="btn-row">
+          <button id="btn-prev-lesson" class="secondary">◀ Previous lesson</button>
+          <button id="btn-switch-lesson">Switch lesson</button>
+          <button id="btn-next-lesson" class="secondary">Next lesson ▶</button>
+        </div>
+        <div class="err" id="switch-err"></div>
+      </details>
     </div>
 
     <div class="card sayask hidden" id="sayask-card">
@@ -482,7 +510,8 @@ $("btn-create").addEventListener("click", async () => {
     });
     liveCode = data.code;
     $("live-code").textContent = liveCode;
-    screenSlide = null; boardStrokes = []; boardSlide = null;
+    liveLessonId = data.lesson_id || $("lesson-pick").value;
+    screenSlide = null; screenLesson = ""; boardStrokes = []; boardSlide = null;
     boardRevSeen = -1; boardIsOpen = false; summaryShown = false;
     show("view-live");
     pollBoard();
@@ -511,6 +540,88 @@ async function control(action) {
 $("btn-show-lesson").addEventListener("click", () => control("show_lesson"));
 $("btn-release").addEventListener("click", () => control("next_slide"));
 $("btn-back").addEventListener("click", () => control("prev_slide"));
+
+/* ---------- switch lesson (same class, same code) ----------
+   The teacher picks a lesson (Subject -> Grade -> Topic -> Lesson,
+   the same cascade as the start-a-class picker) or steps to the
+   previous / next lesson in the current topic. The server moves the
+   whole class: students stay joined under the same code and land on
+   the new lesson automatically. Students have NO control that can
+   change the lesson — only this teacher action, or ending the
+   class, moves them. */
+let liveLessonId = "";       // lesson the class is currently on
+let screenLesson = "";       // lesson the stage is currently showing
+function swRefreshGrades() {
+  const subj = $("sw-subject").value;
+  fillSelect($("sw-grade"), [...new Set(
+    SETUP_LESSONS.filter(l => l.subject === subj).map(l => l.grade))]);
+  swRefreshTopics();
+}
+function swRefreshTopics() {
+  const subj = $("sw-subject").value, gr = $("sw-grade").value;
+  fillSelect($("sw-topic"), [...new Set(
+    SETUP_LESSONS.filter(l => l.subject === subj && l.grade === gr)
+      .map(l => l.topic))]);
+  swRefreshLessons();
+}
+function swRefreshLessons() {
+  const subj = $("sw-subject").value, gr = $("sw-grade").value,
+        tp = $("sw-topic").value;
+  const ls = SETUP_LESSONS.filter(l =>
+    l.subject === subj && l.grade === gr && l.topic === tp);
+  $("sw-lesson").innerHTML = ls.map(l =>
+    `<option value="${esc(l.id)}">${esc(l.title)}</option>`).join("");
+}
+$("sw-subject").addEventListener("change", swRefreshGrades);
+$("sw-grade").addEventListener("change", swRefreshTopics);
+$("sw-topic").addEventListener("change", swRefreshLessons);
+/* Whenever the switcher is closed, keep it pointing at the lesson
+   the class is actually on; while it is open, leave the teacher's
+   picking alone. */
+function syncSwitcher() {
+  if ($("switcher").open || !SETUP_LESSONS.length) return;
+  const cur = SETUP_LESSONS.find(l => l.id === liveLessonId);
+  if (!cur) return;
+  fillSelect($("sw-subject"),
+    [...new Set(SETUP_LESSONS.map(l => l.subject))]);
+  $("sw-subject").value = cur.subject;
+  swRefreshGrades();
+  $("sw-grade").value = cur.grade;
+  swRefreshTopics();
+  $("sw-topic").value = cur.topic;
+  swRefreshLessons();
+  $("sw-lesson").value = cur.id;
+}
+async function switchLesson(lessonId) {
+  if (!lessonId || lessonId === liveLessonId) { $("switcher").open = false; return; }
+  $("switch-err").textContent = "";
+  try {
+    await api("/api/teacher/control", {
+      method: "POST",
+      body: JSON.stringify({code: liveCode, action: "switch_lesson",
+                            lesson_id: lessonId})
+    });
+    screenSlide = null; screenLesson = "";
+    boardStrokes = []; boardSlide = null; boardRevSeen = -1;
+    boardIsOpen = false;
+    $("switcher").open = false;
+    pollBoard();
+  } catch (e) { $("switch-err").textContent = e.message; }
+}
+$("btn-switch-lesson").addEventListener("click",
+  () => switchLesson($("sw-lesson").value));
+function stepLesson(dir) {
+  const cur = SETUP_LESSONS.find(l => l.id === liveLessonId);
+  if (!cur) return;
+  const sibs = SETUP_LESSONS.filter(l =>
+    l.subject === cur.subject && l.grade === cur.grade
+    && l.topic === cur.topic);
+  const i = sibs.findIndex(l => l.id === cur.id);
+  const next = sibs[i + dir];
+  if (next) switchLesson(next.id);
+}
+$("btn-prev-lesson").addEventListener("click", () => stepLesson(-1));
+$("btn-next-lesson").addEventListener("click", () => stepLesson(1));
 $("btn-end").addEventListener("click", () => {
   if (confirm("End this class? The code will stop working.")) control("end");
 });
@@ -971,9 +1082,18 @@ function showSummary(b) {
   summaryShown = true;
   clearInterval(boardTimer);
   $("summary-lesson").textContent = b ? b.lesson_title : "";
-  $("summary").innerHTML = (b && b.students.length)
+  let html = (b && b.students.length)
     ? statsTable(b.students, false)
     : '<p class="meta">No students joined.</p>';
+  /* If the teacher switched lessons mid-class, the lessons she
+     switched away from keep their own results — show each one under
+     its own heading so no lesson's work disappears from the summary. */
+  for (const h of (b && b.history) || []) {
+    html += `<h3>${esc(h.lesson_title)}</h3>` + (h.students.length
+      ? statsTable(h.students, false)
+      : '<p class="meta">No students joined.</p>');
+  }
+  $("summary").innerHTML = html;
   show("view-summary");
 }
 $("btn-new-class").addEventListener("click", () => loadSetup());
@@ -985,6 +1105,8 @@ async function pollBoard() {
   catch (e) { return; }
   if (b.ended) { showSummary(b); return; }
   phase = b.phase; currentQ = b.current_q; totalQ = b.total_questions;
+  liveLessonId = b.lesson_id || liveLessonId;
+  syncSwitcher();
   $("live-lesson").textContent = b.lesson_title;
   /* Gentle pulse when the teacher moves to a new slide (motion only —
      it never blocks the controls). */
@@ -1016,9 +1138,12 @@ async function pollBoard() {
     $("live-slidepos").textContent = `Slide ${b.slide + 1} of ${b.total_slides}`;
   }
   /* The single screen: re-render the stage only when the slide
-     changes (the slide's content never changes under the teacher). */
-  if (b.slide !== screenSlide) {
+     changes (the slide's content never changes under the teacher) —
+     or when the LESSON changed under the same slide number, which is
+     exactly what a mid-class lesson switch does. */
+  if (b.slide !== screenSlide || b.lesson_id !== screenLesson) {
     screenSlide = b.slide;
+    screenLesson = b.lesson_id || "";
     $("screen-stage").innerHTML = stageHTML(b);
   }
   /* Marker board: adopt the server's strokes when the slide or the
