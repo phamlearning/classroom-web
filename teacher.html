@@ -290,6 +290,12 @@
   <section id="view-setup" class="hidden scrollable">
     <div class="card">
       <h2>Start a new class</h2>
+      <label for="subject-pick">Subject</label>
+      <select id="subject-pick"></select>
+      <label for="grade-pick">Grade level</label>
+      <select id="grade-pick"></select>
+      <label for="topic-pick">Topic</label>
+      <select id="topic-pick"></select>
       <label for="lesson-pick">Lesson</label>
       <select id="lesson-pick"></select>
       <label for="zoom">Zoom link (saved for next time)</label>
@@ -406,17 +412,47 @@ function show(id) {
   window.scrollTo(0, 0);
 }
 
+/* Start-a-class lesson picker: Subject -> Grade level -> Topic ->
+   Lesson, so a teacher drills down instead of scanning one long
+   list. SETUP_LESSONS keeps the /api/lessons order (subject, grade,
+   topic, lesson), and each select offers the values that exist
+   under the selection above it. */
+let SETUP_LESSONS = [];
+function fillSelect(sel, values) {
+  sel.innerHTML = values.map(v =>
+    `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+}
+function refreshGrades() {
+  const subj = $("subject-pick").value;
+  fillSelect($("grade-pick"), [...new Set(
+    SETUP_LESSONS.filter(l => l.subject === subj).map(l => l.grade))]);
+  refreshTopics();
+}
+function refreshTopics() {
+  const subj = $("subject-pick").value, gr = $("grade-pick").value;
+  fillSelect($("topic-pick"), [...new Set(
+    SETUP_LESSONS.filter(l => l.subject === subj && l.grade === gr)
+      .map(l => l.topic))]);
+  refreshLessons();
+}
+function refreshLessons() {
+  const subj = $("subject-pick").value, gr = $("grade-pick").value,
+        tp = $("topic-pick").value;
+  const ls = SETUP_LESSONS.filter(l =>
+    l.subject === subj && l.grade === gr && l.topic === tp);
+  $("lesson-pick").innerHTML = ls.map(l =>
+    `<option value="${esc(l.id)}">${esc(l.title)}</option>`).join("");
+}
+$("subject-pick").addEventListener("change", refreshGrades);
+$("grade-pick").addEventListener("change", refreshTopics);
+$("topic-pick").addEventListener("change", refreshLessons);
+
 async function loadSetup(prefillZoom) {
   const data = await api("/api/lessons");
-  const groups = {};
-  data.lessons.forEach(l => { (groups[l.group] = groups[l.group] || []).push(l); });
-  let html = "";
-  for (const g of Object.keys(groups)) {
-    html += `<optgroup label="${esc(g)}">`;
-    for (const l of groups[g]) html += `<option value="${esc(l.id)}">${esc(l.title)}</option>`;
-    html += "</optgroup>";
-  }
-  $("lesson-pick").innerHTML = html;
+  SETUP_LESSONS = data.lessons;
+  fillSelect($("subject-pick"),
+    [...new Set(SETUP_LESSONS.map(l => l.subject))]);
+  refreshGrades();
   if (prefillZoom !== undefined) $("zoom").value = prefillZoom;
   show("view-setup");
 }

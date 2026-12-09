@@ -105,6 +105,9 @@ def lesson_meta(lesson):
     return {
         "id": lesson["id"],
         "group": lesson["group"],
+        "subject": lesson.get("subject", ""),
+        "grade": lesson.get("grade", ""),
+        "topic": lesson.get("topic", ""),
         "title": lesson["title"],
         "codes": lesson.get("codes", ""),
         "words": lesson.get("words", []),

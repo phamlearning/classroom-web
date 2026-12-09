@@ -15,7 +15,7 @@ external assets or CDNs. Everything is served by one file.
 | `server.py` | The whole server: pages, JSON API, in-memory class state |
 | `index.html` | Student page: join a class + solo practice |
 | `teacher.html` | Teacher console (PIN protected) |
-| `lessons.json` | All lesson content (20 lessons) |
+| `lessons.json` | All lesson content (126 lessons) |
 | `config.json` | Teacher PIN and saved Zoom link |
 | `README.md` | This file |
 
@@ -39,7 +39,7 @@ pre-filled next time.
 
 ## How a class runs
 
-1. Teacher signs in at `/teacher`, picks a lesson, optionally pastes a
+1. Teacher signs in at `/teacher`, picks a lesson (Subject → Grade level → Topic → Lesson), optionally pastes a
    Zoom link, and starts the class. The server shows a big 4-letter
    join code.
 2. Students open `/`, enter the code and their first name. If a Zoom
