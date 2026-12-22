@@ -15,6 +15,7 @@ Class state is held in memory. The teacher PIN and the saved Zoom link
 live in config.json next to this file.
 """
 
+import copy
 import json
 import os
 import re
@@ -51,6 +52,20 @@ CONFIG = load_config()
 with open(os.path.join(BASE, "lessons.json"), "r", encoding="utf-8") as f:
     LESSONS = json.load(f)["lessons"]
 LESSON_BY_ID = {lesson["id"]: lesson for lesson in LESSONS}
+
+# Grade 1 worksheets add-on (Dec 22, 2026): two worksheets (A Practice,
+# B Challenge) for each Grade 1 lesson, in printable and online form.
+# The data file is an add-on — if it is missing or unreadable the
+# classroom runs exactly as before, just without worksheets.
+WORKSHEETS_BY_ID = {}
+try:
+    with open(os.path.join(BASE, "worksheets", "g1-worksheets.json"),
+              "r", encoding="utf-8") as f:
+        _ws_data = json.load(f)
+    WORKSHEETS_BY_ID = {e["lesson_id"]: e
+                        for e in _ws_data.get("lessons", [])}
+except Exception as _ws_err:  # never let the add-on break the classroom
+    print(f"worksheets not loaded: {_ws_err}")
 
 # Teacher login tokens: token -> True
 TEACHER_TOKENS = set()
@@ -149,6 +164,81 @@ def public_lesson(lesson):
     safe = {k: v for k, v in lesson.items() if k not in ("prompts", "say")}
     safe["questions"] = [public_question(q) for q in lesson["questions"]]
     return safe
+
+
+def public_worksheet(entry):
+    """The student-safe form of a lesson's worksheets: the full entry
+    with every item's 'answer' removed. Students never receive the
+    key — the same rule public_lesson() follows for lessons."""
+    safe = copy.deepcopy(entry)
+    for ws in safe.get("worksheets", []):
+        for item in ws.get("items", []):
+            item.pop("answer", None)
+    return safe
+
+
+def _norm_answer_text(s):
+    return re.sub(r"\s+", " ", str(s).strip().lower()).rstrip(".")
+
+
+def _simple_answer(answer):
+    """A worksheet key that can be auto-checked exactly: a number, a
+    word, a short phrase. Longer keys are model/descriptive answers
+    (e.g. 'Any number from 41 to 49 with its correct word…') — those
+    are self-marked, like draw-or-circle items."""
+    a = str(answer)
+    return len(a) <= 30 and len(a.split()) <= 3
+
+
+def _text_answer_equal(given, answer):
+    g, a = _norm_answer_text(given), _norm_answer_text(answer)
+    if g == a:
+        return True
+    try:
+        return float(g) == float(a)
+    except (TypeError, ValueError):
+        return False
+
+
+def worksheet_check(entry, kind, index, response):
+    """Check ONE worksheet item server-side (the key never leaves the
+    server). Mirrors /api/student/answer semantics: returns
+    {"correct": True|False}, or {"correct": None} for items a child
+    marks themself (draw-or-circle, and write-ins whose key is a
+    model/descriptive answer). Returns None for a malformed request.
+    """
+    ws = next((w for w in entry.get("worksheets", [])
+               if w.get("kind") == kind), None)
+    if (ws is None or not isinstance(index, int)
+            or isinstance(index, bool)
+            or not (0 <= index < len(ws.get("items", [])))):
+        return None
+    item = ws["items"][index]
+    t = item.get("type")
+    if t == "draw-or-circle":
+        return {"correct": None}
+    if t == "multiple-choice":
+        if not isinstance(response, str):
+            return None
+        return {"correct": response == item["answer"]}
+    if t in ("write-in", "count-and-write"):
+        if not _simple_answer(item["answer"]):
+            return {"correct": None}
+        if not isinstance(response, str):
+            return None
+        return {"correct": _text_answer_equal(response, item["answer"])}
+    if t == "match":
+        if not isinstance(response, list):
+            return None
+        got = set()
+        for p in response:
+            if (not isinstance(p, (list, tuple)) or len(p) != 2
+                    or not all(isinstance(x, str) for x in p)):
+                return None
+            got.add(tuple(p))
+        want = {tuple(p) for p in item["pairs"]}
+        return {"correct": got == want}
+    return None
 
 
 def split_sentences(text):
@@ -649,6 +739,35 @@ class Handler(BaseHTTPRequestHandler):
             # answer fields are never sent to a student client, so
             # strip them here just like the class state does.
             return self.send_json({"lesson": public_lesson(lesson)})
+        if path == "/worksheets/pham-logo.png":
+            return self.send_file(os.path.join("worksheets",
+                                                "pham-logo.png"),
+                                  "image/png")
+        if path == "/api/worksheets":
+            # Which lessons have worksheets (no answers anywhere in
+            # this list — just picker metadata).
+            return self.send_json({"worksheets": [
+                {"lesson_id": e["lesson_id"], "title": e["title"],
+                 "subject": e.get("subject", ""),
+                 "topic": e.get("topic", "")}
+                for e in WORKSHEETS_BY_ID.values()]})
+        if path.startswith("/api/worksheets/"):
+            rest = path[len("/api/worksheets/"):]
+            public = rest.endswith("/public")
+            lid = rest[:-len("/public")] if public else rest
+            entry = WORKSHEETS_BY_ID.get(lid)
+            if not entry:
+                return self.send_json(
+                    {"error": "no worksheets for that lesson"}, 404)
+            if public:
+                return self.send_json(
+                    {"worksheets": public_worksheet(entry)})
+            # The full entry carries the answer key — teacher only,
+            # on the same PIN session as /api/teacher/*.
+            if not self.is_teacher():
+                return self.send_json(
+                    {"error": "teacher login required"}, 403)
+            return self.send_json({"worksheets": entry})
         if path == "/api/teacher/board":
             return self.api_board(qs)
         if path == "/api/student/state":
@@ -658,6 +777,20 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         path = urlparse(self.path).path
         body = self.read_body()
+
+        if path == "/api/worksheets/check":
+            # Students check worksheet answers here; the server holds
+            # the key, exactly like /api/student/answer.
+            entry = WORKSHEETS_BY_ID.get(body.get("lesson_id", ""))
+            if not entry:
+                return self.send_json(
+                    {"error": "no worksheets for that lesson"}, 404)
+            result = worksheet_check(entry, body.get("kind", ""),
+                                     body.get("index"),
+                                     body.get("response"))
+            if result is None:
+                return self.send_json({"error": "bad check request"}, 400)
+            return self.send_json(result)
 
         if path == "/api/teacher/login":
             pin = str(body.get("pin", ""))

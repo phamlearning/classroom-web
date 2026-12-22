@@ -78,6 +78,65 @@
   .zoom-btn { display:block; text-align:center; background:#2d8cff; color:#fff;
           text-decoration:none; font-weight:bold; font-size:17px; padding:12px;
           border-radius:12px; margin:8px 0; }
+  /* solo worksheets (Dec 22, 2026): pick a Grade 1 lesson on the home
+     screen and do its worksheets online — answers are checked by the
+     server (the key never reaches this page), with instant feedback
+     and a first-try score, in the same spirit as the class summary. */
+  .solo-card { flex:0 0 auto; width:100%; margin-top:12px; }
+  .solo-card select { width:100%; font-size:18px; padding:11px;
+          border:2px solid #b8c6d8; border-radius:10px; background:#fff; }
+  .ws-btnrow { display:flex; gap:10px; margin-top:10px; flex-wrap:wrap; }
+  .ws-btnrow button { flex:1; }
+  #view-worksheet .card { overflow-y:auto; }
+  .ws-score { font-weight:bold; font-size:17px; color:#1d4e89; margin:4px 0 8px; }
+  .ws-item { border-top:2px dashed #c9d6e8; padding:14px 0; }
+  .ws-item .num { display:inline-block; background:#ffb703; color:#233044;
+          font-weight:bold; border-radius:50%; width:28px; height:28px;
+          line-height:28px; text-align:center; margin-right:8px; }
+  .ws-item .prompt { font-size:20px; font-weight:bold; line-height:1.35; }
+  .ws-item .pic { text-align:center; margin:10px 0; }
+  .ws-item .pic svg { height:clamp(140px, 26dvh, 260px); width:auto; max-width:92%; }
+  .ws-opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .ws-opts button { background:#eef4fb; border:3px solid #1d4e89; font-weight:bold;
+          font-size:19px; }
+  .ws-opts button.right { background:#dff5df; border-color:#2e7d32; }
+  .ws-opts button.wrong { background:#fde2e2; border-color:#c0392b; }
+  .ws-tin { display:flex; gap:10px; margin-top:10px; }
+  .ws-tin input { flex:1; }
+  .ws-fb { font-weight:bold; margin-top:8px; min-height:24px; font-size:17px; }
+  .ws-fb.right { color:#2e7d32; } .ws-fb.wrong { color:#c0392b; }
+  .ws-matchrow { display:flex; gap:10px; align-items:center; margin-top:8px;
+          font-size:18px; font-weight:bold; }
+  .ws-matchrow select { font-size:17px; padding:8px; border:2px solid #b8c6d8;
+          border-radius:8px; flex:1; background:#fff; }
+  /* the printable worksheet sheet: built off-screen, shown only by
+     the printer (Name/Date at the top, Pham logo at the bottom of
+     every printed page via a fixed print footer). */
+  #ws-print-sheet { display:none; }
+  @media print {
+    header, main { display:none !important; }
+    body { height:auto; overflow:visible; background:#fff; display:block; }
+    #ws-print-sheet { display:block; color:#233044;
+          font-family:Verdana, Geneva, sans-serif; padding:6px 10px 70px; }
+    #ws-print-sheet .namedate { display:flex; gap:26px; font-size:17px; margin-bottom:10px; }
+    #ws-print-sheet .namedate .line { border-bottom:2px solid #233044; flex:1; min-height:22px; }
+    #ws-print-sheet h2 { font-size:23px; margin:0 0 2px; }
+    #ws-print-sheet .sub { color:#5a6b82; margin:0 0 8px; font-size:15px; }
+    #ws-print-sheet .ws-item { break-inside:avoid; }
+    #ws-print-sheet .pic svg { width:170px; height:170px; }
+    #ws-print-sheet .opts div { font-size:18px; margin:5px 0; }
+    #ws-print-sheet .writeline { border-bottom:2px solid #233044; height:34px; margin-top:8px; }
+    #ws-print-sheet .matchbank { background:#eef4fb; border-radius:10px;
+          padding:8px 12px; font-size:17px; margin-top:8px; }
+    #ws-print-sheet .matchrow { display:flex; gap:12px; align-items:flex-end;
+          margin-top:9px; font-size:18px; font-weight:normal; }
+    #ws-print-sheet .matchrow .mline { border-bottom:2px solid #233044; flex:1; min-height:22px; }
+    #ws-print-sheet .drawspace { height:110px; border:2px dashed #9db2cc;
+          border-radius:10px; margin-top:10px; }
+    #ws-print-sheet .sheet-foot { position:fixed; bottom:0; left:0; right:0;
+          text-align:center; padding:6px 0 2px; background:#fff; }
+    #ws-print-sheet .sheet-foot img { height:42px; }
+  }
   /* one-screen question layout */
   .qtop { display:flex; align-items:center; gap:10px; flex:0 0 auto; }
   .qtop .meta { font-size:15px; font-weight:bold; color:#1d4e89; }
@@ -99,6 +158,35 @@
   .slide-graphic { text-align:center; flex:0 1 auto; min-height:0; }
   .slide-graphic svg { height:clamp(200px, 46dvh, 540px); width:auto;
           max-width:96%; }
+  /* BIG PICTURES, ROUND 2 (Dec 22, 2026) — question slides on
+     SHORT screens (landscape laptops/tablets, viewport height
+     <= 860px): the stacked layout's dvh caps shrank the question
+     picture to ~14% of the panel there. On those screens the
+     question lays out as a grid row instead: question + answer
+     buttons in a column on the left, the picture in a box taking
+     54% of the width and the full row height on the right, the SVG
+     filling its box (aspect preserved inside) — about 25%+ of the
+     panel area for the drawing, ~40% for the box. On taller
+     screens .q-row/.q-side are display:contents, so the classic
+     stacked layout (pictures already at 40%+ of the panel there)
+     applies byte-for-byte as before. */
+  .q-row, .q-side { display:contents; }
+  @media (max-height:860px) and (min-width:700px) {
+    .q-row { display:grid; flex:1 1 auto; min-height:0; margin-top:8px;
+          grid-template-columns:minmax(0,1fr) 54%;
+          grid-template-rows:auto minmax(0,1fr);
+          grid-template-areas:"q pic" "opts pic"; gap:6px 12px; }
+    .q-row .big-q { grid-area:q; margin:0; }
+    .q-row .q-graphic, .q-row .type-clue { grid-area:pic; min-width:0;
+          min-height:0; display:flex; align-items:center;
+          justify-content:center; }
+    .q-row .q-graphic svg, .q-row .type-clue svg { width:100%;
+          height:100%; max-width:100%; max-height:100%; }
+    .q-row .opts { grid-area:opts; margin-top:0; }
+    .q-side { grid-area:opts; display:flex; flex-direction:column;
+          gap:8px; justify-content:center; min-height:0; min-width:0; }
+    .q-side .type-box, .q-side .act-msg { flex:0 0 auto; margin-top:0; }
+  }
   /* "Watch together" video slide (Dec 22, 2026): one curated YouTube
      video per Grade 1 lesson, embedded via the privacy-enhanced
      youtube-nocookie player. The Buzzy-TV graphic rides small above
@@ -422,6 +510,31 @@
       <div class="err" id="join-err"></div>
       <button id="btn-join">Join class</button>
     </div>
+    <div class="card solo-card">
+      <h2>📄 Worksheets — practice on my own</h2>
+      <p class="meta">Pick a Grade 1 lesson and do its worksheets online, all by yourself!</p>
+      <label for="ws-lesson">Lesson</label>
+      <select id="ws-lesson"></select>
+      <div class="ws-btnrow">
+        <button id="ws-go-a">Worksheet A · Practice</button>
+        <button id="ws-go-b" class="secondary">Worksheet B · Challenge</button>
+      </div>
+      <div class="err" id="ws-err"></div>
+    </div>
+  </section>
+
+  <!-- SOLO WORKSHEET -->
+  <section id="view-worksheet" class="view hidden">
+    <div class="card grow">
+      <div class="ws-btnrow" style="margin-top:0">
+        <button id="ws-back" class="secondary">◀ Back</button>
+        <button id="ws-print">🖨️ Print this worksheet</button>
+      </div>
+      <h2 id="ws-title">Worksheet</h2>
+      <p class="meta" id="ws-sub"></p>
+      <div class="ws-score" id="ws-score"></div>
+      <div id="ws-items"></div>
+    </div>
   </section>
 
   <!-- CLASS -->
@@ -437,6 +550,7 @@
   </section>
 
 </main>
+<div id="ws-print-sheet"></div>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -1003,11 +1117,15 @@ function renderClass(s) {
     if (kind === "type") { renderTypeActivity(body, s, q); return; }
     if (kind === "drag") { renderDragActivity(body, s, q); return; }
     if (kind === "match") { renderMatchActivity(body, s, q); return; }
-    html += `<p class="big-q">${esc(q.q)}</p>`;
-    if (q.graphic) html += `<div class="q-graphic">${q.graphic}</div>`;
-    html += `<div class="opts">${q.options.map((o, i) =>
-      `<button data-opt="${i}">${esc(o)}</button>`).join("")}</div>
-      <div class="feedback" id="cls-msg">${q.my_attempts ? '<p class="err">Not quite — try again!</p>' : ""}</div>`;
+    const optsHtml = `<div class="opts">${q.options.map((o, i) =>
+      `<button data-opt="${i}">${esc(o)}</button>`).join("")}</div>`;
+    if (q.graphic) {
+      html += `<div class="q-row"><p class="big-q">${esc(q.q)}</p>
+        <div class="q-graphic">${q.graphic}</div>${optsHtml}</div>`;
+    } else {
+      html += `<p class="big-q">${esc(q.q)}</p>${optsHtml}`;
+    }
+    html += `<div class="feedback" id="cls-msg">${q.my_attempts ? '<p class="err">Not quite — try again!</p>' : ""}</div>`;
     body.innerHTML = html;
     document.querySelectorAll("[data-opt]").forEach(b =>
       b.addEventListener("click", () => classAnswer(q.index, parseInt(b.getAttribute("data-opt"), 10), b)));
@@ -1059,7 +1177,7 @@ async function classAnswer(qIndex, choice, btn) {
 
 /* ---------- view switching ---------- */
 function show(id) {
-  ["view-home", "view-class"].forEach(v => $(v).classList.toggle("hidden", v !== id));
+  ["view-home", "view-class", "view-worksheet"].forEach(v => $(v).classList.toggle("hidden", v !== id));
 }
 
 /* ---------- interactive activities (typing / drag & drop / matching) ----------
@@ -1100,13 +1218,18 @@ async function submitActivity(qIndex, payload, msgEl, onWrong) {
    case-insensitively; extra spaces do not count against the speller. */
 function renderTypeActivity(box, s, q) {
   let html = questionHead(q.index, s.total_questions) + progressHTML(s) + storyRefHTML(s);
-  html += `<p class="big-q">${esc(q.q)}</p>`;
-  if (q.graphic) html += `<div class="type-clue">${q.graphic}</div>`;
-  if (q.prompt) html += `<div class="type-prompt">${esc(q.prompt)}</div>`;
-  html += `<div class="type-box"><input type="text" id="type-in" maxlength="${q.letters || 12}"
+  const sideHtml = `${q.prompt ? `<div class="type-prompt">${esc(q.prompt)}</div>` : ""}
+    <div class="type-box"><input type="text" id="type-in" maxlength="${q.letters || 12}"
       autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
       placeholder="Type here"><button id="type-check" class="secondary">Check ✓</button></div>
     <div class="act-msg" id="act-msg">${q.my_attempts ? '<p class="err">Not quite — try again!</p>' : ""}</div>`;
+  if (q.graphic) {
+    html += `<div class="q-row"><p class="big-q">${esc(q.q)}</p>
+      <div class="type-clue">${q.graphic}</div>
+      <div class="q-side">${sideHtml}</div></div>`;
+  } else {
+    html += `<p class="big-q">${esc(q.q)}</p>${sideHtml}`;
+  }
   box.innerHTML = html;
   const input = $("type-in");
   input.focus();
@@ -1346,6 +1469,219 @@ function renderMatchActivity(box, s, q) {
   });
   draw();
 }
+
+/* ---------- solo worksheets (Dec 22, 2026) ----------
+   A student picks a Grade 1 lesson on the home screen and does its
+   two worksheets online. The page only ever receives the PUBLIC
+   worksheet payload (no answers); every check goes to
+   POST /api/worksheets/check, where the server holds the key —
+   the same trust model as the class activities. Items the server
+   cannot auto-check (draw-or-circle, model-answer write-ins) come
+   back {"correct": null} and are self-marked. */
+let wsEntry = null;        // public worksheet entry being done
+let wsKind = "A";
+let wsState = {};          // index -> {done, firstTry, attempts}
+
+async function loadWsList() {
+  try {
+    const d = await api("/api/worksheets");
+    const sel = $("ws-lesson");
+    sel.innerHTML = d.worksheets.map(w =>
+      `<option value="${esc(w.lesson_id)}">${esc(w.title)}</option>`).join("");
+    const want = new URLSearchParams(location.search).get("ws");
+    if (want && d.worksheets.some(w => w.lesson_id === want))
+      sel.value = want;
+  } catch (e) { /* no worksheets on this server — the card just stays empty */ }
+}
+
+async function openWorksheet(kind) {
+  const lid = $("ws-lesson").value;
+  $("ws-err").textContent = "";
+  if (!lid) { $("ws-err").textContent = "Pick a lesson first!"; return; }
+  try {
+    const d = await api("/api/worksheets/" + encodeURIComponent(lid) + "/public");
+    wsEntry = d.worksheets; wsKind = kind; wsState = {};
+    renderWorksheet();
+    show("view-worksheet");
+  } catch (e) { $("ws-err").textContent = e.message; }
+}
+$("ws-go-a").addEventListener("click", () => openWorksheet("A"));
+$("ws-go-b").addEventListener("click", () => openWorksheet("B"));
+$("ws-back").addEventListener("click", () => show("view-home"));
+
+function wsScoreUpdate(celebrate) {
+  const ws = wsEntry.worksheets.find(w => w.kind === wsKind);
+  const total = ws.items.length;
+  const done = Object.values(wsState).filter(s => s.done).length;
+  const first = Object.values(wsState).filter(s => s.done && s.firstTry).length;
+  $("ws-score").textContent = done === total
+    ? `All done! ⭐ Score: ${first} / ${total} first try!`
+    : `Done: ${done} / ${total}`;
+  if (celebrate && done === total)
+    celebratePopup("Worksheet done!",
+      `Buzzy is buzzing with pride — you finished Worksheet ${wsKind} with ${first} of ${total} right on the first try!`,
+      first === total ? 3 : first * 2 >= total ? 2 : 1);
+}
+
+async function wsCheck(index, response) {
+  const d = await api("/api/worksheets/check", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({lesson_id: wsEntry.lesson_id, kind: wsKind,
+                          index, response})
+  });
+  return d.correct;   // true | false | null (self-mark)
+}
+
+function wsMarkDone(index) {
+  const st = wsState[index] || (wsState[index] = {attempts: 0});
+  if (!st.done) { st.done = true; st.firstTry = st.attempts === 0; }
+  wsScoreUpdate(true);
+}
+
+function renderWorksheet() {
+  const ws = wsEntry.worksheets.find(w => w.kind === wsKind);
+  $("ws-title").textContent = `${wsEntry.title} — Worksheet ${ws.kind} · ${ws.name}`;
+  $("ws-sub").textContent = ws.subtitle || "";
+  const box = $("ws-items");
+  box.innerHTML = "";
+  ws.items.forEach((it, i) => box.appendChild(wsItemEl(it, i)));
+  wsScoreUpdate(false);
+}
+
+function wsItemEl(it, i) {
+  const div = document.createElement("div");
+  div.className = "ws-item";
+  let h = `<span class="num">${i + 1}</span>` +
+    `<span class="prompt">${it.challenge ? "⭐ " : ""}${esc(it.prompt)}</span>`;
+  if (it.svg) h += `<div class="pic">${it.svg}</div>`;
+  if (it.type === "multiple-choice") {
+    h += `<div class="ws-opts">` + it.options.map(o =>
+      `<button data-opt="${esc(o)}">${esc(o)}</button>`).join("") + `</div>`;
+  } else if (it.type === "write-in" || it.type === "count-and-write") {
+    h += `<div class="ws-tin"><input type="text" id="ws-in-${i}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type here">` +
+         `<button class="secondary" id="ws-check-${i}">Check ✓</button></div>`;
+  } else if (it.type === "match") {
+    const rights = it.pairs.map(p => p[1]).slice().sort(() => 0.5 - Math.random());
+    h += it.pairs.map((p, k) =>
+      `<div class="ws-matchrow"><span>${esc(p[0])} →</span>` +
+      `<select id="ws-m-${i}-${k}"><option value="">pick one…</option>` +
+      rights.map(r => `<option>${esc(r)}</option>`).join("") + `</select></div>`).join("");
+    h += `<div class="ws-tin"><button class="secondary" id="ws-check-${i}">Check ✓</button></div>`;
+  } else if (it.type === "draw-or-circle") {
+    h += `<div class="ws-tin"><span class="meta">Do this one on paper, or point and say it out loud!</span></div>`;
+  }
+  h += `<div class="ws-fb" id="ws-fb-${i}"></div>`;
+  div.innerHTML = h;
+
+  const fb = div.querySelector(`#ws-fb-${i}`);
+  const st = () => wsState[i] || (wsState[i] = {attempts: 0, done: false, firstTry: false});
+  const selfMark = msg => {
+    fb.innerHTML = `${esc(msg)} <button class="secondary" id="ws-self-${i}">I did it! ✓</button>`;
+    div.querySelector(`#ws-self-${i}`).addEventListener("click", () => {
+      fb.textContent = "⭐ Well done!"; fb.className = "ws-fb right";
+      wsMarkDone(i);
+    });
+  };
+  if (it.type === "multiple-choice") {
+    div.querySelectorAll("[data-opt]").forEach(b =>
+      b.addEventListener("click", async () => {
+        if (st().done) return;
+        const correct = await wsCheck(i, b.getAttribute("data-opt"));
+        if (correct) {
+          b.classList.add("right");
+          div.querySelectorAll("[data-opt]").forEach(x => x.disabled = true);
+          fb.textContent = "⭐ Yes! Great job!"; fb.className = "ws-fb right";
+          wsMarkDone(i);
+        } else {
+          b.classList.add("wrong");
+          fb.textContent = "Not quite — try again!"; fb.className = "ws-fb wrong";
+          st().attempts++;
+        }
+      }));
+  } else if (it.type === "write-in" || it.type === "count-and-write") {
+    const input = div.querySelector(`#ws-in-${i}`);
+    const btn = div.querySelector(`#ws-check-${i}`);
+    const submit = async () => {
+      if (st().done) return;
+      const v = input.value.trim();
+      if (!v) { input.focus(); return; }
+      const correct = await wsCheck(i, v);
+      if (correct === null) { selfMark("This one is for you and a grown-up to check together."); return; }
+      if (correct) {
+        fb.textContent = "⭐ Yes! Great job!"; fb.className = "ws-fb right";
+        input.disabled = true; btn.disabled = true;
+        wsMarkDone(i);
+      } else {
+        fb.textContent = "Not quite — try again!"; fb.className = "ws-fb wrong";
+        st().attempts++; input.select(); input.focus();
+      }
+    };
+    btn.addEventListener("click", submit);
+    input.addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
+  } else if (it.type === "match") {
+    const btn = div.querySelector(`#ws-check-${i}`);
+    btn.addEventListener("click", async () => {
+      if (st().done) return;
+      const pairs = it.pairs.map((p, k) => {
+        const sel = div.querySelector(`#ws-m-${i}-${k}`);
+        return [p[0], sel ? sel.value : ""];
+      });
+      if (pairs.some(p => !p[1])) {
+        fb.textContent = "Pick an answer for every row first!"; fb.className = "ws-fb wrong";
+        return;
+      }
+      const correct = await wsCheck(i, pairs);
+      if (correct) {
+        fb.textContent = "⭐ Yes! All matched!"; fb.className = "ws-fb right";
+        btn.disabled = true;
+        wsMarkDone(i);
+      } else {
+        fb.textContent = "Some matches are not right yet — keep trying!";
+        fb.className = "ws-fb wrong";
+        st().attempts++;
+      }
+    });
+  } else if (it.type === "draw-or-circle") {
+    selfMark("When you have done it, tap the button!");
+  }
+  return div;
+}
+
+/* Print the current worksheet (public version — no answers): build
+   the sheet off-screen and let the print CSS show only it. */
+function wsPrintItemHTML(it, i) {
+  let h = `<div class="ws-item"><span class="num">${i + 1}</span>` +
+    `<span class="prompt">${it.challenge ? "⭐ " : ""}${esc(it.prompt)}</span>`;
+  if (it.svg) h += `<div class="pic">${it.svg}</div>`;
+  if (it.type === "multiple-choice") {
+    h += `<div class="opts">` + it.options.map(o => `<div>☐ ${esc(o)}</div>`).join("") + `</div>`;
+  } else if (it.type === "match") {
+    const rights = it.pairs.map(p => p[1]).slice().sort(() => 0.5 - Math.random());
+    h += `<div class="matchbank">Word bank: ${rights.map(esc).join(" · ")}</div>`;
+    h += it.pairs.map(p =>
+      `<div class="matchrow"><span>${esc(p[0])}</span><span class="mline"></span></div>`).join("");
+  } else if (it.type === "draw-or-circle") {
+    h += `<div class="drawspace"></div>`;
+  } else {
+    h += `<div class="writeline"></div>`;
+  }
+  return h + `</div>`;
+}
+$("ws-print").addEventListener("click", () => {
+  if (!wsEntry) return;
+  const ws = wsEntry.worksheets.find(w => w.kind === wsKind);
+  let h = `<div class="namedate"><span>Name:</span><span class="line"></span>` +
+          `<span>Date:</span><span class="line"></span></div>`;
+  h += `<h2>${esc(wsEntry.title)} — Worksheet ${ws.kind} · ${esc(ws.name)}</h2>` +
+       `<p class="sub">${esc(ws.subtitle || "")}</p>`;
+  ws.items.forEach((it, i) => { h += wsPrintItemHTML(it, i); });
+  h += `<div class="sheet-foot"><img src="/worksheets/pham-logo.png" ` +
+       `alt="Pham Learning logo"><div>Pham Learning</div></div>`;
+  $("ws-print-sheet").innerHTML = h;
+  window.print();
+});
+
+loadWsList();
 </script>
 </body>
 </html>

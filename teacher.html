@@ -100,6 +100,36 @@
   .screen-stage .slide-graphic { text-align:center; }
   .screen-stage .slide-graphic svg { height:clamp(140px, 32dvh, 410px);
           width:auto; max-width:96%; }
+  /* BIG PICTURES, ROUND 2 (Dec 22, 2026): the dvh-sized graphics
+     above still landed at only ~10-16% of the stage area — the
+     stage is only about half the viewport tall, so dvh units
+     undersell it. Slides with a picture now lay out as a ROW: a
+     text column plus a picture box that takes 46% of the stage
+     width and the full slide height; the SVG fills its box (aspect
+     preserved inside), so the picture box is ~40% of the stage and
+     the drawing itself ~25-38% of the stage area at any window
+     size. The picture (graphic) slide's framed box fills the
+     whole stage the same way. */
+  #screen-card .screen-stage .slide-row { flex:1 1 auto; min-height:0;
+          width:100%; display:flex; gap:14px; align-items:stretch; }
+  #screen-card .screen-stage .slide-textcol { flex:1 1 auto;
+          min-width:0; min-height:0; display:flex; flex-direction:column;
+          justify-content:safe center; gap:10px; overflow-y:auto; }
+  #screen-card .screen-stage .slide-textcol.top {
+          justify-content:flex-start; }
+  #screen-card .screen-stage .slide-row .slide-graphic,
+  #screen-card .screen-stage .slide-row .q-graphic,
+  #screen-card .screen-stage .slide-row .passage-scene { flex:0 0 46%;
+          min-width:0; display:flex; align-items:center;
+          justify-content:center; text-align:center; }
+  #screen-card .screen-stage .slide-row .slide-graphic svg,
+  #screen-card .screen-stage .slide-row .q-graphic svg,
+  #screen-card .screen-stage .slide-row .passage-scene svg {
+          width:100%; height:100%; max-width:100%; max-height:100%; }
+  #screen-card .screen-stage .graphic.fill { flex:1 1 auto; min-height:0;
+          display:flex; align-items:center; justify-content:center; }
+  #screen-card .screen-stage .graphic.fill svg { width:100%;
+          height:100%; max-width:100%; max-height:100%; }
   /* "Watch together" video slide (Dec 22, 2026): the same curated
      YouTube embed the students see, sized to fit the one-screen
      stage — the Buzzy-TV graphic rides small above the frame. */
@@ -146,6 +176,57 @@
           font-weight:bold; font-size:17px; padding:8px; text-align:center; }
   .static-card svg { height:clamp(60px, 10dvh, 140px); width:auto;
           max-width:100%; }
+  /* --- Grade 1 worksheets (Dec 22, 2026): setup card, live panel,
+     and the shared print view. One renderer builds the sheet for
+     Print A / Print B / Answer Key A / Answer Key B. Print rules:
+     Name/Date line at the top, Pham Learning logo at the BOTTOM of
+     every printed page (a fixed print footer repeats per page). --- */
+  .ws-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .ws-actions button { margin-top:10px; }
+  .ws-actions button.key-btn { background:#1d4e89; color:#fff; }
+  #ws-live-panel { margin-top:12px; border-top:2px dashed #b8c6d8; padding-top:10px; }
+  .print-bar { display:flex; gap:10px; align-items:center; margin-bottom:12px; }
+  .print-bar button { width:auto; margin-top:0; }
+  #view-print .sheet { background:#fff; border-radius:14px; padding:22px 26px;
+          box-shadow:0 2px 8px rgba(35,48,68,.12); max-width:840px;
+          margin:0 auto; color:#233044; }
+  .sheet .namedate { display:flex; gap:26px; font-size:17px; margin-bottom:10px; }
+  .sheet .namedate .line { border-bottom:2px solid #233044; flex:1; min-height:22px; }
+  .sheet h2 { font-size:23px; margin:0 0 2px; }
+  .sheet .sub { color:#5a6b82; margin:0 0 8px; font-size:15px; }
+  .sheet .ws-item { border-top:2px dashed #c9d6e8; padding:13px 0; }
+  .sheet .ws-item:first-of-type { border-top:none; }
+  .sheet .num { display:inline-block; background:#ffb703; color:#233044;
+          font-weight:bold; border-radius:50%; width:28px; height:28px;
+          line-height:28px; text-align:center; margin-right:8px; }
+  .sheet .prompt { font-size:19px; line-height:1.4; }
+  .sheet .pic { margin:10px 0; text-align:center; }
+  .sheet .pic svg { width:170px; height:170px; max-width:70%; }
+  .sheet .opts { margin-top:8px; font-size:18px; }
+  .sheet .opts div { margin:5px 0; }
+  .sheet .writeline { border-bottom:2px solid #233044; height:34px; margin-top:8px; }
+  .sheet .matchbank { background:#eef4fb; border-radius:10px; padding:8px 12px;
+          font-size:17px; margin-top:8px; }
+  .sheet .matchrow { display:flex; gap:12px; align-items:flex-end;
+          margin-top:9px; font-size:18px; }
+  .sheet .matchrow .mline { border-bottom:2px solid #233044; flex:1; min-height:22px; }
+  .sheet .drawspace { height:110px; border:2px dashed #9db2cc;
+          border-radius:10px; margin-top:10px; }
+  .sheet .key { margin-top:7px; font-size:16px; color:#1d4e89; font-weight:bold; }
+  .sheet .sheet-foot { text-align:center; margin-top:20px; }
+  .sheet .sheet-foot img { height:42px; }
+  @media print {
+    header, .print-bar { display:none !important; }
+    body { height:auto; overflow:visible; background:#fff; display:block; }
+    main { padding:0; display:block; }
+    main > section { display:none !important; }
+    main > section#view-print { display:block !important; overflow:visible; }
+    #view-print .sheet { box-shadow:none; border-radius:0; max-width:none;
+          margin:0; padding:6px 10px 70px; }
+    .sheet .ws-item { break-inside:avoid; }
+    .sheet .sheet-foot { position:fixed; bottom:0; left:0; right:0;
+          margin:0; padding:6px 0 2px; background:#fff; }
+  }
   /* --- marker board layer over the screen --- */
   .board-layer { position:absolute; inset:0; z-index:5; }
   .board-layer svg { width:100%; height:100%; display:block; touch-action:none;
@@ -346,6 +427,20 @@
       <div class="err" id="setup-err"></div>
       <button id="btn-create">Start class</button>
     </div>
+    <!-- Worksheets for the picked lesson (Grade 1 only for now):
+         filled in by refreshSetupWs() — stays hidden for lessons
+         that have no worksheets. -->
+    <div class="card hidden" id="ws-card">
+      <h2>📄 Worksheets for this lesson</h2>
+      <p class="meta">Two worksheets go with this lesson — print them for class, or send students to the online version from the student page.</p>
+      <div class="ws-actions">
+        <button class="ws-act" data-scope="setup" data-kind="A" data-key="0">🖨️ Print Worksheet A</button>
+        <button class="ws-act" data-scope="setup" data-kind="B" data-key="0">🖨️ Print Worksheet B</button>
+        <button class="ws-act key-btn" data-scope="setup" data-kind="A" data-key="1">🔑 Answer Key A</button>
+        <button class="ws-act key-btn" data-scope="setup" data-kind="B" data-key="1">🔑 Answer Key B</button>
+      </div>
+      <button id="ws-preview" class="secondary">👀 Preview online version</button>
+    </div>
   </section>
 
   <!-- LIVE -->
@@ -357,6 +452,7 @@
       <p>Status: <span class="phase" id="live-phase"></span></p>
       <p>Slide: <span class="phase" id="live-slidepos">—</span></p>
       <button id="btn-sound" class="sound-btn" title="Celebration sounds are on — tap to turn them off" aria-label="Toggle celebration sounds">🔊</button>
+      <button id="btn-live-ws" class="sound-btn hidden" title="Worksheets for this lesson" aria-label="Worksheets for this lesson">📄</button>
       <button id="btn-end" class="danger">End class</button>
     </div>
 
@@ -418,6 +514,19 @@
         </div>
         <div class="err" id="switch-err"></div>
       </details>
+      <!-- Worksheets for the live lesson — the natural moment is
+           right after the last question, as follow-up practice.
+           Same buttons/renderer as the setup card. -->
+      <div class="hidden" id="ws-live-panel">
+        <h2>📄 Worksheets for this lesson</h2>
+        <p class="meta">Follow-up practice for this lesson — print a worksheet or its answer key.</p>
+        <div class="ws-actions">
+          <button class="ws-act" data-scope="live" data-kind="A" data-key="0">🖨️ Print Worksheet A</button>
+          <button class="ws-act" data-scope="live" data-kind="B" data-key="0">🖨️ Print Worksheet B</button>
+          <button class="ws-act key-btn" data-scope="live" data-kind="A" data-key="1">🔑 Answer Key A</button>
+          <button class="ws-act key-btn" data-scope="live" data-kind="B" data-key="1">🔑 Answer Key B</button>
+        </div>
+      </div>
     </div>
 
     <div class="card sayask hidden" id="sayask-card">
@@ -441,6 +550,18 @@
       <div id="summary"><p class="meta">No students joined.</p></div>
       <button id="btn-new-class">Start a new class</button>
     </div>
+  </section>
+
+  <!-- PRINT VIEW (worksheets): one shared sheet renderer; in print
+       only this section shows, with the Pham logo footer fixed at
+       the bottom of every page. -->
+  <section id="view-print" class="hidden scrollable">
+    <div class="print-bar">
+      <button id="btn-print-now">🖨️ Print</button>
+      <button id="btn-print-back" class="secondary">◀ Back</button>
+      <span class="meta" id="print-title"></span>
+    </div>
+    <div class="sheet" id="print-sheet"></div>
   </section>
 
 </main>
@@ -475,7 +596,7 @@ function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function show(id) {
-  ["view-login", "view-setup", "view-live", "view-summary"].forEach(v => $(v).classList.toggle("hidden", v !== id));
+  ["view-login", "view-setup", "view-live", "view-summary", "view-print"].forEach(v => $(v).classList.toggle("hidden", v !== id));
   window.scrollTo(0, 0);
 }
 
@@ -509,10 +630,105 @@ function refreshLessons() {
     l.subject === subj && l.grade === gr && l.topic === tp);
   $("lesson-pick").innerHTML = ls.map(l =>
     `<option value="${esc(l.id)}">${esc(l.title)}</option>`).join("");
+  /* The cascade just changed which lesson is picked without firing
+     a change event on #lesson-pick — keep the Worksheets card in
+     sync with whatever lesson is now selected. */
+  refreshSetupWs();
 }
 $("subject-pick").addEventListener("change", refreshGrades);
 $("grade-pick").addEventListener("change", refreshTopics);
 $("topic-pick").addEventListener("change", refreshLessons);
+$("lesson-pick").addEventListener("change", refreshSetupWs);
+
+/* ---------- Grade 1 worksheets (Dec 22, 2026) ----------
+   The teacher payload (with the answer key) comes from
+   GET /api/worksheets/<lesson_id> on this PIN session. Lessons
+   without worksheets (everything except Grade 1, for now) simply
+   keep the card/panel hidden. One renderer builds the print sheet
+   for all four actions: Print A / Print B / Answer Key A / B. */
+let setupWsEntry = null;   // worksheet entry for the setup pick
+let liveWsEntry = null;    // worksheet entry for the live lesson
+let liveWsLesson = "";     // lesson id liveWsEntry belongs to
+let printReturnView = "view-setup";
+
+async function fetchWorksheets(lessonId) {
+  if (!lessonId) return null;
+  try {
+    const d = await api("/api/worksheets/" + encodeURIComponent(lessonId));
+    return d.worksheets || null;
+  } catch (e) { return null; }
+}
+
+async function refreshSetupWs() {
+  const lid = $("lesson-pick").value;
+  setupWsEntry = await fetchWorksheets(lid);
+  $("ws-card").classList.toggle("hidden", !setupWsEntry);
+}
+$("ws-preview").addEventListener("click", () => {
+  const lid = $("lesson-pick").value;
+  if (lid) window.open("/?ws=" + encodeURIComponent(lid), "_blank");
+});
+
+/* Live view: the 📄 button appears only when the live lesson has
+   worksheets; pollBoard keeps it in sync across lesson switches. */
+async function refreshLiveWs(lessonId) {
+  if (lessonId === liveWsLesson) return;
+  liveWsLesson = lessonId || "";
+  liveWsEntry = lessonId ? await fetchWorksheets(lessonId) : null;
+  $("btn-live-ws").classList.toggle("hidden", !liveWsEntry);
+  if (!liveWsEntry) $("ws-live-panel").classList.add("hidden");
+}
+$("btn-live-ws").addEventListener("click", () => {
+  if (liveWsEntry) $("ws-live-panel").classList.toggle("hidden");
+});
+
+function wsItemPrintHTML(it, i, withKey) {
+  let h = `<div class="ws-item"><span class="num">${i + 1}</span>` +
+    `<span class="prompt">${it.challenge ? "⭐ " : ""}${esc(it.prompt)}</span>`;
+  if (it.svg) h += `<div class="pic">${it.svg}</div>`;
+  if (it.type === "multiple-choice") {
+    h += `<div class="opts">` + it.options.map(o =>
+      `<div>☐ ${esc(o)}</div>`).join("") + `</div>`;
+  } else if (it.type === "match") {
+    const rights = it.pairs.map(p => p[1]);
+    const shuffled = rights.slice().sort(() => 0.5 - Math.random());
+    h += `<div class="matchbank">Word bank: ${shuffled.map(esc).join(" · ")}</div>`;
+    h += it.pairs.map(p =>
+      `<div class="matchrow"><span>${esc(p[0])}</span><span class="mline"></span></div>`).join("");
+  } else if (it.type === "draw-or-circle") {
+    h += `<div class="drawspace"></div>`;
+  } else { /* write-in / count-and-write: a long writing line */
+    h += `<div class="writeline"></div>`;
+  }
+  if (withKey) h += `<div class="key">✔ Answer: ${esc(it.answer || "")}</div>`;
+  return h + `</div>`;
+}
+
+function openPrintSheet(entry, kind, withKey) {
+  const ws = entry.worksheets.find(w => w.kind === kind);
+  if (!ws) return;
+  let h = `<div class="namedate"><span>Name:</span><span class="line"></span>` +
+          `<span>Date:</span><span class="line"></span></div>`;
+  h += `<h2>${esc(entry.title)} — Worksheet ${ws.kind} · ${esc(ws.name)}` +
+       `${withKey ? " · ANSWER KEY" : ""}</h2>` +
+       `<p class="sub">${esc(ws.subtitle || "")}</p>`;
+  ws.items.forEach((it, i) => { h += wsItemPrintHTML(it, i, withKey); });
+  h += `<div class="sheet-foot"><img src="/worksheets/pham-logo.png" ` +
+       `alt="Pham Learning logo"><div>Pham Learning</div></div>`;
+  $("print-sheet").innerHTML = h;
+  $("print-title").textContent = entry.title + " — Worksheet " + ws.kind +
+    (withKey ? " (Answer Key)" : "");
+  printReturnView = $("view-live").classList.contains("hidden")
+    ? "view-setup" : "view-live";
+  show("view-print");
+}
+document.querySelectorAll(".ws-act").forEach(b =>
+  b.addEventListener("click", () => {
+    const entry = b.dataset.scope === "live" ? liveWsEntry : setupWsEntry;
+    if (entry) openPrintSheet(entry, b.dataset.kind, b.dataset.key === "1");
+  }));
+$("btn-print-now").addEventListener("click", () => window.print());
+$("btn-print-back").addEventListener("click", () => show(printReturnView));
 
 async function loadSetup(prefillZoom) {
   const data = await api("/api/lessons");
@@ -520,6 +736,7 @@ async function loadSetup(prefillZoom) {
   fillSelect($("subject-pick"),
     [...new Set(SETUP_LESSONS.map(l => l.subject))]);
   refreshGrades();
+  refreshSetupWs();
   if (prefillZoom !== undefined) $("zoom").value = prefillZoom;
   show("view-setup");
 }
@@ -680,32 +897,57 @@ function stageHTML(b) {
   }
   if (sv.kind === "opener") {
     const it = sv.opener_item;
-    return `<p class="panel-label">First — what do you think? Guesses are never marked.</p>
-      <p class="big-q">${esc(it.q)}</p>
-      ${sv.graphic ? `<div class="slide-graphic">${sv.graphic}</div>` : ""}
-      <div class="static-opts" style="grid-template-columns:1fr">${it.choices.map(c =>
+    const opts = `<div class="static-opts" style="grid-template-columns:1fr">${it.choices.map(c =>
         `<div class="static-opt">${esc(c)}</div>`).join("")}</div>`;
+    if (!sv.graphic) {
+      return `<p class="panel-label">First — what do you think? Guesses are never marked.</p>
+      <p class="big-q">${esc(it.q)}</p>
+      ${opts}`;
+    }
+    return `<p class="panel-label">First — what do you think? Guesses are never marked.</p>
+      <div class="slide-row"><div class="slide-textcol">
+      <p class="big-q">${esc(it.q)}</p>
+      ${opts}</div>
+      <div class="slide-graphic">${sv.graphic}</div></div>`;
   }
   if (sv.kind === "connect") {
-    return `${sv.graphic ? `<div class="slide-graphic">${sv.graphic}</div>` : ""}
-      <div class="connect">You made your guesses — now here's what really happens…</div>`;
+    if (!sv.graphic) {
+      return `<div class="connect">You made your guesses — now here's what really happens…</div>`;
+    }
+    return `<div class="slide-row"><div class="slide-textcol">
+      <div class="connect">You made your guesses — now here's what really happens…</div></div>
+      <div class="slide-graphic">${sv.graphic}</div></div>`;
   }
   if (sv.kind === "passage") {
-    return `<p class="panel-label">Read the passage</p>
-      ${sv.passage_graphic ? `<div class="passage-scene">${sv.passage_graphic}</div>` : ""}
+    if (!sv.passage_graphic) {
+      return `<p class="panel-label">Read the passage</p>
       <div class="passage">${esc(sv.passage)}</div>`;
+    }
+    return `<p class="panel-label">Read the passage</p>
+      <div class="slide-row"><div class="slide-textcol top">
+      <div class="passage">${esc(sv.passage)}</div></div>
+      <div class="passage-scene">${sv.passage_graphic}</div></div>`;
   }
   if (sv.kind === "teach") {
-    return `<p class="panel-text">${esc(sv.teach_item)}</p>
-      ${sv.graphic ? `<div class="slide-graphic">${sv.graphic}</div>` : ""}`;
+    if (!sv.graphic) {
+      return `<p class="panel-text">${esc(sv.teach_item)}</p>`;
+    }
+    return `<div class="slide-row"><div class="slide-textcol">
+      <p class="panel-text">${esc(sv.teach_item)}</p></div>
+      <div class="slide-graphic">${sv.graphic}</div></div>`;
   }
   if (sv.kind === "graphic") {
-    return `<div class="graphic">${sv.graphic}</div>`;
+    return `<div class="graphic fill">${sv.graphic}</div>`;
   }
   if (sv.kind === "example") {
-    return `<p class="panel-label">Example</p>
-      ${sv.graphic ? `<div class="slide-graphic">${sv.graphic}</div>` : ""}
+    if (!sv.graphic) {
+      return `<p class="panel-label">Example</p>
       <div class="example">${esc(sv.example)}</div>`;
+    }
+    return `<div class="slide-row"><div class="slide-textcol">
+      <p class="panel-label">Example</p>
+      <div class="example">${esc(sv.example)}</div></div>
+      <div class="slide-graphic">${sv.graphic}</div></div>`;
   }
   if (sv.kind === "video") {
     const v = sv.video || {};
@@ -732,29 +974,43 @@ function questionStageHTML(sv) {
       ${sv.passage_ref.graphic ? `<div class="story-scene">${sv.passage_ref.graphic}</div>` : ""}
       <p class="passage story-text">${esc(sv.passage_ref.passage)}</p></div>`;
   }
-  html += `<p class="big-q">${esc(q.q)}</p>`;
   const kind = q.kind || "mc";
   if (kind === "mc") {
-    if (q.graphic) html += `<div class="q-graphic">${q.graphic}</div>`;
-    html += `<div class="static-opts">${q.options.map(o =>
+    const opts = `<div class="static-opts">${q.options.map(o =>
       `<div class="static-opt">${esc(o)}</div>`).join("")}</div>`;
+    if (q.graphic) {
+      html += `<div class="slide-row"><div class="slide-textcol">
+        <p class="big-q">${esc(q.q)}</p>${opts}</div>
+        <div class="q-graphic">${q.graphic}</div></div>`;
+    } else {
+      html += `<p class="big-q">${esc(q.q)}</p>${opts}`;
+    }
   } else if (kind === "type") {
-    if (q.graphic) html += `<div class="q-graphic">${q.graphic}</div>`;
-    if (q.prompt) html += `<p class="big-q" style="text-align:center; letter-spacing:8px">${esc(q.prompt)}</p>`;
-    html += `<p class="static-note">Students type the word on their screens.</p>`;
+    const prompt = q.prompt ? `<p class="big-q" style="text-align:center; letter-spacing:8px">${esc(q.prompt)}</p>` : "";
+    const note = `<p class="static-note">Students type the word on their screens.</p>`;
+    if (q.graphic) {
+      html += `<div class="slide-row"><div class="slide-textcol">
+        <p class="big-q">${esc(q.q)}</p>${prompt}${note}</div>
+        <div class="q-graphic">${q.graphic}</div></div>`;
+    } else {
+      html += `<p class="big-q">${esc(q.q)}</p>${prompt}${note}`;
+    }
   } else if (kind === "drag" && q.mode === "letters") {
+    html += `<p class="big-q">${esc(q.q)}</p>`;
     html += `<div class="static-slots">${q.tiles.map(() =>
       `<div class="static-slot"></div>`).join("")}</div>
       <div class="static-tray">${q.tiles.map(t =>
         `<div class="static-tile">${esc(t)}</div>`).join("")}</div>
       <p class="static-note">Students drag the letters into the boxes on their screens.</p>`;
   } else if (kind === "drag") {
+    html += `<p class="big-q">${esc(q.q)}</p>`;
     html += `<div class="static-targets">${q.targets.map(t =>
       `<div class="static-target">${t.graphic}</div>`).join("")}</div>
       <div class="static-tray">${q.tiles.map(t =>
         `<div class="static-tile">${esc(t)}</div>`).join("")}</div>
       <p class="static-note">Students drag each word onto its picture.</p>`;
   } else if (kind === "match") {
+    html += `<p class="big-q">${esc(q.q)}</p>`;
     html += `<div class="static-match">
       <div class="col">${q.left.map(it =>
         `<div class="static-card">${it.graphic ? it.graphic : esc(it.text)}</div>`).join("")}</div>
@@ -1157,6 +1413,7 @@ async function pollBoard() {
   if (b.ended) { showSummary(b); return; }
   phase = b.phase; currentQ = b.current_q; totalQ = b.total_questions;
   liveLessonId = b.lesson_id || liveLessonId;
+  refreshLiveWs(liveLessonId);
   syncSwitcher();
   $("live-lesson").textContent = b.lesson_title;
   /* Gentle pulse when the teacher moves to a new slide (motion only —
