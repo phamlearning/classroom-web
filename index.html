@@ -85,14 +85,20 @@
   .big-q { font-size:clamp(22px, 4.4dvh, 33px); font-weight:bold; line-height:1.3;
           margin:8px 0; flex:0 0 auto; }
   .q-graphic { text-align:center; flex:0 1 auto; min-height:0; }
-  .q-graphic svg { max-height:23dvh; max-width:100%; height:auto; }
+  .q-graphic svg { height:clamp(150px, 34dvh, 400px); width:auto;
+          max-width:94%; }
   /* slide graphics on opener / connect / teach / example slides
      (Dec 7 pass 2: a picture on every slide). The svg gets a
      definite clamped height: with height:auto a flex column could
-     crush it to 0 when the panel is tight. */
+     crush it to 0 when the panel is tight.
+     BIG PICTURES (Dec 22, 2026 — Kevin: "every picture or diagram
+     make it occupy quarter of the given space, show it big"): the
+     main slide graphics now take roughly half the panel height
+     (and up to ~94% of its width), i.e. about a quarter of the
+     slide's area or more, centred, aspect ratio preserved. */
   .slide-graphic { text-align:center; flex:0 1 auto; min-height:0; }
-  .slide-graphic svg { height:clamp(88px, 21dvh, 210px); width:auto;
-          max-width:100%; }
+  .slide-graphic svg { height:clamp(200px, 46dvh, 540px); width:auto;
+          max-width:96%; }
   /* "Watch together" video slide (Dec 22, 2026): one curated YouTube
      video per Grade 1 lesson, embedded via the privacy-enhanced
      youtube-nocookie player. The Buzzy-TV graphic rides small above
@@ -113,15 +119,37 @@
   .opener-row { display:flex; gap:14px; align-items:center; }
   .opener-side { flex:1 1 auto; min-width:0; display:flex;
           flex-direction:column; gap:10px; }
-  .opener-graphic svg { height:clamp(100px, 26dvh, 200px); width:auto;
-          max-width:36vw; }
+  .opener-graphic svg { height:clamp(170px, 40dvh, 440px); width:auto;
+          max-width:46vw; }
   @media (max-width:699px) {
+    /* compact class header on phones: the lesson keeps the space */
+    #view-class { gap:6px; }
+    #view-class .meta { margin:0; }
+    #class-title { font-size:16px; margin:0; }
+    .sound-btn { min-height:34px; margin:0; padding:4px 10px;
+          font-size:16px; }
+    .story-scene { flex-basis:150px; width:150px; }
+    .story-scene svg { width:150px; max-width:150px; }
     .opener-row { flex-direction:column; align-items:stretch; }
-    .opener-graphic svg { height:clamp(48px, 10dvh, 96px);
-          max-width:100%; }
+    .opener-graphic svg { height:clamp(105px, 16dvh, 220px);
+          max-width:96%; }
+    .opener-opts { gap:8px; margin-top:6px; }
+    .opener-opts button { min-height:48px; }
+    .bubble { padding:6px 12px; font-size:15px; }
     .panel .big-q { font-size:21px; line-height:1.3; }
     .panel-inner { gap:6px; }
     .opener-side { gap:6px; }
+  }
+  /* shorter viewports (phones): trim the question picture and the
+     story panel enough that the answer buttons keep a big, tappable
+     height — the pictures still render far bigger than the old
+     design (old phone caps: question pictures 23dvh max-height with
+     small icons stuck at their viewBox size, opener pictures 96px) */
+  @media (max-height:860px) {
+    .q-graphic svg { height:clamp(130px, 21dvh, 260px); }
+    .type-clue svg { height:clamp(130px, 21dvh, 260px); }
+    .story-ref { max-height:15dvh; }
+    .big-q { font-size:clamp(20px, 3.8dvh, 30px); margin:5px 0; }
   }
   .opts { display:grid; grid-template-columns:1fr 1fr; gap:10px;
           flex:1 1 auto; min-height:0; margin-top:8px; }
@@ -138,7 +166,8 @@
   .saved-note { font-size:14px; color:#5a6b82; margin:6px 0 0; }
   /* passage scene picture, shown big with the passage text */
   .passage-scene { text-align:center; flex:0 1 auto; min-height:0; }
-  .passage-scene svg { max-height:30dvh; max-width:100%; height:auto; }
+  .passage-scene svg { height:clamp(190px, 44dvh, 520px); width:auto;
+          max-width:96%; }
   /* teacher-released slides */
   .panel { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; }
   .panel-inner { flex:1 1 auto; min-height:0; display:flex; flex-direction:column;
@@ -152,7 +181,8 @@
           font-size:clamp(17px, 3.2dvh, 23px); line-height:1.5; }
   .graphic { background:#fff; border:2px dashed #ffb703; border-radius:12px;
           padding:8px; text-align:center; }
-  .graphic svg { max-height:34dvh; max-width:100%; height:auto; }
+  .graphic svg { height:clamp(200px, 48dvh, 560px); width:auto;
+          max-width:96%; }
   .connect { background:#fdf0e2; border-left:6px solid #e67e22; border-radius:8px;
           padding:12px 14px; font-size:clamp(18px, 3.4dvh, 25px); line-height:1.45; }
   /* opener */
@@ -190,8 +220,8 @@
   .story-ref { display:flex; gap:10px; align-items:stretch; flex:0 0 auto;
           background:#fff8e1; border:2px dashed #ffb703; border-radius:12px;
           padding:8px; margin-top:8px; max-height:21dvh; }
-  .story-scene { flex:0 0 150px; width:150px; display:flex; align-items:center; }
-  .story-scene svg { width:150px; height:auto; max-height:16dvh; max-width:150px; display:block; }
+  .story-scene { flex:0 0 190px; width:190px; display:flex; align-items:center; }
+  .story-scene svg { width:190px; height:auto; max-height:19dvh; max-width:190px; display:block; }
   .story-text { flex:1 1 auto; min-width:0; margin:0; border-left:none;
           background:transparent; padding:2px 4px; overflow-y:auto;
           font-size:clamp(14px, 2.6dvh, 18px); line-height:1.45; }
@@ -237,7 +267,8 @@
      (pointer events + touch-action:none), with tap-to-select then
      tap-to-place as a fallback for children who cannot drag yet. --- */
   .type-clue { text-align:center; flex:0 1 auto; min-height:0; }
-  .type-clue svg { max-height:22dvh; max-width:100%; height:auto; }
+  .type-clue svg { height:clamp(150px, 34dvh, 400px); width:auto;
+          max-width:94%; }
   .type-prompt { font-size:clamp(30px, 6dvh, 44px); font-weight:bold;
           letter-spacing:10px; text-align:center; margin:6px 0; }
   .type-box { display:flex; gap:10px; flex:0 0 auto; margin-top:8px; }
@@ -274,7 +305,7 @@
           border-radius:14px; padding:8px; text-align:center; background:#fff;
           min-height:130px; display:flex; flex-direction:column; align-items:center;
           justify-content:center; gap:6px; cursor:pointer; }
-  .drag-target svg { max-width:100%; height:auto; max-height:13dvh; }
+  .drag-target svg { max-width:100%; height:auto; max-height:18dvh; }
   .drag-target.drop-here { border-color:#ffb703; background:#fff3cd; }
   .drag-target.filled { border-style:solid; border-color:#2e7d32; background:#dff5df; }
   .drag-target .docked { font-size:24px; font-weight:bold; background:#ffb703;
@@ -285,7 +316,7 @@
           border-radius:12px; font-size:clamp(18px, 3.4dvh, 25px); font-weight:bold;
           display:flex; align-items:center; justify-content:center; padding:8px;
           text-align:center; cursor:pointer; }
-  .match-card svg { max-height:11dvh; max-width:100%; height:auto; }
+  .match-card svg { max-height:15dvh; max-width:100%; height:auto; }
   .match-card.picked { background:#fff3cd; border-color:#ffb703; }
   .match-card.paired { background:#dff5df; border-color:#2e7d32; }
   .match-num { display:inline-flex; align-items:center; justify-content:center;

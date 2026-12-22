@@ -79,15 +79,27 @@
           font-size:clamp(17px, 3.2dvh, 23px); line-height:1.45; }
   .screen-stage .graphic { background:#fff; border:2px dashed #ffb703;
           border-radius:12px; padding:8px; text-align:center; }
-  .screen-stage .graphic svg { max-height:30dvh; max-width:100%; height:auto; }
+  /* BIG PICTURES (Dec 22, 2026 — Kevin: "every picture or diagram
+     make it occupy quarter of the given space, show it big"): the
+     main slide graphics get a definite clamped height of roughly
+     half the stage (up to ~96% of its width), centred, aspect
+     ratio preserved — about a quarter of the slide's area or
+     more. (Definite height, not just a max-height cap: the lesson
+     SVGs are viewBox-only, so a cap alone leaves small icons at
+     their viewBox size.) */
+  .screen-stage .graphic svg { height:clamp(150px, 34dvh, 430px);
+          width:auto; max-width:96%; }
   .screen-stage .passage-scene { text-align:center; }
-  .screen-stage .passage-scene svg { max-height:26dvh; max-width:100%; height:auto; }
+  .screen-stage .passage-scene svg { height:clamp(140px, 32dvh, 410px);
+          width:auto; max-width:96%; }
   .screen-stage .q-graphic { text-align:center; }
-  .screen-stage .q-graphic svg { max-height:20dvh; max-width:100%; height:auto; }
+  .screen-stage .q-graphic svg { height:clamp(120px, 27dvh, 350px);
+          width:auto; max-width:94%; }
   /* slide graphics on opener / connect / teach / example slides
      (Dec 7 pass 2: a picture on every slide) */
   .screen-stage .slide-graphic { text-align:center; }
-  .screen-stage .slide-graphic svg { max-height:22dvh; max-width:100%; height:auto; }
+  .screen-stage .slide-graphic svg { height:clamp(140px, 32dvh, 410px);
+          width:auto; max-width:96%; }
   /* "Watch together" video slide (Dec 22, 2026): the same curated
      YouTube embed the students see, sized to fit the one-screen
      stage — the Buzzy-TV graphic rides small above the frame. */
@@ -103,8 +115,8 @@
   .screen-stage .story-ref { display:flex; gap:10px; align-items:stretch;
           background:#fff8e1; border:2px dashed #ffb703; border-radius:12px;
           padding:8px; max-height:19dvh; }
-  .screen-stage .story-scene { flex:0 0 120px; width:120px; display:flex; align-items:center; }
-  .screen-stage .story-scene svg { width:120px; height:auto; max-height:15dvh; display:block; }
+  .screen-stage .story-scene { flex:0 0 150px; width:150px; display:flex; align-items:center; }
+  .screen-stage .story-scene svg { width:150px; height:auto; max-height:18dvh; display:block; }
   .screen-stage .story-text { flex:1 1 auto; min-width:0; margin:0; overflow-y:auto;
           background:transparent; padding:2px 4px; border-left:none;
           font-size:clamp(13px, 2.4dvh, 17px); line-height:1.45; }
@@ -126,12 +138,14 @@
   .static-targets { display:flex; gap:12px; justify-content:center; }
   .static-target { flex:1 1 0; max-width:220px; border:3px dashed #1d4e89;
           border-radius:14px; padding:8px; text-align:center; background:#fff; }
-  .static-target svg { max-width:100%; height:auto; max-height:12dvh; }
+  .static-target svg { max-width:100%; height:clamp(80px, 16dvh, 210px);
+          width:auto; }
   .static-match { display:flex; gap:12px; }
   .static-match .col { flex:1 1 0; display:flex; flex-direction:column; gap:8px; }
   .static-card { background:#eef4fb; border:3px solid #1d4e89; border-radius:12px;
           font-weight:bold; font-size:17px; padding:8px; text-align:center; }
-  .static-card svg { max-height:10dvh; max-width:100%; height:auto; }
+  .static-card svg { height:clamp(60px, 10dvh, 140px); width:auto;
+          max-width:100%; }
   /* --- marker board layer over the screen --- */
   .board-layer { position:absolute; inset:0; z-index:5; }
   .board-layer svg { width:100%; height:100%; display:block; touch-action:none;
@@ -218,22 +232,35 @@
          margin-left:auto; margin-right:auto; }
   #summary { flex:1 1 auto; min-height:0; overflow-y:auto; }
   #view-summary button { flex:0 0 auto; }
-  /* short laptop viewports: trim the in-stage picture caps so even
-     the tallest slides (story panel + picture + options) fit the
-     stage — this only shrinks the teacher's mirror, students keep
-     their own full-size rendering */
+  /* short laptop viewports: trim the in-stage picture sizes a
+     little (and tighten text spacing) so even the tallest slides
+     (story panel + picture + options) fit the stage — the pictures
+     stay BIG (Dec 22 quarter-space rule); this only trims the
+     teacher's mirror, students keep their own full-size rendering */
   @media (max-height:820px) {
     #screen-card .screen-stage { padding:10px 14px; gap:8px; }
-    #screen-card .screen-stage .q-graphic svg { max-height:9dvh; }
-    #screen-card .screen-stage .slide-graphic svg { max-height:13dvh; }
-    #screen-card .screen-stage .passage-scene svg { max-height:20dvh; }
-    #screen-card .screen-stage .graphic svg { max-height:24dvh; }
+    #screen-card .screen-stage .q-graphic svg { height:clamp(95px, 20dvh, 270px); }
+    #screen-card .screen-stage .slide-graphic svg { height:clamp(115px, 24dvh, 330px); }
+    #screen-card .screen-stage .passage-scene svg { height:clamp(120px, 27dvh, 340px); }
+    #screen-card .screen-stage .graphic svg { height:clamp(130px, 29dvh, 380px); }
     #screen-card .screen-stage .story-ref { max-height:11dvh; }
     #screen-card .screen-stage .big-q { font-size:clamp(19px, 3.3dvh, 26px); }
     #screen-card .screen-stage .static-opt { padding:8px 12px; }
-    #screen-card .screen-stage .static-target svg { max-height:10dvh; }
+    #screen-card .screen-stage .static-target svg { height:clamp(64px, 13dvh, 170px); }
     #screen-card .screen-stage .static-card { padding:5px 8px; }
-    #screen-card .screen-stage .static-card svg { max-height:4.5dvh; }
+    #screen-card .screen-stage .static-card svg { height:clamp(38px, 6dvh, 100px); }
+    /* give the stage the height the bigger pictures need: slim the
+       console chrome around it (smaller headings/buttons, the
+       how-to line under the screen title is hidden) */
+    #screen-card h2 { font-size:16px; margin-bottom:0; }
+    #screen-card > .meta { display:none; }
+    #screen-card .btn-row button, #btn-show-lesson { min-height:46px;
+         padding:10px 14px; }
+    #screen-card .board-tools { margin-top:6px; }
+    #screen-card .celeb-row { margin-top:6px; }
+    #screen-card .celeb-row button { min-height:42px; }
+    .switcher { margin-top:6px; padding-top:6px; }
+    #view-live .info-card { padding:6px 14px; }
     #screen-card .screen-stage .static-match { gap:8px; }
     #screen-card .screen-stage .static-match .col { gap:6px; }
   }
