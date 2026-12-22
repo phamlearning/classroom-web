@@ -93,6 +93,21 @@
   .slide-graphic { text-align:center; flex:0 1 auto; min-height:0; }
   .slide-graphic svg { height:clamp(88px, 21dvh, 210px); width:auto;
           max-width:100%; }
+  /* "Watch together" video slide (Dec 22, 2026): one curated YouTube
+     video per Grade 1 lesson, embedded via the privacy-enhanced
+     youtube-nocookie player. The Buzzy-TV graphic rides small above
+     the frame; the frame keeps 16:9 and its width is derived from a
+     height cap so the one-screen layout always fits. */
+  .video-graphic svg { height:clamp(52px, 11dvh, 104px); width:auto;
+          max-width:100%; }
+  .video-wrap { flex:0 1 auto; min-height:0; display:flex;
+          justify-content:center; }
+  .video-frame { width:min(100%, 96dvh); aspect-ratio:16/9;
+          border:3px solid #233044; border-radius:12px; background:#000; }
+  .video-title { margin:0; text-align:center; font-weight:bold;
+          font-size:clamp(15px, 2.6dvh, 20px); color:#233044; }
+  .video-meta { margin:0; text-align:center; color:#5a6b82;
+          font-size:clamp(13px, 2.2dvh, 16px); }
   /* opener layout: question on top, then a row — scene picture on
      the left, the choice buttons on the right */
   .opener-row { display:flex; gap:14px; align-items:center; }
@@ -508,6 +523,23 @@ function slidePanelHTML(s) {
       <p class="panel-label">Example</p>
       ${s.graphic ? `<div class="slide-graphic">${s.graphic}</div>` : ""}
       <div class="example">${esc(s.example)}</div></div></div>`;
+  }
+  if (s.slide_kind === "video") {
+    /* Watch together: the lesson's curated YouTube video. The embed
+       id comes from the server's slide view (Grade 1 lessons only);
+       rel=0 keeps the end screen on the same channel's videos. */
+    const v = s.video || {};
+    return `<div class="panel"><div class="panel-inner">
+      <p class="panel-label">Watch together</p>
+      ${s.graphic ? `<div class="slide-graphic video-graphic">${s.graphic}</div>` : ""}
+      <div class="video-wrap"><iframe class="video-frame"
+        src="https://www.youtube-nocookie.com/embed/${esc(v.youtube_id || "")}?rel=0"
+        title="${esc(v.title || "Lesson video")}" loading="lazy"
+        allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      ${v.title ? `<p class="video-title">${esc(v.title)}</p>` : ""}
+      ${v.channel ? `<p class="video-meta">${esc(v.channel)}${v.duration ? ` · ${esc(v.duration)}` : ""}</p>` : ""}
+    </div></div>`;
   }
   /* teach slide: one idea at a time, with its own picture */
   return `<div class="panel"><div class="panel-inner">

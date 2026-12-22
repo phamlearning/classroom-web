@@ -157,6 +157,40 @@ def split_sentences(text):
     return [p.strip() for p in parts if p.strip()]
 
 
+# Decorative header graphic for the "Watch together" video slide
+# (Dec 22, 2026 — Grade 1 YouTube videos): Buzzy beside a TV with a
+# play button, in the same SVG house style as the lesson graphics.
+# The slide's real content is the embedded video; this graphic keeps
+# the every-slide-has-a-graphic channel model intact.
+VIDEO_SLIDE_GRAPHIC = (
+    '<svg viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg" '
+    'role="img" aria-label="Buzzy the Bee with a video screen">'
+    '<line x1="85" y1="26" x2="66" y2="8" stroke="#233044" '
+    'stroke-width="3" stroke-linecap="round"/>'
+    '<line x1="135" y1="26" x2="154" y2="8" stroke="#233044" '
+    'stroke-width="3" stroke-linecap="round"/>'
+    '<circle cx="64" cy="7" r="4" fill="#f39c12" stroke="#233044" '
+    'stroke-width="2"/>'
+    '<circle cx="156" cy="7" r="4" fill="#f39c12" stroke="#233044" '
+    'stroke-width="2"/>'
+    '<rect x="42" y="24" width="136" height="88" rx="10" '
+    'fill="#2d9cdb" stroke="#233044" stroke-width="3"/>'
+    '<rect x="54" y="36" width="112" height="64" rx="6" fill="#fff6e9"/>'
+    '<path d="M98 50 L98 86 L130 68 Z" fill="#e74c3c" stroke="#233044" '
+    'stroke-width="3" stroke-linejoin="round"/>'
+    '<rect x="96" y="112" width="28" height="6" rx="3" fill="#233044"/>'
+    '<circle cx="196" cy="98" r="15" fill="#ffd93b" stroke="#233044" '
+    'stroke-width="3"/>'
+    '<path d="M188 86 Q192 98 188 110" stroke="#233044" '
+    'stroke-width="3" fill="none"/>'
+    '<path d="M200 84 Q204 98 200 112" stroke="#233044" '
+    'stroke-width="3" fill="none"/>'
+    '<ellipse cx="188" cy="80" rx="9" ry="5" fill="#ffffff" '
+    'opacity="0.85" stroke="#233044" stroke-width="2"/>'
+    '<circle cx="192" cy="95" r="2" fill="#233044"/></svg>'
+)
+
+
 def lesson_slides(lesson):
     """The full slide sequence of a lesson, in teaching order. The
     teacher releases these ONE AT A TIME in class mode; students only
@@ -174,6 +208,11 @@ def lesson_slides(lesson):
     if lesson.get("graphic"):
         slides.append({"kind": "graphic"})
     slides.append({"kind": "example"})
+    if lesson.get("video"):
+        # "Watch together" (Dec 22, 2026): one curated YouTube video
+        # per Grade 1 lesson, as a reinforcement step AFTER the
+        # teaching and the worked example, before the questions.
+        slides.append({"kind": "video"})
     for qi in range(len(lesson["questions"])):
         slides.append({"kind": "question", "index": qi})
     return slides
@@ -199,6 +238,8 @@ def slide_label(lesson, slides, idx):
         return "The picture"
     if kind == "example":
         return "The example"
+    if kind == "video":
+        return "Watch together — the video"
     if kind == "question":
         base = f"Question {sl['index'] + 1} of {len(lesson['questions'])}"
         qkind = question_kind(lesson["questions"][sl["index"]])
@@ -334,6 +375,17 @@ def slide_say(lesson, slide):
             return {"label": steps[-1]["label"] + " — say this",
                     "lines": list(steps[-1]["lines"])}
         return {"label": "The example — say this", "lines": []}
+    if kind == "video":
+        # The lesson's own say.video lines (written per lesson, so
+        # they name that lesson's video); a generic fallback keeps
+        # the card non-empty if a video ever ships without them.
+        lines = list(s.get("video") or [])
+        if not lines:
+            v = lesson.get("video") or {}
+            lines = ["Say: 'Now we watch together — eyes on the "
+                     "screen and ears listening. This video is "
+                     f"called \"{v.get('title', 'our video')}\".'"]
+        return {"label": "Watch together — say this", "lines": lines}
     if kind == "question":
         qs = s.get("questions", [])
         qi = slide["index"]
@@ -410,6 +462,17 @@ def slide_view(lesson, idx):
         out["example"] = lesson["example"]
         if lesson.get("example_graphic"):
             out["graphic"] = lesson["example_graphic"]
+    elif kind == "video":
+        # Student-safe video data only (id + display metadata — the
+        # clients build the youtube-nocookie embed from the id).
+        v = lesson["video"]
+        out["video"] = {
+            "youtube_id": v["youtube_id"],
+            "title": v.get("title", ""),
+            "channel": v.get("channel", ""),
+            "duration": v.get("duration", ""),
+        }
+        out["graphic"] = VIDEO_SLIDE_GRAPHIC
     elif kind == "question":
         qi = slide["index"]
         pq = public_question(lesson["questions"][qi])

@@ -2657,7 +2657,17 @@
      [
       "Last question! Every alphabet has a very first letter. Which letter comes first in the alphabet?"
      ]
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 English 1: Letter Names A–M'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'The Super Simple Alphabet Song (Uppercase)'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "9o3RmdiLnI8",
+    "title": "The Super Simple Alphabet Song (Uppercase) | Super Simple ABCs",
+    "channel": "Super Simple ABCs",
+    "duration": "1:33"
    }
   },
   {
@@ -2860,7 +2870,17 @@
      [
       "Last question! Q has a curly tail. Which small letter matches the capital letter Q?"
      ]
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 English 2: Letter Names N–Z', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'The Super Simple Alphabet Song (Lowercase)', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "v3dkRo2IDdg",
+    "title": "The Super Simple Alphabet Song (Lowercase) | Super Simple ABCs",
+    "channel": "Super Simple ABCs",
+    "duration": "1:33"
    }
   },
   {
@@ -3061,7 +3081,17 @@
      [
       "Last question! Say the word cup slowly. Which letter makes the first sound in cup?"
      ]
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 English 3: Letter Sounds — Consonants', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'Sing the PHONICS Song!', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "FxeHkmHxw8Q",
+    "title": "Sing the PHONICS Song! | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "5:07"
    }
   },
   {
@@ -3264,7 +3294,17 @@
      [
       "Last question! Only one group shows all five vowels and nothing else. Which group shows all the vowels?"
      ]
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 English 4: Vowels A E I O U'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'These Are the Vowel Sounds'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "ThtgU7GzvS0",
+    "title": "These Are the Vowel Sounds | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "3:04"
    }
   },
   {
@@ -3469,7 +3509,17 @@
      [
       "Last question! Egg starts with a vowel sound. What is the beginning sound of egg?"
      ]
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 English 5: Beginning Sounds & Rhyming Words'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Make a RHYME, Make a MOVE!'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "Ff2mZWeOag8",
+    "title": "Make a RHYME, Make a MOVE! | Rhyming Song for Kids | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "2:56"
    }
   },
   {
@@ -3662,10 +3712,20 @@
      [
       "Last question! Ant starts with the /a/ sound. Which word starts with the same sound as ant?"
      ]
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 English 6: Reading — Ants in the Park', and it shows the ideas in a fun way.",
+     "The video was called 'Ants'. Tell your partner one thing it showed you."
     ]
    },
    "passage": "An ant is very, very small. The ants march in a long, long line. They carry big bits of food. Munch, munch! The ants march to their home. Their home is under a big, big rock. Can you find the letter A in 'ant'? A is for ant!",
-   "passage_graphic": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"ant\">\n<path d=\"M30 30 L22 16 M36 28 L34 12\" stroke=\"#22304A\" stroke-width=\"3.5\" stroke-linecap=\"round\" />\n<circle cx=\"21\" cy=\"14\" r=\"3.4\" fill=\"#22304A\" />\n<circle cx=\"34\" cy=\"10\" r=\"3.4\" fill=\"#22304A\" />\n<circle cx=\"34\" cy=\"42\" r=\"13\" fill=\"#22304A\" />\n<circle cx=\"54\" cy=\"46\" r=\"10\" fill=\"#3A4A66\" />\n<circle cx=\"74\" cy=\"48\" r=\"12\" fill=\"#22304A\" />\n<circle cx=\"30\" cy=\"39\" r=\"2.6\" fill=\"#FFFFFF\" />\n<g stroke=\"#22304A\" stroke-width=\"3.5\" stroke-linecap=\"round\">\n<path d=\"M50 54 L42 72\" />\n<path d=\"M56 56 L54 76\" />\n<path d=\"M68 58 L74 74\" />\n</g>\n</svg>"
+   "passage_graphic": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"ant\">\n<path d=\"M30 30 L22 16 M36 28 L34 12\" stroke=\"#22304A\" stroke-width=\"3.5\" stroke-linecap=\"round\" />\n<circle cx=\"21\" cy=\"14\" r=\"3.4\" fill=\"#22304A\" />\n<circle cx=\"34\" cy=\"10\" r=\"3.4\" fill=\"#22304A\" />\n<circle cx=\"34\" cy=\"42\" r=\"13\" fill=\"#22304A\" />\n<circle cx=\"54\" cy=\"46\" r=\"10\" fill=\"#3A4A66\" />\n<circle cx=\"74\" cy=\"48\" r=\"12\" fill=\"#22304A\" />\n<circle cx=\"30\" cy=\"39\" r=\"2.6\" fill=\"#FFFFFF\" />\n<g stroke=\"#22304A\" stroke-width=\"3.5\" stroke-linecap=\"round\">\n<path d=\"M50 54 L42 72\" />\n<path d=\"M56 56 L54 76\" />\n<path d=\"M68 58 L74 74\" />\n</g>\n</svg>",
+   "video": {
+    "youtube_id": "5uiZzIolkWM",
+    "title": "Ants | Alphablocks Full Episode - S3 E24 | Learn to Read | @officialalphablocks",
+    "channel": "Alphablocks",
+    "duration": "5:01"
+   }
   },
   {
    "id": "g1-eng-07",
@@ -4076,7 +4136,17 @@
      [
       "Last question! One of our words means to sleep for a short time, like a quick rest after lunch. Which word is it?"
      ]
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 English 8: Spelling List 1-1 — Short a'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'CVC Words'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "oDVAhDyHZaA",
+    "title": "CVC Words | Letter a | Consonant Vowel Consonant | Phonics Song | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "2:20"
    }
   },
   {
@@ -19642,7 +19712,17 @@
      [
       "Last question! Forty and five join together into one number word. Which word means the number 45?"
      ]
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Math 1: Read, Write & Represent to 50', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'Count by 1's and Have FUN!', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "JPdDbzwi5iQ",
+    "title": "Count by 1's and Have FUN! | 1-50 | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "3:11"
    }
   },
   {
@@ -19847,7 +19927,17 @@
      [
       "Last question! We know 34 can be 30 + 4 or 20 + a bigger ones part. What goes in the blank: 34 = 20 + blank?"
      ]
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Math 2: Compose & Decompose', and it shows the ideas in a fun way.",
+     "The video was called 'Base 10 Blocks Song!'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "obLm_2hSv6M",
+    "title": "Base 10 Blocks Song! | Base 10 for Kindergartners | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "3:32"
    }
   },
   {
@@ -20048,7 +20138,17 @@
      [
       "Last question! This time the order runs from biggest to smallest. Which list is in order from biggest to smallest?"
      ]
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 Math 3: Compare & Order'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Comparing Numbers to 100 Song'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "YhOf0H_gLP8",
+    "title": "Comparing Numbers to 100 Song | 1st Grade | Less Than Greater Than",
+    "channel": "Numberock",
+    "duration": "3:37"
    }
   },
   {
@@ -20458,7 +20558,17 @@
      [
       "Last question! Counting by 2s lands only on even numbers. Which of these numbers do you say when you count by 2s to 50?"
      ]
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Math 5: Skip-Counting by 2s, 5s, 10s', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'Workout & Count', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "q_yUC1NCFkE",
+    "title": "Workout & Count | Skip Count by 2's, 5's and 10's | Count Backwards | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "4:04"
    }
   },
   {
@@ -72407,7 +72517,17 @@
      "Buzzy's amazing fact: Bees can see colours that people cannot see, and they still find flowers fast.",
      "Tonight, teach someone at home one thing from Grade 1 English 9: Blend Sounds to Read Words — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 English 9: Blend Sounds to Read Words'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'CVC Words'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "oDVAhDyHZaA",
+    "title": "CVC Words | Letter a | Consonant Vowel Consonant | Phonics Song | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "2:20"
    }
   },
   {
@@ -72669,7 +72789,17 @@
      "Buzzy's amazing fact: A group of hens is called a flock, and hens in a flock love to scratch for seeds.",
      "Tonight, teach someone at home one thing from Grade 1 English 10: Short Vowel Word Families — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 English 10: Short Vowel Word Families', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'Word Family -at', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "DkUunCjP3Hs",
+    "title": "Word Family -at | Phonics Song for Kids | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "3:34"
    }
   },
   {
@@ -72931,7 +73061,17 @@
      "Buzzy's amazing fact: A sheep can remember faces for a long time, and it can even remember its friends.",
      "Tonight, teach someone at home one thing from Grade 1 English 11: Digraphs sh, ch, th, wh — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 English 11: Digraphs sh, ch, th, wh', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'Digraphs', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "NK8_Tvu6bJk",
+    "title": "Digraphs | Phonics Song for Children | Phonemic Awareness | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "3:59"
    }
   },
   {
@@ -73195,7 +73335,17 @@
      "Buzzy's amazing fact: Trains can be very long, and some freight trains carry boxes for many kilometres.",
      "Tonight, teach someone at home one thing from Grade 1 English 12: Blends at the Start and End — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 English 12: Blends at the Start and End', and it shows the ideas in a fun way.",
+     "The video was called 'Prank 😂'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "iAXtnXRn318",
+    "title": "Prank 😂 | S4 E3 | Alphablocks Full Episode | Learn to Read | @officialalphablocks",
+    "channel": "Alphablocks",
+    "duration": "5:01"
    }
   },
   {
@@ -73457,7 +73607,17 @@
      "Buzzy's amazing fact: Kites were used long ago to send messages and to study the wind and weather.",
      "Tonight, teach someone at home one thing from Grade 1 English 13: Silent e Words — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 English 13: Silent e Words', and it shows the ideas in a fun way.",
+     "The video was called 'Nessy Reading Strategy'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "c3oA4wfUBak",
+    "title": "Nessy Reading Strategy | Magic E | Learn to Read",
+    "channel": "Nessy",
+    "duration": "1:35"
    }
   },
   {
@@ -74505,7 +74665,17 @@
      "Buzzy's amazing fact: Frogs drink water through their skin, and some frogs can freeze in winter and thaw in spring.",
      "Tonight, teach someone at home one thing from Grade 1 English 17: Get Ready to Read — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 English 17: Get Ready to Read', and it shows the ideas in a fun way.",
+     "The video was called 'The Parts of a Book Song'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "7dhW9I2xbFg",
+    "title": "The Parts of a Book Song | English Songs | Scratch Garden",
+    "channel": "Scratch Garden",
+    "duration": "3:17"
    }
   },
   {
@@ -74768,7 +74938,17 @@
      "Buzzy's amazing fact: Dogs have a super sense of smell, and a dog can smell things people cannot smell at all.",
      "Tonight, teach someone at home one thing from Grade 1 English 18: The Lost Hat — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 English 18: The Lost Hat'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in ''Room on the Broom' read by Kate Winslet'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "qg6KK0iv9QI",
+    "title": "'Room on the Broom' read by Kate Winslet",
+    "channel": "StorylineOnline",
+    "duration": "7:12"
    }
   },
   {
@@ -75033,7 +75213,17 @@
      "Buzzy's amazing fact: A bee visits about fifty to one hundred flowers on just one trip from its hive.",
      "Tonight, teach someone at home one thing from Grade 1 English 19: All About Bees — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 English 19: All About Bees', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'How Do Bees Make Honey? - The Dr. Binocs Show', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "uES_6CIgle0",
+    "title": "How Do Bees Make Honey? - The Dr. Binocs Show | Best Learning Videos For Kids | Peekaboo Kidz",
+    "channel": "Peekaboo Kidz",
+    "duration": "5:02"
    }
   },
   {
@@ -75295,7 +75485,17 @@
      "Buzzy's amazing fact: Some stories are so old they were told out loud for hundreds of years before being written down.",
      "Tonight, teach someone at home one thing from Grade 1 English 20: Story Parts: Start, Middle, End — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 English 20: Story Parts: Start, Middle, End'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Parts of a Story'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "-_nePjWXecQ",
+    "title": "Parts of a Story | Language Arts Song for Kids | English for Kids | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "2:38"
    }
   },
   {
@@ -76867,7 +77067,17 @@
      "Buzzy's amazing fact: Drums keep the rhythm in music, and words in a poem can have a beat just like a drum.",
      "Tonight, teach someone at home one thing from Grade 1 English 26: Rhyme, Rhythm, and Word Play — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 English 26: Rhyme, Rhythm, and Word Play'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Rhyming Words'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "4PW3_LErVZk",
+    "title": "Rhyming Words | Monsters Learn English | Scratch Garden",
+    "channel": "Scratch Garden",
+    "duration": "5:09"
    }
   },
   {
@@ -77396,7 +77606,17 @@
      "Buzzy's amazing fact: Bees listen with tiny hairs on their bodies that feel sounds in the air",
      "Tonight, teach someone at home one thing from Grade 1 English 28: Listening Like a Star — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 English 28: Listening Like a Star'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Be a Whole Body Listener'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "pQ77Nr6TgZo",
+    "title": "Be a Whole Body Listener | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "3:11"
    }
   },
   {
@@ -77658,7 +77878,17 @@
      "Buzzy's amazing fact: In a beehive, bees take turns dancing to tell the others where flowers are",
      "Tonight, teach someone at home one thing from Grade 1 English 29: Taking Turns to Talk — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 English 29: Taking Turns to Talk', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'Let's Take Turns', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "8QmzQUQDpwc",
+    "title": "Let's Take Turns | Sharing Song for Preschool | Noodle & Pals",
+    "channel": "Noodle & Pals",
+    "duration": "2:15"
    }
   },
   {
@@ -77922,7 +78152,17 @@
      "Buzzy's amazing fact: A bee that finds flowers does a waggle dance to tell the hive the way",
      "Tonight, teach someone at home one thing from Grade 1 English 30: Faces, Hands, and Voices — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 English 30: Faces, Hands, and Voices', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'If You're Happy', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "l4WNrvVjiTw",
+    "title": "If You're Happy | Kids Song | Super Simple Songs",
+    "channel": "Super Simple Songs - Kids Songs",
+    "duration": "2:03"
    }
   },
   {
@@ -78186,7 +78426,17 @@
      "Buzzy's amazing fact: Bees choose different dances for flowers that are near and flowers that are far",
      "Tonight, teach someone at home one thing from Grade 1 English 31: Choose Words That Fit — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 English 31: Choose Words That Fit', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'Please and Thank You Song', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "zXIxDoCRc84",
+    "title": "Please and Thank You Song | The Singing Walrus",
+    "channel": "The Singing Walrus",
+    "duration": "2:33"
    }
   },
   {
@@ -78450,7 +78700,17 @@
      "Buzzy's amazing fact: Some flowers use bright colours like little signs to call bees to them",
      "Tonight, teach someone at home one thing from Grade 1 English 32: Signs, Ads, and Screens — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 English 32: Signs, Ads, and Screens'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Traffic and Common Signs. Teaching Children About Road Safety and Signs. Kids Academy'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "x696dQb3W2k",
+    "title": "Traffic and Common Signs. Teaching Children About Road Safety and Signs. Kids Academy",
+    "channel": "Kids Academy",
+    "duration": "7:32"
    }
   },
   {
@@ -78714,7 +78974,17 @@
      "Buzzy's amazing fact: Bees guard their hive together and only let in bees from their own hive",
      "Tonight, teach someone at home one thing from Grade 1 English 33: Stay Safe and Kind Online — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 English 33: Stay Safe and Kind Online', and it shows the ideas in a fun way.",
+     "The video was called 'Pause & Think Online'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "X_duZ-1LApg",
+    "title": "Pause & Think Online",
+    "channel": "Common Sense Education",
+    "duration": "1:46"
    }
   },
   {
@@ -78978,7 +79248,17 @@
      "Buzzy's amazing fact: A sentence is like a train, and every car has to connect for it to roll",
      "Tonight, teach someone at home one thing from Grade 1 English 34: Build a Simple Sentence — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 English 34: Build a Simple Sentence'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Building Simple Sentences'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "5rPRLjnEw9U",
+    "title": "Building Simple Sentences",
+    "channel": "Kids Academy",
+    "duration": ""
    }
   },
   {
@@ -79502,7 +79782,17 @@
      "Buzzy's amazing fact: One bee is a bee, but many bees together are still just called bees with an s added",
      "Tonight, teach someone at home one thing from Grade 1 English 36: Naming Words and the Word I — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 English 36: Naming Words and the Word I'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Noun Song from Grammaropolis - \"Noun Town\"'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "8kcJzh6gqGM",
+    "title": "Noun Song from Grammaropolis - \"Noun Town\"",
+    "channel": "Grammaropolis",
+    "duration": "3:52"
    }
   },
   {
@@ -79766,7 +80056,17 @@
      "Buzzy's amazing fact: Buzzy can fly slowly or quickly, and those extra words tell how he flies",
      "Tonight, teach someone at home one thing from Grade 1 English 37: Action and Describing Words — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 English 37: Action and Describing Words'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Learn About Nouns, Adjectives, & Verbs! 📚 StoryBots: Answer Time'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "_II6ySgUtWc",
+    "title": "Learn About Nouns, Adjectives, & Verbs! 📚 StoryBots: Answer Time | Netflix Jr",
+    "channel": "Netflix Jr",
+    "duration": "7:04"
    }
   },
   {
@@ -80028,7 +80328,17 @@
      "Buzzy's amazing fact: The first bee out of the hive leads the way, like a capital letter leads a sentence",
      "Tonight, teach someone at home one thing from Grade 1 English 38: Capitals and End Marks — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 English 38: Capitals and End Marks', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'The Sentence Song', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "0Wrv_ZviMEc",
+    "title": "The Sentence Song | English Songs | Scratch Garden",
+    "channel": "Scratch Garden",
+    "duration": "1:53"
    }
   },
   {
@@ -82392,7 +82702,17 @@
      "Buzzy's amazing fact: Bees join together in a hive, and numbers join together when we add",
      "Tonight, teach someone at home one thing from Grade 1 Math 6: Plus Means Join — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Math 6: Plus Means Join', and it shows the ideas in a fun way.",
+     "The video was called 'Addition Song for kids'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "UqQ1VkBvuRs",
+    "title": "Addition Song for kids | Addition Facts | Addition Action | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "2:41"
    }
   },
   {
@@ -82654,7 +82974,17 @@
      "Buzzy's amazing fact: A minus sign is one short line, and it tells us to take away",
      "Tonight, teach someone at home one thing from Grade 1 Math 7: Minus Means Take Away — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Math 7: Minus Means Take Away', and it shows the ideas in a fun way.",
+     "The video was called 'Subtraction Song for kids'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "pwQKugrFmJQ",
+    "title": "Subtraction Song for kids | Subtraction Facts | Subtraction Action | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "2:41"
    }
   },
   {
@@ -82916,7 +83246,17 @@
      "Buzzy's amazing fact: Every addition fact to 10 has a partner subtraction fact that uses the same three numbers",
      "Tonight, teach someone at home one thing from Grade 1 Math 8: Facts to 10 — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Math 8: Facts to 10', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'What Numbers Make 10', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "YBkpC29_GaI",
+    "title": "What Numbers Make 10 | Learn to Add | Kindergarten Addition Song | Math for Kids | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "3:13"
    }
   },
   {
@@ -83178,7 +83518,17 @@
      "Buzzy's amazing fact: Counting on from the bigger number is faster than counting every single object",
      "Tonight, teach someone at home one thing from Grade 1 Math 9: Thinking Tricks to 20 — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Math 9: Thinking Tricks to 20', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'Doubles Song For Kids', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "OYWclXKzOJo",
+    "title": "Doubles Song For Kids | Doubles Addition Facts | 1st Grade",
+    "channel": "Numberock",
+    "duration": "4:02"
    }
   },
   {
@@ -83440,7 +83790,17 @@
      "Buzzy's amazing fact: Drawing a story problem turns tricky words into a picture you can count",
      "Tonight, teach someone at home one thing from Grade 1 Math 10: Story Problems to 50 — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Math 10: Story Problems to 50', and it shows the ideas in a fun way.",
+     "The video was called 'Addition & Subtraction Number Sentences Song'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "-iAQI5k-8cQ",
+    "title": "Addition & Subtraction Number Sentences Song | 1st Grade - 2nd Grade Word Problems",
+    "channel": "Numberock",
+    "duration": "2:09"
    }
   },
   {
@@ -83702,7 +84062,17 @@
      "Buzzy's amazing fact: A group of one half is a fair piece, and equal groups always match in size",
      "Tonight, teach someone at home one thing from Grade 1 Math 11: Equal Groups — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 Math 11: Equal Groups'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Equal Groups Multiplication Song'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "gzFbUZ8VjEg",
+    "title": "Equal Groups Multiplication Song | Repeated Addition Using Arrays",
+    "channel": "Numberock",
+    "duration": "3:08"
    }
   },
   {
@@ -84226,7 +84596,17 @@
      "Buzzy's amazing fact: One half of a small cookie and one half of a big cake are not the same size, because the wholes are different",
      "Tonight, teach someone at home one thing from Grade 1 Math 13: Halves and Fourths — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Math 13: Halves and Fourths', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'Fractions are Parts of a Whole', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "6YGqtK6BN_Y",
+    "title": "Fractions are Parts of a Whole | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "3:18"
    }
   },
   {
@@ -84750,7 +85130,17 @@
      "Buzzy's amazing fact: You can say a pattern out loud, clap it, or build it with colours, shapes, and sounds",
      "Tonight, teach someone at home one thing from Grade 1 Math 15: Repeating Patterns — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Math 15: Repeating Patterns', and it shows the ideas in a fun way.",
+     "The video was called 'The Patterns Practice Song'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "MBjjxSx45-Q",
+    "title": "The Patterns Practice Song | Math Songs | Scratch Garden",
+    "channel": "Scratch Garden",
+    "duration": "2:30"
    }
   },
   {
@@ -85012,7 +85402,17 @@
      "Buzzy's amazing fact: A growing pattern has a rule, and the rule tells you exactly how each step changes",
      "Tonight, teach someone at home one thing from Grade 1 Math 16: Growing Patterns and Rules — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Math 16: Growing Patterns and Rules', and it shows the ideas in a fun way.",
+     "The video was called 'Input and Output Tables - Find the Rule'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "nkIUE_sK4zQ",
+    "title": "Input and Output Tables - Find the Rule | Math for 1st Grade | Kids Academy",
+    "channel": "Kids Academy",
+    "duration": "3:54"
    }
   },
   {
@@ -85274,7 +85674,17 @@
      "Buzzy's amazing fact: A balance stays level only when both sides have the same value",
      "Tonight, teach someone at home one thing from Grade 1 Math 17: Same Value, Many Ways — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Math 17: Same Value, Many Ways', and it shows the ideas in a fun way.",
+     "The video was called 'Equal Sign Song'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "_DwUtfr6wDk",
+    "title": "Equal Sign Song | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "3:47"
    }
   },
   {
@@ -85536,7 +85946,17 @@
      "Buzzy's amazing fact: Coders give one clear step at a time, just like giving directions to a friend",
      "Tonight, teach someone at home one thing from Grade 1 Math 18: Code a Path — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Math 18: Code a Path', and it shows the ideas in a fun way.",
+     "The video was called 'Sequencing'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "zW3YZdPmCnM",
+    "title": "Sequencing | Coding & Computer Science Song",
+    "channel": "Scratch Garden",
+    "duration": "3:28"
    }
   },
   {
@@ -85798,7 +86218,17 @@
      "Buzzy's amazing fact: Tally marks are grouped in fives so you can count your data quickly",
      "Tonight, teach someone at home one thing from Grade 1 Math 19: Sort It and Tally It — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Math 19: Sort It and Tally It', and it shows the ideas in a fun way.",
+     "The video was called 'Counting with Tally Marks and Tally Charts'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "-pEA3w8SQws",
+    "title": "Counting with Tally Marks and Tally Charts | Math for Kindergarten & 1st Grade | Kids Academy",
+    "channel": "Kids Academy",
+    "duration": "5:17"
    }
   },
   {
@@ -86060,7 +86490,17 @@
      "Buzzy's amazing fact: In a one to one pictograph, every picture matches exactly one real thing",
      "Tonight, teach someone at home one thing from Grade 1 Math 20: Picture Graphs — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Math 20: Picture Graphs', and it shows the ideas in a fun way.",
+     "The video was called 'Data!'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "zF_dBk8EPDk",
+    "title": "Data! | Mini Math Movies | Scratch Garden",
+    "channel": "Scratch Garden",
+    "duration": "8:13"
    }
   },
   {
@@ -86584,7 +87024,17 @@
      "Buzzy's amazing fact: Weather forecasters use possible and certain every day to make predictions",
      "Tonight, teach someone at home one thing from Grade 1 Math 22: Impossible, Possible, Certain — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Math 22: Impossible, Possible, Certain', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'Probability!', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "7XuNVVlD98g",
+    "title": "Probability! | Mini Math Movies | Scratch Garden",
+    "channel": "Scratch Garden",
+    "duration": "6:13"
    }
   },
   {
@@ -86846,7 +87296,17 @@
      "Buzzy's amazing fact: A cube has flat square faces, and you can find those flat shapes right on the solid",
      "Tonight, teach someone at home one thing from Grade 1 Math 23: Shapes and Solids — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Math 23: Shapes and Solids', and it shows the ideas in a fun way.",
+     "The video was called '3D Shapes I Know (solid shapes song- including sphere, cylinder, cube, cone, and pyramid)'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "2cg-Uc556-Q",
+    "title": "3D Shapes I Know (solid shapes song- including sphere, cylinder, cube, cone, and pyramid)",
+    "channel": "Harry Kindergarten Music",
+    "duration": "3:03"
    }
   },
   {
@@ -87108,7 +87568,17 @@
      "Buzzy's amazing fact: Your own face has matching halves, with one eye and one ear on each side",
      "Tonight, teach someone at home one thing from Grade 1 Math 24: Matching Halves and Directions — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 Math 24: Matching Halves and Directions'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Symmetry Song for Kids'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "SJlhywRfvh8",
+    "title": "Symmetry Song for Kids | A Day at Symmetry Land | Lines of Symmetry",
+    "channel": "Numberock",
+    "duration": "3:08"
    }
   },
   {
@@ -87370,7 +87840,17 @@
      "Buzzy's amazing fact: Your hand span and your footsteps are measuring tools you carry everywhere",
      "Tonight, teach someone at home one thing from Grade 1 Math 25: Measure and Compare — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Math 25: Measure and Compare', and it shows the ideas in a fun way.",
+     "The video was called 'Measuring!'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "2wUsdsae0ro",
+    "title": "Measuring! | Mini Math Movies | Scratch Garden",
+    "channel": "Scratch Garden",
+    "duration": "7:43"
    }
   },
   {
@@ -87632,7 +88112,17 @@
      "Buzzy's amazing fact: A year has 12 months, and your birthday month comes back once every year",
      "Tonight, teach someone at home one thing from Grade 1 Math 26: Calendar Days — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Math 26: Calendar Days', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'Days of the Week Song', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "NscOFmaWSz0",
+    "title": "Days of the Week Song | Day of the Week Rap Back | Educational Songs | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "2:15"
    }
   },
   {
@@ -87894,7 +88384,17 @@
      "Buzzy's amazing fact: A loonie is worth 100 cents, and its name comes from the loon pictured on the coin",
      "Tonight, teach someone at home one thing from Grade 1 Math 27: Coins and Dollars — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Math 27: Coins and Dollars', and it shows the ideas in a fun way.",
+     "The video was called 'Money in My Pocket'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "cttbzSOMzEU",
+    "title": "Money in My Pocket | Canadian Version | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "4:29"
    }
   },
   {
@@ -88156,7 +88656,17 @@
      "Buzzy's amazing fact: A bee can smell with its feelers on its head, so it uses its senses to explore, just like you do.",
      "Tonight, teach someone at home one thing from Grade 1 Science 1: Ask, Try, and Tell — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Science 1: Ask, Try, and Tell', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'Be a Field Scientist! - #sciencegoals', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "E6iB5B3Lz9I",
+    "title": "Be a Field Scientist! - #sciencegoals",
+    "channel": "SciShow Kids",
+    "duration": "3:06"
    }
   },
   {
@@ -88418,7 +88928,17 @@
      "Buzzy's amazing fact: Some bridges are so strong that big trucks can drive over them safely every day.",
      "Tonight, teach someone at home one thing from Grade 1 Science 2: Build and Test Like an Engineer — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Science 2: Build and Test Like an Engineer', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'Think Like an Engineer: Let's Design a Solution!', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "M6t26J-Bbkg",
+    "title": "Think Like an Engineer: Let's Design a Solution! | SciShow Kids",
+    "channel": "SciShow Kids",
+    "duration": "5:35"
    }
   },
   {
@@ -88680,7 +89200,17 @@
      "Buzzy's amazing fact: People all over the world share science ideas, and their different ideas help solve big problems together.",
      "Tonight, teach someone at home one thing from Grade 1 Science 3: Code, Tools, and Helping Ideas — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Science 3: Code, Tools, and Helping Ideas', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'How Do Computers Work? - #CSforAll', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "P2Fc0Aj_u58",
+    "title": "How Do Computers Work? - #CSforAll",
+    "channel": "SciShow Kids",
+    "duration": "4:20"
    }
   },
   {
@@ -88942,7 +89472,17 @@
      "Buzzy's amazing fact: A tree is living even though it cannot walk, and it can grow taller than a house.",
      "Tonight, teach someone at home one thing from Grade 1 Science 4: Living or Not Living? — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 Science 4: Living or Not Living?'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'What Makes Something \"Alive\"?'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "Gy60BqCnTG4",
+    "title": "What Makes Something \"Alive\"? | Biology for Kids",
+    "channel": "SciShow Kids",
+    "duration": "4:51"
    }
   },
   {
@@ -89204,7 +89744,17 @@
      "Buzzy's amazing fact: A sunflower turns its face to follow the sun across the sky during the day.",
      "Tonight, teach someone at home one thing from Grade 1 Science 5: What Living Things Need — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 Science 5: What Living Things Need'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Grow Your Own Plants! - #sciencegoals'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "Lly75dEbXE8",
+    "title": "Grow Your Own Plants! - #sciencegoals",
+    "channel": "SciShow Kids",
+    "duration": "5:31"
    }
   },
   {
@@ -89466,7 +90016,17 @@
      "Buzzy's amazing fact: A frog uses its long sticky tongue to catch flies for its dinner.",
      "Tonight, teach someone at home one thing from Grade 1 Science 6: Body Parts Help Living Things — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Science 6: Body Parts Help Living Things', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'ANIMALS ADAPTATION', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "n3OWsRFtTeI",
+    "title": "ANIMALS ADAPTATION | How Adaptation In Animals Work? | The Dr Binocs Show | Peekaboo Kidz",
+    "channel": "Peekaboo Kidz",
+    "duration": "6:47"
    }
   },
   {
@@ -89728,7 +90288,17 @@
      "Buzzy's amazing fact: One big tree can be a home for birds, bugs, squirrels, and many other living things at the same time.",
      "Tonight, teach someone at home one thing from Grade 1 Science 7: Caring for Our Living World — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Science 7: Caring for Our Living World', and it shows the ideas in a fun way.",
+     "The video was called 'Flowers and Their Pollinators: A Perfect Match!'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "pnBoM4idf1k",
+    "title": "Flowers and Their Pollinators: A Perfect Match! | Spring is Here! | SciShow Kids",
+    "channel": "SciShow Kids",
+    "duration": "5:09"
    }
   },
   {
@@ -89990,7 +90560,17 @@
      "Buzzy's amazing fact: Your body uses energy even when you sleep, to keep your heart beating and your body warm.",
      "Tonight, teach someone at home one thing from Grade 1 Science 8: What Is Energy? — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Science 8: What Is Energy?', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'Energy', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "Q0LBegPWzrg",
+    "title": "Energy | The Dr. Binocs Show | Educational Videos For Kids",
+    "channel": "Peekaboo Kidz",
+    "duration": "4:14"
    }
   },
   {
@@ -90252,7 +90832,17 @@
      "Buzzy's amazing fact: Plants catch sunlight to make their food, and animals get that energy when they eat plants.",
      "Tonight, teach someone at home one thing from Grade 1 Science 9: Sun, Food, and Energy — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Science 9: Sun, Food, and Energy', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'Photosynthesis', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "D1Ymc311XS8",
+    "title": "Photosynthesis | The Dr. Binocs Show | Learn Videos For Kids",
+    "channel": "Peekaboo Kidz",
+    "duration": "3:41"
    }
   },
   {
@@ -90514,7 +91104,17 @@
      "Buzzy's amazing fact: The light in your fridge turns on when you open the door and turns off when you close it.",
      "Tonight, teach someone at home one thing from Grade 1 Science 10: Electricity at Home — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 Science 10: Electricity at Home'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'The Power of Circuits!'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "HOFp8bHTN30",
+    "title": "The Power of Circuits! | Technology for Kids | SciShow Kids",
+    "channel": "SciShow Kids",
+    "duration": "4:42"
    }
   },
   {
@@ -91300,7 +91900,17 @@
      "Buzzy's amazing fact: A pillow is soft because it is filled with soft material, which makes it perfect for resting your head.",
      "Tonight, teach someone at home one thing from Grade 1 Science 13: Look, Feel, and Sort Materials — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 Science 13: Look, Feel, and Sort Materials'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Physical Properties of Materials'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "veUUii1U8-o",
+    "title": "Physical Properties of Materials | Science Video For Kids | Kids Academy",
+    "channel": "Kids Academy",
+    "duration": "5:42"
    }
   },
   {
@@ -91562,7 +92172,17 @@
      "Buzzy's amazing fact: The CN Tower in Toronto is a very tall structure that must hold up its own weight and stay strong in wind.",
      "Tonight, teach someone at home one thing from Grade 1 Science 14: Strong Structures and Fasteners — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 Science 14: Strong Structures and Fasteners'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'What Makes Bridges So Strong?'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "oVOnRPefcno",
+    "title": "What Makes Bridges So Strong? | Engineering for Kids | STEAM | SciShow Kids",
+    "channel": "SciShow Kids",
+    "duration": "3:45"
    }
   },
   {
@@ -91824,7 +92444,17 @@
      "Buzzy's amazing fact: Recycling one big pile of paper can save many trees from being cut down.",
      "Tonight, teach someone at home one thing from Grade 1 Science 15: Use It, Fix It, Recycle It — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 Science 15: Use It, Fix It, Recycle It'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'How Recycling Works!'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "VlRVPum9cp4",
+    "title": "How Recycling Works! | How to Help Our Earth | SciShow Kids",
+    "channel": "SciShow Kids",
+    "duration": "4:09"
    }
   },
   {
@@ -92086,7 +92716,17 @@
      "Buzzy's amazing fact: At noon your shadow is very short, but in the evening your shadow stretches long across the ground.",
      "Tonight, teach someone at home one thing from Grade 1 Science 16: Day, Night, and the Sun — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Science 16: Day, Night, and the Sun', and it shows the ideas in a fun way.",
+     "The video was called 'EARTH'S ROTATION & REVOLUTION'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "6SzjlsuyTdk",
+    "title": "EARTH'S ROTATION & REVOLUTION | Why Do We Have Seasons? | The Dr Binocs Show | Peekaboo Kidz",
+    "channel": "Peekaboo Kidz",
+    "duration": "6:36"
    }
   },
   {
@@ -92348,7 +92988,17 @@
      "Buzzy's amazing fact: The seasons are a cycle that takes one whole year to go around and start again.",
      "Tonight, teach someone at home one thing from Grade 1 Science 17: Things That Repeat: Cycles — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Science 17: Things That Repeat: Cycles', and it shows the ideas in a fun way.",
+     "The video was called 'The Water Cycle'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "ncORPosDrjI",
+    "title": "The Water Cycle | The Dr. Binocs Show | Learn Videos For Kids",
+    "channel": "Peekaboo Kidz",
+    "duration": "3:08"
    }
   },
   {
@@ -92610,7 +93260,17 @@
      "Buzzy's amazing fact: In fall, many birds fly south to warmer places, and they return in spring when it warms up.",
      "Tonight, teach someone at home one thing from Grade 1 Science 18: Four Seasons — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Science 18: Four Seasons', and it shows the ideas in a fun way.",
+     "The video was called 'The Seasons Song'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "C_Sc5ZjdfFI",
+    "title": "The Seasons Song | Kids Songs | Super Simple Songs",
+    "channel": "Super Simple Songs - Kids Songs",
+    "duration": "2:59"
    }
   },
   {
@@ -92872,7 +93532,17 @@
      "Buzzy's amazing fact: Snowplows work all winter in Canada to clear roads so buses and cars can drive safely.",
      "Tonight, teach someone at home one thing from Grade 1 Science 19: Getting Ready for Weather and Seasons — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Science 19: Getting Ready for Weather and Seasons', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'How Do Squirrels Find the Food they Hide?', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "6ckDOcVvz-k",
+    "title": "How Do Squirrels Find the Food they Hide? | How Animals Prepare for Winter | SciShow Kids",
+    "channel": "SciShow Kids",
+    "duration": "3:36"
    }
   },
   {
@@ -93136,7 +93806,17 @@
      "Buzzy's amazing fact: One person can have many roles at the same time, like being a child, a student, and a friend all in one day!",
      "Tonight, teach someone at home one thing from Grade 1 Social Studies 1: My Roles at Home and School — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 Social Studies 1: My Roles at Home and School'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Communities for Kids - Types of Communities'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "lGC0zxgRNJQ",
+    "title": "Communities for Kids - Types of Communities | Social Studies for Kids | Kids Academy",
+    "channel": "Kids Academy",
+    "duration": "3:40"
    }
   },
   {
@@ -93400,7 +94080,17 @@
      "Buzzy's amazing fact: When you were a baby, grown ups did everything for you, but now you can do many jobs all by yourself!",
      "Tonight, teach someone at home one thing from Grade 1 Social Studies 2: My Responsibilities — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 Social Studies 2: My Responsibilities'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Clean Up Song'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "SFE0mMWbA-Y",
+    "title": "Clean Up Song | Kids Song for Tidying Up | Super Simple Songs",
+    "channel": "Super Simple Songs - Kids Songs",
+    "duration": "1:50"
    }
   },
   {
@@ -94452,7 +95142,17 @@
      "Buzzy's amazing fact: Mail carriers walk or drive long routes every day to bring letters and parcels to every home in the community!",
      "Tonight, teach someone at home one thing from Grade 1 Social Studies 6: Community Helpers and Services — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 Social Studies 6: Community Helpers and Services'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Community Helpers for Kids'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "jt2q1cHsH6E",
+    "title": "Community Helpers for Kids | Jobs & Occupations for Preschool and Kindergarten | Kids Academy",
+    "channel": "Kids Academy",
+    "duration": "4:17"
    }
   },
   {
@@ -94976,7 +95676,17 @@
      "Buzzy's amazing fact: A community needs many different places, because people need places to live, learn, shop, play, and get help!",
      "Tonight, teach someone at home one thing from Grade 1 Social Studies 8: Places in My Community — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Social Studies 8: Places in My Community', and it shows the ideas in a fun way.",
+     "The video was called 'Your Community'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "NR7z9FbUf5k",
+    "title": "Your Community | Types of Community - Social Studies for Kids | Kids Academy",
+    "channel": "Kids Academy",
+    "duration": "4:15"
    }
   },
   {
@@ -95238,7 +95948,17 @@
      "Buzzy's amazing fact: Every good map has a title, so you know right away what place the map is showing!",
      "Tonight, teach someone at home one thing from Grade 1 Social Studies 9: Maps Show Where Things Are — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 Social Studies 9: Maps Show Where Things Are'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'The Prepositions Song'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "xyMrLQ4ZI-4",
+    "title": "The Prepositions Song | English Songs | Scratch Garden",
+    "channel": "Scratch Garden",
+    "duration": "2:20"
    }
   },
   {
@@ -95762,7 +96482,17 @@
      "Buzzy's amazing fact: Bees move all day long as they fly from flower to flower looking for food",
      "Tonight, teach someone at home one thing from Grade 1 Health & PE 1: Move Every Day — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 Health & PE 1: Move Every Day'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Move Those Muscles!'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "T_MgtB6vyfo",
+    "title": "Move Those Muscles! | Count Forward and Backward to 10 | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "3:51"
    }
   },
   {
@@ -96024,7 +96754,17 @@
      "Buzzy's amazing fact: A warm up is like waking your muscles up gently before they do big work",
      "Tonight, teach someone at home one thing from Grade 1 Health & PE 2: Warm Up, Cool Down, and Notice Your Body — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 Health & PE 2: Warm Up, Cool Down, and Notice Your Body'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Count to 100 and Workout'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "NWHc9MdkhWY",
+    "title": "Count to 100 and Workout | Workout and Count Song | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "3:32"
    }
   },
   {
@@ -96286,7 +97026,17 @@
      "Buzzy's amazing fact: Flamingos can stand on one leg for a very long time, even while they sleep",
      "Tonight, teach someone at home one thing from Grade 1 Health & PE 3: Balance, Move, and Stop Safely — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Health & PE 3: Balance, Move, and Stop Safely', and it shows the ideas in a fun way.",
+     "The video was called 'The Dance Freeze Song'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "A1vdKfXlB_g",
+    "title": "The Dance Freeze Song | Freeze Dance | Scratch Garden",
+    "channel": "Scratch Garden",
+    "duration": "4:32"
    }
   },
   {
@@ -97072,7 +97822,17 @@
      "Buzzy's amazing fact: Carrots help you see well, and they make a crunchy and healthy snack",
      "Tonight, teach someone at home one thing from Grade 1 Health & PE 6: Food Gives Us Power — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Health & PE 6: Food Gives Us Power', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'Good Foods', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "5dR22hbln6w",
+    "title": "Good Foods | Healthy Foods Song for Kids | Jack Hartmann",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "3:00"
    }
   },
   {
@@ -97334,7 +98094,17 @@
      "Buzzy's amazing fact: Your nose can smell about a trillion different scents, far more than you could ever count",
      "Tonight, teach someone at home one thing from Grade 1 Health & PE 7: My Senses and My Body — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Health & PE 7: My Senses and My Body', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'I Have Five Senses Jack Hartmann Senses Song', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "tzqx39K2omc",
+    "title": "I Have Five Senses Jack Hartmann Senses Song",
+    "channel": "Jack Hartmann Kids Music Channel",
+    "duration": "2:53"
    }
   },
   {
@@ -97596,7 +98366,17 @@
      "Buzzy's amazing fact: Washing your hands with soap for as long as it takes to sing Happy Birthday twice kills most germs",
      "Tonight, teach someone at home one thing from Grade 1 Health & PE 8: Clean Hands, Healthy Habits — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Health & PE 8: Clean Hands, Healthy Habits', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'The Hand Washing Song 🧼', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "8lu587o8T3c",
+    "title": "The Hand Washing Song 🧼 | Healthy Habits Kids Song | Clean Routines for Kids | Super Simple Songs",
+    "channel": "Super Simple Songs - Kids Songs",
+    "duration": "2:42"
    }
   },
   {
@@ -98120,7 +98900,17 @@
      "Buzzy's amazing fact: Your brain and your feelings are part of your health, just like your heart and your muscles",
      "Tonight, teach someone at home one thing from Grade 1 Health & PE 10: Feelings, Friends, and Asking for Help — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Health & PE 10: Feelings, Friends, and Asking for Help', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'The Feelings Song', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "uos7eDRUokE",
+    "title": "The Feelings Song | Emotions Song | Scratch Garden",
+    "channel": "Scratch Garden",
+    "duration": "2:44"
    }
   },
   {
@@ -98382,7 +99172,17 @@
      "Buzzy's amazing fact: Bees do a special wiggle dance to tell other bees where to find flowers",
      "Tonight, teach someone at home one thing from Grade 1 Arts 1: Move Like a Dancer — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Arts 1: Move Like a Dancer', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'Walking Walking', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "fPMjnlTEZwU",
+    "title": "Walking Walking | featuring Noodle & Pals | Super Simple Songs",
+    "channel": "Super Simple Songs",
+    "duration": "1:40"
    }
   },
   {
@@ -100216,7 +101016,17 @@
      "Buzzy's amazing fact: When many voices sing the same song together, it is called singing in unison",
      "Tonight, teach someone at home one thing from Grade 1 Arts 8: Sing and Play Together — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Now let's watch a video that goes with our lesson, 'Grade 1 Arts 8: Sing and Play Together'. Watch closely, because it will help you with the questions coming next.",
+     "Did you spot something new in 'Boom Chicka Boom'? Wonderful. Keep it in your brain while we answer the questions."
     ]
+   },
+   "video": {
+    "youtube_id": "3fjdEEl0GjQ",
+    "title": "Boom Chicka Boom | Boom Chicka Boom Brain Breaks | Brain Breaks | Jack Hartmann",
+    "channel": "Jack Hartmann",
+    "duration": "3:56"
    }
   },
   {
@@ -100478,7 +101288,17 @@
      "Buzzy's amazing fact: Composers are people who make up music, and you can be a composer too",
      "Tonight, teach someone at home one thing from Grade 1 Arts 9: Make a Music Pattern — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Let's watch together. This video is all about our lesson, 'Grade 1 Arts 9: Make a Music Pattern', and it shows the ideas in a fun way.",
+     "The video was called 'Stomp Clap Dance - THE KIBOOMERS Preschool Movement Songs for Circle Time'. Tell your partner one thing it showed you."
     ]
+   },
+   "video": {
+    "youtube_id": "mrXbsRPgnvY",
+    "title": "Stomp Clap Dance - THE KIBOOMERS Preschool Movement Songs for Circle Time",
+    "channel": "The Kiboomers - Kids Music Channel",
+    "duration": "2:31"
    }
   },
   {
@@ -101002,7 +101822,17 @@
      "Buzzy's amazing fact: The artist Wassily Kandinsky loved to paint circles, lines, and bright colours dancing together",
      "Tonight, teach someone at home one thing from Grade 1 Arts 11: Lines, Shapes, and Colours — teaching is the best way to remember!",
      "Thank you for a wonderful lesson, Grade 1. Buzzy is proud of every one of you — see you next time!"
+    ],
+    "video": [
+     "Time to watch together! This video matches our lesson, 'Grade 1 Arts 11: Lines, Shapes, and Colours', so eyes on the screen and ears open, everyone.",
+     "Great watching! That video, 'The Lines Song', gave us even more ideas. Now let's try our questions."
     ]
+   },
+   "video": {
+    "youtube_id": "DQEVllmeWH4",
+    "title": "The Lines Song | Art Songs | Scratch Garden",
+    "channel": "Scratch Garden",
+    "duration": "2:32"
    }
   },
   {

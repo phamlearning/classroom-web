@@ -88,6 +88,18 @@
      (Dec 7 pass 2: a picture on every slide) */
   .screen-stage .slide-graphic { text-align:center; }
   .screen-stage .slide-graphic svg { max-height:22dvh; max-width:100%; height:auto; }
+  /* "Watch together" video slide (Dec 22, 2026): the same curated
+     YouTube embed the students see, sized to fit the one-screen
+     stage — the Buzzy-TV graphic rides small above the frame. */
+  .screen-stage .video-graphic svg { max-height:9dvh; }
+  .screen-stage .video-wrap { display:flex; justify-content:center; }
+  .screen-stage .video-frame { width:min(100%, 71dvh); aspect-ratio:16/9;
+          border:3px solid #233044; border-radius:12px; background:#000; }
+  .screen-stage .video-title { margin:4px 0 0; text-align:center;
+          font-weight:bold; font-size:clamp(14px, 2.4dvh, 19px);
+          color:#233044; }
+  .screen-stage .video-meta { margin:0; text-align:center;
+          color:#5a6b82; font-size:clamp(12px, 2dvh, 15px); }
   .screen-stage .story-ref { display:flex; gap:10px; align-items:stretch;
           background:#fff8e1; border:2px dashed #ffb703; border-radius:12px;
           padding:8px; max-height:19dvh; }
@@ -667,6 +679,18 @@ function stageHTML(b) {
     return `<p class="panel-label">Example</p>
       ${sv.graphic ? `<div class="slide-graphic">${sv.graphic}</div>` : ""}
       <div class="example">${esc(sv.example)}</div>`;
+  }
+  if (sv.kind === "video") {
+    const v = sv.video || {};
+    return `<p class="panel-label">Watch together</p>
+      ${sv.graphic ? `<div class="slide-graphic video-graphic">${sv.graphic}</div>` : ""}
+      <div class="video-wrap"><iframe class="video-frame"
+        src="https://www.youtube-nocookie.com/embed/${esc(v.youtube_id || "")}?rel=0"
+        title="${esc(v.title || "Lesson video")}" loading="lazy"
+        allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      ${v.title ? `<p class="video-title">${esc(v.title)}</p>` : ""}
+      ${v.channel ? `<p class="video-meta">${esc(v.channel)}${v.duration ? ` · ${esc(v.duration)}` : ""}</p>` : ""}`;
   }
   if (sv.kind === "question") {
     return questionStageHTML(sv);
