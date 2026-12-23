@@ -58,14 +58,15 @@ LESSON_BY_ID = {lesson["id"]: lesson for lesson in LESSONS}
 # The data file is an add-on — if it is missing or unreadable the
 # classroom runs exactly as before, just without worksheets.
 WORKSHEETS_BY_ID = {}
-try:
-    with open(os.path.join(BASE, "worksheets", "g1-worksheets.json"),
-              "r", encoding="utf-8") as f:
-        _ws_data = json.load(f)
-    WORKSHEETS_BY_ID = {e["lesson_id"]: e
-                        for e in _ws_data.get("lessons", [])}
-except Exception as _ws_err:  # never let the add-on break the classroom
-    print(f"worksheets not loaded: {_ws_err}")
+for _ws_name in ("g1-worksheets.json", "g3-worksheets.json"):
+    try:
+        with open(os.path.join(BASE, "worksheets", _ws_name),
+                  "r", encoding="utf-8") as f:
+            _ws_data = json.load(f)
+        for _e in _ws_data.get("lessons", []):
+            WORKSHEETS_BY_ID[_e["lesson_id"]] = _e
+    except Exception as _ws_err:  # never let the add-on break the room
+        print(f"worksheets not loaded ({_ws_name}): {_ws_err}")
 
 # Teacher login tokens: token -> True
 TEACHER_TOKENS = set()
