@@ -453,6 +453,7 @@
       <p>Slide: <span class="phase" id="live-slidepos">—</span></p>
       <button id="btn-sound" class="sound-btn" title="Celebration sounds are on — tap to turn them off" aria-label="Toggle celebration sounds">🔊</button>
       <button id="btn-live-ws" class="sound-btn hidden" title="Worksheets for this lesson" aria-label="Worksheets for this lesson">📄</button>
+      <button id="btn-students" class="sound-btn" title="Student progress records" aria-label="Student progress records">🎓</button>
       <button id="btn-end" class="danger">End class</button>
     </div>
 
@@ -531,7 +532,7 @@
 
     <div class="card sayask hidden" id="sayask-card">
       <h2>Say this — your script</h2>
-      <p class="note">Read these lines out loud, word for word. The script follows you as you move through the lesson — forwards and back.</p>
+      <p class="note">Read the script lines out loud, word for word. The ▸ TEACHING MOVE, ✓ CHECK and ⚠ WATCH FOR lines are moves for YOU — a question to ask the class, a check that they understood, and the common mistake to watch for on this exact slide. The script follows you as you move through the lesson — forwards and back.</p>
       <div id="sayask"></div>
     </div>
     <div class="card board-card">
@@ -549,6 +550,25 @@
       <p class="meta" id="summary-lesson"></p>
       <div id="summary"><p class="meta">No students joined.</p></div>
       <button id="btn-new-class">Start a new class</button>
+    </div>
+  </section>
+
+  <!-- STUDENTS (Dec 24, 2026): per-student progress records —
+       every lesson each student was taught, the date, and their
+       first-try score. Records live on the server; the Export
+       buttons download a backup (JSON / CSV) because the server's
+       disk is not permanent. -->
+  <section id="view-students" class="hidden scrollable">
+    <div class="card" style="width:100%; max-width:1100px; margin-left:auto; margin-right:auto;">
+      <h2>Student progress records</h2>
+      <p class="meta">Every student who has joined a class, the lessons they were taught, and when. Download a backup regularly — the server's storage resets when the site restarts or redeploys.</p>
+      <div class="btn-row">
+        <button id="btn-export-json" class="secondary">⬇ Export JSON</button>
+        <button id="btn-export-csv" class="secondary">⬇ Export CSV</button>
+        <button id="btn-students-back">◀ Back</button>
+      </div>
+      <div class="err" id="students-err"></div>
+      <div id="students-list" style="overflow-y:auto; margin-top:10px;"><p class="meta">Loading…</p></div>
     </div>
   </section>
 
@@ -596,7 +616,7 @@ function esc(s) {
   return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 function show(id) {
-  ["view-login", "view-setup", "view-live", "view-summary", "view-print"].forEach(v => $(v).classList.toggle("hidden", v !== id));
+  ["view-login", "view-setup", "view-live", "view-summary", "view-print", "view-students"].forEach(v => $(v).classList.toggle("hidden", v !== id));
   window.scrollTo(0, 0);
 }
 
@@ -899,12 +919,13 @@ function stageHTML(b) {
     const it = sv.opener_item;
     const opts = `<div class="static-opts" style="grid-template-columns:1fr">${it.choices.map(c =>
         `<div class="static-opt">${esc(c)}</div>`).join("")}</div>`;
+    const onum = sv.opener_number ? `Opening question ${sv.opener_number} of ${sv.opener_total} · ` : "";
     if (!sv.graphic) {
-      return `<p class="panel-label">First — what do you think? Guesses are never marked.</p>
+      return `<p class="panel-label">${onum}First — what do you think? Guesses are never marked.</p>
       <p class="big-q">${esc(it.q)}</p>
       ${opts}`;
     }
-    return `<p class="panel-label">First — what do you think? Guesses are never marked.</p>
+    return `<p class="panel-label">${onum}First — what do you think? Guesses are never marked.</p>
       <div class="slide-row"><div class="slide-textcol">
       <p class="big-q">${esc(it.q)}</p>
       ${opts}</div>
@@ -953,11 +974,12 @@ function stageHTML(b) {
     const v = sv.video || {};
     return `<p class="panel-label">Watch together</p>
       ${sv.graphic ? `<div class="slide-graphic video-graphic">${sv.graphic}</div>` : ""}
-      <div class="video-wrap"><iframe class="video-frame"
-        src="https://www.youtube-nocookie.com/embed/${esc(v.youtube_id || "")}?rel=0"
-        title="${esc(v.title || "Lesson video")}" loading="lazy"
-        allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
-        allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <div class="video-wrap"><div id="yt-teacher-slot"></div></div>
+      <div class="btn-row">
+        <button id="btn-video-play" class="secondary">▶ Play for the whole class</button>
+        <button id="btn-video-pause" class="secondary">⏸ Pause for the whole class</button>
+      </div>
+      <p class="static-note">Pressing play or pause here (or on the video itself) starts or pauses the video on EVERY student screen at the same position — no screen sharing needed. If a student's browser blocks it, their screen shows one big "Tap to watch" button and a single tap joins the class in sync.</p>
       ${v.title ? `<p class="video-title">${esc(v.title)}</p>` : ""}
       ${v.channel ? `<p class="video-meta">${esc(v.channel)}${v.duration ? ` · ${esc(v.duration)}` : ""}</p>` : ""}`;
   }
@@ -968,7 +990,9 @@ function stageHTML(b) {
 }
 function questionStageHTML(sv) {
   const q = sv.question;
-  let html = "";
+  /* Question numbers (Dec 24, 2026): every question slide carries
+     its number, in presentation order, on the teacher screen too. */
+  let html = `<p class="panel-label">Question ${q.number || (q.index + 1)} of ${q.total || ""}</p>`;
   if (sv.passage_ref) {
     html += `<div class="story-ref"><div class="story-tag">THE STORY</div>
       ${sv.passage_ref.graphic ? `<div class="story-scene">${sv.passage_ref.graphic}</div>` : ""}
@@ -1453,6 +1477,11 @@ async function pollBoard() {
     screenSlide = b.slide;
     screenLesson = b.lesson_id || "";
     $("screen-stage").innerHTML = stageHTML(b);
+    if (b.slide_view && b.slide_view.kind === "video") {
+      mountTeacherPlayer(b.slide_view.video);
+    } else {
+      teacherPlayer = null; teacherPlayerId = "";
+    }
   }
   /* Marker board: adopt the server's strokes when the slide or the
      revision changed — never while the teacher is mid-stroke. */
@@ -1516,6 +1545,148 @@ async function pollBoard() {
   }
   $("board").innerHTML = statsTable(b.students, true);
 }
+
+/* ---------- video sync — teacher side (Dec 24, 2026) ----------
+   The teacher's player is a real YouTube IFrame-API player. Its
+   play/pause events (from the buttons below the video OR from the
+   video's own controls) are posted to /api/teacher/video; the
+   server stores them in the class video state and every student
+   page drives its own embed to the same position. */
+let ytApiPromiseT = null;
+function loadYouTubeAPIT() {
+  if (window.YT && YT.Player) return Promise.resolve();
+  if (ytApiPromiseT) return ytApiPromiseT;
+  ytApiPromiseT = new Promise(res => {
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); res(); };
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+  });
+  return ytApiPromiseT;
+}
+let teacherPlayer = null;
+let teacherPlayerId = "";
+let teacherPlayerReady = false;
+async function videoPost(action, position) {
+  try {
+    await api("/api/teacher/video", {
+      method: "POST",
+      body: JSON.stringify({code: liveCode, action,
+                            position: Math.max(0, position || 0)})
+    });
+  } catch (e) { /* the next poll still shows the class the slide */ }
+}
+function wireVideoButtons() {
+  /* Wired at render time — NOT inside the player onReady — so the
+     class sync works even while (or if) the YouTube API is slow:
+     every press posts the sync state to the server immediately, and
+     also drives the local player when it is ready. */
+  const play = $("btn-video-play"), pause = $("btn-video-pause");
+  if (play && !play.dataset.wired) {
+    play.dataset.wired = "1";
+    play.addEventListener("click", () => {
+      let pos = 0;
+      try { if (teacherPlayerReady) { pos = teacherPlayer.getCurrentTime(); teacherPlayer.playVideo(); } } catch (e) {}
+      videoPost("play", pos);
+    });
+  }
+  if (pause && !pause.dataset.wired) {
+    pause.dataset.wired = "1";
+    pause.addEventListener("click", () => {
+      let pos = 0;
+      try { if (teacherPlayerReady) { pos = teacherPlayer.getCurrentTime(); teacherPlayer.pauseVideo(); } } catch (e) {}
+      videoPost("pause", pos);
+    });
+  }
+}
+async function mountTeacherPlayer(video) {
+  const slot = $("yt-teacher-slot");
+  if (!slot || !video || !video.youtube_id) return;
+  if (teacherPlayer && teacherPlayerId === video.youtube_id) return;
+  teacherPlayerId = video.youtube_id;
+  teacherPlayerReady = false;
+  wireVideoButtons();
+  const apiOk = await Promise.race([
+    loadYouTubeAPIT().then(() => true),
+    new Promise(res => setTimeout(() => res(false), 6000))]);
+  if (!$("yt-teacher-slot")) return;  // teacher moved on
+  if (!apiOk) {
+    /* Fallback: a plain embed the teacher can play directly; the
+       Play/Pause buttons still sync the class (students with a
+       working API player follow; the rest use their own controls). */
+    slot.innerHTML = `<iframe class="video-frame"
+      src="https://www.youtube-nocookie.com/embed/${video.youtube_id}?rel=0"
+      title="Lesson video" loading="lazy"
+      allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+      allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    return;
+  }
+  teacherPlayer = new YT.Player("yt-teacher-slot", {
+    videoId: video.youtube_id,
+    host: "https://www.youtube-nocookie.com",
+    playerVars: { rel: 0, enablejsapi: 1, playsinline: 1 },
+    events: {
+      onReady: () => {
+        teacherPlayerReady = true;
+        const frame = document.querySelector("#yt-teacher-slot");
+        if (frame) frame.classList.add("video-frame");
+      },
+      onStateChange: e => {
+        try {
+          if (e.data === 1) videoPost("play", teacherPlayer.getCurrentTime());
+          else if (e.data === 2) videoPost("pause", teacherPlayer.getCurrentTime());
+        } catch (err) { /* player mid-teardown */ }
+      }
+    }
+  });
+}
+
+/* ---------- student progress records (Dec 24, 2026) ---------- */
+let studentsReturnView = "view-live";
+async function openStudents() {
+  studentsReturnView = $("view-live").classList.contains("hidden")
+    ? "view-setup" : "view-live";
+  show("view-students");
+  $("students-err").textContent = "";
+  try {
+    const d = await api("/api/teacher/students");
+    const rows = d.students || [];
+    if (!rows.length) {
+      $("students-list").innerHTML =
+        '<p class="meta">No student records yet — records appear here after a student answers a question in a live class.</p>';
+      return;
+    }
+    let html = `<table><tr><th>Student</th><th class="num">Lessons completed</th>
+      <th>Last lesson taught</th><th class="num">Date</th><th class="num">Last score</th></tr>`;
+    for (const r of rows) {
+      html += `<tr><td>${esc(r.name)}</td>
+        <td class="num">${r.lessons_completed}</td>
+        <td>${esc(r.last_lesson_title)}</td>
+        <td class="num">${esc(r.last_date)}</td>
+        <td class="num">${r.last_score_pct}%</td></tr>`;
+    }
+    $("students-list").innerHTML = html + "</table>";
+  } catch (e) { $("students-err").textContent = e.message; }
+}
+$("btn-students").addEventListener("click", openStudents);
+$("btn-students-back").addEventListener("click", () => show(studentsReturnView));
+async function exportProgress(fmt) {
+  try {
+    const r = await fetch("/api/teacher/students/export?format=" + fmt, {
+      headers: {"X-Teacher-Token": token}
+    });
+    if (!r.ok) throw new Error("Export failed");
+    const blob = await r.blob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "student-progress." + fmt;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  } catch (e) { $("students-err").textContent = e.message; }
+}
+$("btn-export-json").addEventListener("click", () => exportProgress("json"));
+$("btn-export-csv").addEventListener("click", () => exportProgress("csv"));
 
 // If we already have a token this session, skip the PIN screen.
 if (token) { loadSetup().catch(() => show("view-login")); }

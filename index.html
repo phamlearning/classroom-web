@@ -200,6 +200,21 @@
           border:3px solid #233044; border-radius:12px; background:#000; }
   .video-title { margin:0; text-align:center; font-weight:bold;
           font-size:clamp(15px, 2.6dvh, 20px); color:#233044; }
+  /* Video sync (Dec 24, 2026): the teacher's play/pause drives this
+     student's own player through the class video state. If the
+     browser blocks programmatic play with sound, one big friendly
+     tap overlay starts the video in sync — never a frozen frame
+     with no cue. */
+  .video-sync-wrap { position:relative; flex:0 1 auto; min-height:0;
+          display:flex; justify-content:center; }
+  .video-tap { position:absolute; inset:0; z-index:5; display:flex;
+          flex-direction:column; align-items:center; justify-content:center;
+          gap:8px; background:rgba(35,48,68,.72); color:#fff;
+          border-radius:12px; font-size:clamp(22px, 4.4dvh, 34px);
+          font-weight:bold; text-align:center; padding:16px;
+          width:100%; min-height:120px; }
+  .video-tap .tap-sub { font-size:clamp(14px, 2.6dvh, 19px);
+          font-weight:normal; }
   .video-meta { margin:0; text-align:center; color:#5a6b82;
           font-size:clamp(13px, 2.2dvh, 16px); }
   /* opener layout: question on top, then a row — scene picture on
@@ -620,11 +635,12 @@ function factPopup(fact) {
    picker, no way to tap ahead. A student can only tap a prediction
    on the released opener slide and answer the released question —
    then wait for the teacher. */
-function renderOpenerSlide(box, item, index, graphic) {
+function renderOpenerSlide(box, item, index, graphic, number, total) {
   const picked = classState.picks[index];
+  const numLabel = number ? `Opening question ${number}${total ? ` of ${total}` : ""} · ` : "";
   box.innerHTML =
     `<div class="panel"><div class="panel-inner">
-       <p class="panel-label">First — what do <b>you</b> think? Guesses are never marked.</p>
+       <p class="panel-label">${numLabel}First — what do <b>you</b> think? Guesses are never marked.</p>
        <div class="opener-head">${beeSVG("bee-sm")}<div class="bubble">Think about it!</div></div>
        <p class="big-q">${esc(item.q)}</p>
        <div class="opener-row">
@@ -641,7 +657,7 @@ function renderOpenerSlide(box, item, index, graphic) {
   box.querySelectorAll("[data-pick]").forEach(b =>
     b.addEventListener("click", () => {
       classState.picks[index] = b.getAttribute("data-pick");
-      renderOpenerSlide(box, item, index, graphic);
+      renderOpenerSlide(box, item, index, graphic, number, total);
     }));
 }
 function slidePanelHTML(s) {
@@ -677,11 +693,11 @@ function slidePanelHTML(s) {
     return `<div class="panel"><div class="panel-inner">
       <p class="panel-label">Watch together</p>
       ${s.graphic ? `<div class="slide-graphic video-graphic">${s.graphic}</div>` : ""}
-      <div class="video-wrap"><iframe class="video-frame"
-        src="https://www.youtube-nocookie.com/embed/${esc(v.youtube_id || "")}?rel=0"
-        title="${esc(v.title || "Lesson video")}" loading="lazy"
-        allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
-        allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <div class="video-sync-wrap"><div id="yt-student-slot"></div>
+      <button type="button" id="video-tap" class="video-tap hidden">
+        <span>▶ Tap to watch</span>
+        <span class="tap-sub">Your teacher started the video — tap once and it plays right where the class is.</span>
+      </button></div>
       ${v.title ? `<p class="video-title">${esc(v.title)}</p>` : ""}
       ${v.channel ? `<p class="video-meta">${esc(v.channel)}${v.duration ? ` · ${esc(v.duration)}` : ""}</p>` : ""}
     </div></div>`;
@@ -859,6 +875,9 @@ async function pollClass() {
      question, and each celebration plays exactly once. */
   updateBoardOverlay(s);
   playEvents(s);
+  /* Video sync rides every poll too: the teacher's play/pause must
+     reach this screen even though the slide itself did not change. */
+  syncStudentVideo(s);
 }
 
 /* The teacher's marker board, drawn over the current slide. Strokes
@@ -1094,7 +1113,8 @@ function renderClass(s) {
   if (s.phase === "teach") {
     /* Show ONLY the slide the teacher has released — nothing else. */
     if (s.slide_kind === "opener") {
-      renderOpenerSlide(body, s.opener_item, s.opener_index, s.graphic);
+      renderOpenerSlide(body, s.opener_item, s.opener_index, s.graphic,
+                        s.opener_number, s.opener_total);
       return;
     }
     body.innerHTML = slidePanelHTML(s);
@@ -1173,6 +1193,127 @@ async function classAnswer(qIndex, choice, btn) {
   } catch (e) {
     $("cls-msg").innerHTML = `<p class="err">${esc(e.message)}</p>`;
   }
+}
+
+
+/* ---------- video sync (Dec 24, 2026) ----------
+   The teacher presses play/pause on the "Watch together" slide; the
+   server records it in the class video state {action, position, seq,
+   updated_at} (payload key "video_state"); this page polls it and
+   drives its OWN YouTube embed (IFrame API) to the matching
+   position — no screen sharing. Autoplay-with-sound is blocked by
+   some browsers until the student taps: if a programmatic play does
+   not take, the big "Tap to watch" overlay appears and one tap
+   starts the video in sync. */
+let ytApiPromise = null;
+function loadYouTubeAPI() {
+  if (window.YT && YT.Player) return Promise.resolve();
+  if (ytApiPromise) return ytApiPromise;
+  ytApiPromise = new Promise(res => {
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); res(); };
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+  });
+  return ytApiPromise;
+}
+let studentPlayer = null;
+let studentPlayerId = "";
+let studentPlayerReady = false;
+let lastVideoSeq = -1;
+let pendingVideoState = null;
+
+function videoTargetPosition(vs) {
+  let pos = Number(vs.position || 0);
+  if (vs.action === "play" && vs.updated_at) {
+    pos += Math.max(0, Date.now() / 1000 - Number(vs.updated_at));
+  }
+  return pos;
+}
+function showVideoTap(show) {
+  const b = $("video-tap");
+  if (b) b.classList.toggle("hidden", !show);
+}
+function applyStudentVideo(vs) {
+  if (!studentPlayer || !studentPlayerReady || !vs) return;
+  lastVideoSeq = vs.seq;
+  try {
+    const target = videoTargetPosition(vs);
+    const cur = studentPlayer.getCurrentTime ? studentPlayer.getCurrentTime() : 0;
+    if (Math.abs(cur - target) > 1.5) studentPlayer.seekTo(target, true);
+    if (vs.action === "play") {
+      studentPlayer.playVideo();
+      setTimeout(() => {
+        try {
+          if (studentPlayer && studentPlayer.getPlayerState &&
+              studentPlayer.getPlayerState() !== 1) showVideoTap(true);
+        } catch (e) { /* player gone */ }
+      }, 900);
+    } else {
+      studentPlayer.pauseVideo();
+      showVideoTap(false);
+    }
+  } catch (e) { /* a half-built player must never break the class */ }
+}
+async function syncStudentVideo(s) {
+  const slot = $("yt-student-slot");
+  if (!slot) {
+    studentPlayer = null; studentPlayerId = ""; lastVideoSeq = -1;
+    return;
+  }
+  if (s.slide_kind !== "video") return;
+  const vid = (s.video && s.video.youtube_id) || "";
+  const vs = s.video_state || null;
+  if (vs) pendingVideoState = vs;
+  if (!vid) return;
+  if (studentPlayer && studentPlayerId === vid) {
+    if (vs && vs.seq !== lastVideoSeq) applyStudentVideo(vs);
+    return;
+  }
+  studentPlayerId = vid;
+  studentPlayerReady = false;
+  const apiOk = await Promise.race([
+    loadYouTubeAPI().then(() => true),
+    new Promise(res => setTimeout(() => res(false), 6000))]);
+  if (!$("yt-student-slot")) return;
+  if (!apiOk) {
+    /* Fallback: if the YouTube API script itself cannot load, show
+       a plain embed so the student can still watch (they press the
+       video's own play button; teacher sync cannot drive this
+       fallback player, but nobody is left staring at a blank box). */
+    $("yt-student-slot").innerHTML =
+      `<iframe class="video-frame"
+        src="https://www.youtube-nocookie.com/embed/${vid}?rel=0"
+        title="Lesson video" loading="lazy"
+        allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    studentPlayerId = vid + ":fallback";
+    return;
+  }
+  studentPlayer = new YT.Player("yt-student-slot", {
+    videoId: vid,
+    host: "https://www.youtube-nocookie.com",
+    playerVars: { rel: 0, enablejsapi: 1, playsinline: 1 },
+    events: {
+      onReady: () => {
+        studentPlayerReady = true;
+        const frame = document.querySelector("#yt-student-slot");
+        if (frame) frame.classList.add("video-frame");
+        const tap = $("video-tap");
+        if (tap) tap.addEventListener("click", () => {
+          showVideoTap(false);
+          if (pendingVideoState) {
+            try {
+              studentPlayer.seekTo(videoTargetPosition(pendingVideoState), true);
+              studentPlayer.playVideo();
+            } catch (e) { /* ignore */ }
+          }
+        });
+        if (pendingVideoState) applyStudentVideo(pendingVideoState);
+      }
+    }
+  });
 }
 
 /* ---------- view switching ---------- */

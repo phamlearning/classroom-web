@@ -16,12 +16,16 @@ live in config.json next to this file.
 """
 
 import copy
+import csv
+import io
 import json
 import os
 import re
 import secrets
 import string
 import threading
+import time
+from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
@@ -48,6 +52,123 @@ def save_config(cfg):
 
 
 CONFIG = load_config()
+
+
+# ------------------------------------------------------------------
+# Student progress records (Dec 24, 2026 — Kevin: "have a system to
+# record each student's progress and what lesson was last taught to
+# them"). One record per student (keyed by their first name, lower-
+# cased), holding every lesson they were taught in a live class:
+# the date, how many questions they attempted, how many they got
+# right first try, and their score. Updated whenever a student
+# answers, whenever the teacher switches lesson, and when the class
+# ends. Persisted to student_progress.json next to this file.
+# NOTE: on Render's free tier the disk is EPHEMERAL — this file is
+# lost on redeploy/restart. The teacher console's Students view has
+# Export buttons (JSON / CSV) so Kevin can download a backup.
+# ------------------------------------------------------------------
+PROGRESS_PATH = os.path.join(BASE, "student_progress.json")
+PROGRESS_LOCK = threading.Lock()
+
+
+def _today_str():
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("America/Toronto")).date().isoformat()
+    except Exception:
+        return datetime.now().date().isoformat()
+
+
+def load_progress():
+    try:
+        with open(PROGRESS_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict) and isinstance(data.get("students"), dict):
+            return data
+    except Exception:
+        pass
+    return {"students": {}}
+
+
+PROGRESS = load_progress()
+
+
+def save_progress():
+    try:
+        tmp = PROGRESS_PATH + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(PROGRESS, f, indent=1)
+        os.replace(tmp, PROGRESS_PATH)
+    except Exception as err:  # never let bookkeeping break a class
+        print(f"progress save failed: {err}")
+
+
+def record_progress(cls):
+    """Upsert every joined student's results for every lesson this
+    class has covered (the current lesson plus any parked in
+    cls['saved'] from mid-class lesson switches)."""
+    today = _today_str()
+    jobs = [(cls["lesson_id"], None)]
+    for lid, parked in (cls.get("saved") or {}).items():
+        if lid != cls["lesson_id"]:
+            jobs.append((lid, parked))
+    with PROGRESS_LOCK:
+        for lid, parked in jobs:
+            lesson = LESSON_BY_ID.get(lid)
+            if not lesson:
+                continue
+            for sid, st in cls["students"].items():
+                per_q = st["per_q"] if parked is None else \
+                    parked["per_q"].get(sid, {})
+                stats = student_stats(cls, st, lesson=lesson, per_q=per_q)
+                if stats["answered"] == 0 and not any(
+                        rec["attempts"] for rec in per_q.values()):
+                    continue  # nothing attempted yet — no record
+                key = st["name"].strip().lower()
+                rec = PROGRESS["students"].setdefault(key, {
+                    "name": st["name"], "lessons": {},
+                    "last_lesson_id": "", "last_lesson_title": "",
+                    "last_date": "", "last_score_pct": 0,
+                    "lessons_completed": 0})
+                rec["name"] = st["name"]
+                rec["lessons"][lid] = {
+                    "lesson_id": lid,
+                    "lesson_title": lesson["title"],
+                    "date": today,
+                    "answered": stats["answered"],
+                    "attempts": sum(r["attempts"]
+                                    for r in per_q.values()),
+                    "total_questions": stats["total_questions"],
+                    "first_try_correct": stats["first_try_correct"],
+                    "score_pct": stats["score_pct"],
+                    "finished": stats["finished"],
+                }
+                rec["last_lesson_id"] = lid
+                rec["last_lesson_title"] = lesson["title"]
+                rec["last_date"] = today
+                rec["last_score_pct"] = stats["score_pct"]
+                rec["lessons_completed"] = len(rec["lessons"])
+        save_progress()
+
+
+def progress_rows():
+    rows = []
+    for rec in PROGRESS["students"].values():
+        rows.append({
+            "name": rec["name"],
+            "lessons_completed": rec.get("lessons_completed",
+                                         len(rec.get("lessons", {}))),
+            "last_lesson_id": rec.get("last_lesson_id", ""),
+            "last_lesson_title": rec.get("last_lesson_title", ""),
+            "last_date": rec.get("last_date", ""),
+            "last_score_pct": rec.get("last_score_pct", 0),
+            "lessons": [rec["lessons"][k] for k in sorted(
+                rec.get("lessons", {}),
+                key=lambda k: rec["lessons"][k].get("date", ""))],
+        })
+    rows.sort(key=lambda r: r["name"].lower())
+    return rows
+
 
 with open(os.path.join(BASE, "lessons.json"), "r", encoding="utf-8") as f:
     LESSONS = json.load(f)["lessons"]
@@ -385,7 +506,7 @@ STORY_POINTERS = [
 ]
 
 
-def slide_say(lesson, slide):
+def _slide_say_base(lesson, slide):
     """The 'Say this' script step for ONE slide. The say scripts are
     written as ordered line sequences that follow the slide order, so
     each slide displays its OWN line(s) — the prompt changes every
@@ -481,6 +602,10 @@ def slide_say(lesson, slide):
         qs = s.get("questions", [])
         qi = slide["index"]
         lines = list(qs[qi]) if 0 <= qi < len(qs) else []
+        # Teaching moves go BEFORE the story pointer: the per-slide
+        # test pins the pointer as the card's last line on reading
+        # lessons.
+        lines = enrich_say_lines(lesson, slide, lines)
         if lesson.get("passage"):
             lines.append(STORY_POINTERS[qi % len(STORY_POINTERS)]
                          .format(n=qi + 1))
@@ -489,6 +614,206 @@ def slide_say(lesson, slide):
         return {"label": f"Question {qi + 1} — {kind_label} — say this",
                 "lines": lines}
     return {"label": "", "lines": []}
+
+
+
+
+
+def slide_say(lesson, slide):
+    """_slide_say_base + the Dec 24, 2026 teaching-move enrichment.
+    Question slides are enriched inside _slide_say_base itself (so
+    the story pointer stays last); every other slide kind gets its
+    moves appended here."""
+    step = _slide_say_base(lesson, slide)
+    if slide["kind"] == "question":
+        return step
+    return {"label": step.get("label", ""),
+            "lines": enrich_say_lines(lesson, slide,
+                                       step.get("lines") or [])}
+
+
+# ------------------------------------------------------------------
+# "Say this" TEACHING-MOVE enrichment (Dec 24, 2026 — Kevin: "the
+# notes for teacher to say are too boring and it doesn't add any
+# value to the teaching"). The written script lines stay as the
+# read-aloud core; slide_say() now APPENDS content-derived teaching
+# moves to every slide, built from THAT slide's own content (its
+# question, correct answer, explanation, teach sentence, example,
+# passage or video title):
+#   * a hook / question to ask the class,
+#   * a think moment (wait time before anyone answers),
+#   * a check-for-understanding prompt,
+#   * a common-mistake heads-up (for question slides, built from a
+#     real wrong option in that question).
+# Phrasing rotates by a per-lesson/per-slide variant index so the
+# same template is never stamped verbatim across slides. The moves
+# are prefixed so the teacher can tell them apart from the script.
+# ------------------------------------------------------------------
+MOVE = "\u25b8 TEACHING MOVE \u2014 "
+CHECK = "\u2713 CHECK \u2014 "
+WATCH = "\u26a0 WATCH FOR \u2014 "
+
+
+def _short(text, limit=110):
+    text = re.sub(r"\s+", " ", str(text)).strip()
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0]
+    return cut + "\u2026"
+
+
+def _variant(lesson, slide, salt):
+    h = sum(ord(c) for c in lesson["id"]) + slide.get("index", 0) * 7 \
+        + len(lesson["id"]) + salt
+    return h
+
+
+def _correct_answer_text(q):
+    kind = question_kind(q)
+    if kind == "mc":
+        opts = q.get("options") or []
+        a = q.get("answer")
+        if isinstance(a, int) and 0 <= a < len(opts):
+            return str(opts[a])
+        return ""
+    if kind in ("type", "drag"):
+        return str(q.get("answer_text") or "")
+    if kind == "match":
+        return "every pair matched correctly"
+    return ""
+
+
+def _wrong_option_text(q):
+    if question_kind(q) != "mc":
+        return ""
+    opts = q.get("options") or []
+    a = q.get("answer")
+    wrongs = [str(o) for i, o in enumerate(opts) if i != a]
+    return wrongs[0] if wrongs else ""
+
+
+def enrich_say_lines(lesson, slide, lines):
+    """Append the teaching moves for ONE slide to its script lines.
+    Returns a NEW list; the stored lesson data is never mutated."""
+    kind = slide["kind"]
+    v = _variant(lesson, slide, 0)
+    out = list(lines)
+    topic = lesson.get("topic") or lesson.get("title") or "this lesson"
+    if kind == "question":
+        qi = slide["index"]
+        q = lesson["questions"][qi]
+        qtext = _short(q.get("q", ""), 130)
+        ans = _correct_answer_text(q)
+        explain = _short(q.get("explain", ""), 150)
+        hooks = [
+            f"Before anyone taps, ask: \u201c{qtext}\u201d Give the class "
+            "ten quiet seconds to think \u2014 hands down, brains on.",
+            f"Read it out, then pause: \u201c{qtext}\u201d Whisper the "
+            "answer to yourself first \u2014 no calling out yet.",
+            f"Ask the class to predict before they answer: "
+            f"\u201c{qtext}\u201d Think-pair-share: tell your partner "
+            "your idea and why.",
+            f"Slow this one down: \u201c{qtext}\u201d Ask: what is this "
+            "question really asking us to find?",
+        ]
+        out.append(MOVE + hooks[v % len(hooks)])
+        if ans:
+            checks = [
+                f"When most screens are done, ask a volunteer: "
+                f"\u201cWhy is \u2018{ans}\u2019 right?\u201d The lesson's "
+                f"own explanation: {explain}",
+                f"Check understanding, don't just check answers: ask "
+                f"someone to explain how they got \u2018{ans}\u2019. "
+                f"Key idea: {explain}",
+                f"Ask the class to prove it: \u201cShow me the step that "
+                f"gives \u2018{ans}\u2019.\u201d Listen for this: {explain}",
+            ]
+            out.append(CHECK + checks[(v // 3) % len(checks)])
+        wrong = _wrong_option_text(q)
+        if wrong:
+            slips = [
+                f"A common slip on this one is picking \u2018{wrong}\u2019. "
+                "If you see it, ask that student to talk through their "
+                "first step out loud.",
+                f"Watch for \u2018{wrong}\u2019 \u2014 it is the trap answer "
+                "here. Ask anyone who picked it what the question "
+                "asked for, word by word.",
+                f"If \u2018{wrong}\u2019 shows up, don't just correct it: "
+                "ask the class what makes it tempting, then what makes "
+                "it wrong.",
+            ]
+            out.append(WATCH + slips[(v // 5) % len(slips)])
+    elif kind == "teach":
+        sentences = split_sentences(lesson["teach"])
+        i = slide["index"]
+        sent = _short(sentences[i], 130) if i < len(sentences) else ""
+        hooks = [
+            f"Hook it first: ask \u201cWhat do you already know about "
+            f"this?\u201d then teach: \u201c{sent}\u201d",
+            f"Ask the class to guess what comes next, then reveal: "
+            f"\u201c{sent}\u201d",
+            f"Make them curious: \u201cListen for the most important "
+            f"words in this sentence.\u201d Then say: \u201c{sent}\u201d",
+        ]
+        out.append(MOVE + hooks[v % len(hooks)])
+        checks = [
+            "Check: thumbs up if you can say that idea in your own "
+            "words, thumbs sideways if you're not sure yet \u2014 reteach "
+            "the sideways thumbs with a different example.",
+            "Check: ask one student to give their OWN example of that "
+            "idea. If they can't yet, give yours and ask them to "
+            "change one part of it.",
+            "Check: \u201cTell your partner one thing you just learned "
+            "about " + str(topic) + ".\u201d Listen in for the key words.",
+        ]
+        out.append(CHECK + checks[(v // 3) % len(checks)])
+    elif kind == "example":
+        ex = _short(lesson.get("example", ""), 130)
+        out.append(MOVE + "Work it TOGETHER, don't just show it: cover "
+                   "the last step and ask the class to predict it "
+                   f"before you reveal it. The example: \u201c{ex}\u201d")
+        out.append(CHECK + "Ask: \u201cWhich step was the tricky one?\u201d "
+                   "That answer tells you exactly what to practise in "
+                   "the questions coming up.")
+    elif kind == "opener":
+        item = (lesson.get("opener") or [{}])[slide["index"]] \
+            if slide["index"] < len(lesson.get("opener") or []) else {}
+        oq = _short(item.get("q", ""), 130)
+        out.append(MOVE + f"Use the guesses: ask two students WHY they "
+                   f"picked their answer to \u201c{oq}\u201d \u2014 the "
+                   "reasons matter more than being right at this point.")
+        out.append(CHECK + "Remember who guessed what \u2014 you will "
+                   "come back to these guesses at the reveal and ask "
+                   "who changed their mind and why.")
+    elif kind == "connect":
+        out.append(MOVE + "Ask the class: \u201cWho changed their mind "
+                   "from your first guess \u2014 and what changed it?\u201d "
+                   "Celebrate the changers: changing your mind on new "
+                   "evidence is real learning.")
+    elif kind == "passage":
+        first = _short(split_sentences(lesson.get("passage", "") or
+                                        [""])[0], 130)
+        out.append(MOVE + "Before reading, ask: \u201cWhat do you think "
+                   f"this passage will be about?\u201d It opens: "
+                   f"\u201c{first}\u201d")
+        out.append(CHECK + "After reading, ask a student to retell the "
+                   "passage in ONE sentence. If they can, the class is "
+                   "ready for the questions.")
+    elif kind == "graphic":
+        out.append(MOVE + "Use the picture: ask \u201cWhat do you notice? "
+                   "What do you wonder?\u201d Give it twenty seconds "
+                   "before you explain anything \u2014 let them find the "
+                   f"idea from {topic} in the picture themselves.")
+    elif kind == "video":
+        vtitle = (lesson.get("video") or {}).get("title", "the video")
+        out.append(MOVE + f"Set a job before you press play: "
+                   f"\u201cWatch \u2018{vtitle}\u2019 and listen for one "
+                   "thing we learned today.\u201d Press Play for class "
+                   "on your screen \u2014 it starts on every student "
+                   "screen at the same time.")
+        out.append(CHECK + "When it ends, ask: \u201cWhat was the one "
+                   "thing you heard that matches our lesson?\u201d")
+    return out
 
 
 def current_say(cls, lesson):
@@ -530,6 +855,11 @@ def slide_view(lesson, idx):
     if kind == "opener":
         out["opener_item"] = lesson["opener"][slide["index"]]
         out["opener_index"] = slide["index"]
+        # Question numbers (Dec 24, 2026 — Kevin: "put question
+        # numbers on each question"): opener questions are numbered
+        # too, in presentation order.
+        out["opener_number"] = slide["index"] + 1
+        out["opener_total"] = len(lesson["opener"])
         # Slide graphic (Dec 7 pass 2): every opener item carries its
         # own scene, drawn beside Buzzy by both clients.
         if lesson["opener"][slide["index"]].get("graphic"):
@@ -568,7 +898,12 @@ def slide_view(lesson, idx):
         qi = slide["index"]
         pq = public_question(lesson["questions"][qi])
         pq["index"] = qi
+        pq["number"] = qi + 1
+        pq["total"] = len(lesson["questions"])
+        pq["label"] = f"Question {qi + 1} of {len(lesson['questions'])}"
         out["question"] = pq
+        out["question_number"] = qi + 1
+        out["question_total"] = len(lesson["questions"])
         if lesson.get("fact"):
             out["fact"] = lesson["fact"]
         # Reading lessons: the passage stays on screen as a reference
@@ -771,6 +1106,42 @@ class Handler(BaseHTTPRequestHandler):
             return self.send_json({"worksheets": entry})
         if path == "/api/teacher/board":
             return self.api_board(qs)
+        if path == "/api/teacher/students":
+            if not self.is_teacher():
+                return self.send_json(
+                    {"error": "teacher login required"}, 403)
+            return self.send_json({"students": progress_rows()})
+        if path == "/api/teacher/students/export":
+            if not self.is_teacher():
+                return self.send_json(
+                    {"error": "teacher login required"}, 403)
+            fmt = (qs.get("format", ["json"])[0] or "json").lower()
+            rows = progress_rows()
+            if fmt == "csv":
+                buf = io.StringIO()
+                w = csv.writer(buf)
+                w.writerow(["student", "lessons_completed",
+                            "last_lesson_id", "last_lesson_title",
+                            "last_date", "last_score_pct"])
+                for r in rows:
+                    w.writerow([r["name"], r["lessons_completed"],
+                                r["last_lesson_id"], r["last_lesson_title"],
+                                r["last_date"], r["last_score_pct"]])
+                body = buf.getvalue().encode("utf-8")
+                ctype = "text/csv; charset=utf-8"
+                fname = "student-progress.csv"
+            else:
+                body = json.dumps({"students": rows}, indent=1).encode("utf-8")
+                ctype = "application/json"
+                fname = "student-progress.json"
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Content-Disposition",
+                             f'attachment; filename="{fname}"')
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if path == "/api/student/state":
             return self.api_student_state(qs)
         return self.send_json({"error": "not found"}, 404)
@@ -834,6 +1205,12 @@ class Handler(BaseHTTPRequestHandler):
                     "ended": False,
                     "lesson_ids": [lesson["id"]],
                     "saved": {},
+                    # Video sync (Dec 24, 2026): the teacher's play /
+                    # pause on a "Watch together" slide is recorded
+                    # here; student pages poll it and drive their own
+                    # embed to the same position.
+                    "video": {"action": "pause", "position": 0.0,
+                              "seq": 0, "updated_at": 0.0},
                 }
             return self.send_json({"ok": True, "code": code})
 
@@ -873,6 +1250,8 @@ class Handler(BaseHTTPRequestHandler):
                     if not new_lesson:
                         return self.send_json(
                             {"error": "no such lesson"}, 400)
+                    record_progress(cls)  # Dec 24: bank the outgoing
+                    # lesson's results before they are parked.
                     if new_lesson["id"] != cls["lesson_id"]:
                         cls.setdefault("saved", {})[cls["lesson_id"]] = {
                             "per_q": {sid: st["per_q"]
@@ -890,6 +1269,9 @@ class Handler(BaseHTTPRequestHandler):
                     cls["slide"] = 0
                     cls["board_open"] = False
                     cls["board_rev"] = cls.get("board_rev", 0) + 1
+                    cls["video"] = {"action": "pause", "position": 0.0,
+                                    "seq": cls.get("video", {}).get("seq", 0) + 1,
+                                    "updated_at": time.time()}
                     lesson = new_lesson
                     return self.send_json({
                         "ok": True, "lesson_id": lesson["id"],
@@ -909,6 +1291,7 @@ class Handler(BaseHTTPRequestHandler):
                     # The class stops for students (their state polls
                     # 404 and joins are refused) but the record stays
                     # so the teacher board can show the final summary.
+                    record_progress(cls)  # Dec 24: final progress save.
                     cls["ended"] = True
                     cls["board_open"] = False
                     return self.send_json({"ok": True, "ended": True})
@@ -919,9 +1302,46 @@ class Handler(BaseHTTPRequestHandler):
                     # its strokes stay saved on the slide they were
                     # drawn on, ready if the teacher comes back.
                     cls["board_open"] = False
+                    # A new slide restarts video sync from paused/0 —
+                    # students never inherit a stale play state.
+                    cls["video"] = {
+                        "action": "pause", "position": 0.0,
+                        "seq": cls.get("video", {}).get("seq", 0) + 1,
+                        "updated_at": time.time()}
             return self.send_json({"ok": True, "slide": cls["slide"],
                                    "phase": class_phase(cls, lesson),
                                    "current_q": class_current_q(cls, lesson)})
+
+        if path == "/api/teacher/video":
+            # Video sync (Dec 24, 2026): the teacher's play / pause /
+            # seek on a "Watch together" slide. The class record holds
+            # {action, position, seq, updated_at}; student pages poll
+            # it (in their state payload) and drive their OWN embed to
+            # the matching position — no screen sharing needed.
+            if not self.is_teacher():
+                return self.send_json({"error": "teacher login required"}, 403)
+            code = (body.get("code") or "").upper()
+            action = body.get("action", "")
+            if action not in ("play", "pause", "seek"):
+                return self.send_json({"error": "unknown action"}, 400)
+            try:
+                position = float(body.get("position", 0))
+            except (TypeError, ValueError):
+                return self.send_json({"error": "bad position"}, 400)
+            if position < 0:
+                position = 0.0
+            with LOCK:
+                cls = CLASSES.get(code)
+                if not cls:
+                    return self.send_json({"error": "no such class"}, 404)
+                cls["video"] = {
+                    "action": "play" if action == "play" else "pause",
+                    "position": position,
+                    "seq": cls.get("video", {}).get("seq", 0) + 1,
+                    "updated_at": time.time(),
+                }
+                video = dict(cls["video"])
+            return self.send_json({"ok": True, "video": video})
 
         if path == "/api/teacher/board":
             # The marker board: open/close it over the current slide,
@@ -1144,6 +1564,9 @@ class Handler(BaseHTTPRequestHandler):
                 if correct:
                     rec["done"] = True
                     rec["first_correct"] = rec["attempts"] == 1
+                # Dec 24, 2026: keep the student's progress record
+                # current as they work (date, lesson, first-try score).
+                record_progress(cls)
                 return self.send_json({
                     "ok": True,
                     "correct": correct,
@@ -1213,6 +1636,7 @@ class Handler(BaseHTTPRequestHandler):
                 # it. slide_view carries no answers and no scripts.
                 "slide_view": slide_view(lesson, cls["slide"]),
                 "board": board_view(cls),
+                "video": dict(cls.get("video") or {}),
                 "ended": bool(cls.get("ended")),
             })
 
@@ -1259,6 +1683,11 @@ class Handler(BaseHTTPRequestHandler):
                     view["question"]["explain"] = (
                         q["explain"] if rec["done"] else "")
                 out.update(view)
+            # Video sync state for the "Watch together" slide: the
+            # student page plays/pauses its own embed from this.
+            # (Key is "video_state", NOT "video" — the slide's video
+            # data already rides under "video" from slide_view.)
+            out["video_state"] = dict(cls.get("video") or {})
             # The marker board: while the teacher has it open, its
             # strokes for THIS slide ride along (view-only — the
             # payload carries drawings, never controls or answers).
