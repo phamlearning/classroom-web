@@ -319,17 +319,10 @@
      stay BIG (Dec 22 quarter-space rule); this only trims the
      teacher's mirror, students keep their own full-size rendering */
   @media (max-height:820px) {
-    #screen-card .screen-stage { padding:10px 14px; gap:8px; }
-    #screen-card .screen-stage .q-graphic svg { height:clamp(95px, 20dvh, 270px); }
-    #screen-card .screen-stage .slide-graphic svg { height:clamp(115px, 24dvh, 330px); }
-    #screen-card .screen-stage .passage-scene svg { height:clamp(120px, 27dvh, 340px); }
-    #screen-card .screen-stage .graphic svg { height:clamp(130px, 29dvh, 380px); }
-    #screen-card .screen-stage .story-ref { max-height:11dvh; }
-    #screen-card .screen-stage .big-q { font-size:clamp(19px, 3.3dvh, 26px); }
-    #screen-card .screen-stage .static-opt { padding:8px 12px; }
-    #screen-card .screen-stage .static-target svg { height:clamp(64px, 13dvh, 170px); }
-    #screen-card .screen-stage .static-card { padding:5px 8px; }
-    #screen-card .screen-stage .static-card svg { height:clamp(38px, 6dvh, 100px); }
+    /* (Dec 28, 2026) the short-viewport in-stage picture/text trims
+       that used to live here are GONE: slide-internal sizes now come
+       only from the unified stage block, identical on both pages, so
+       the teacher's mirror can never drift from the students' layout. */
     /* give the stage the height the bigger pictures need: slim the
        console chrome around it (smaller headings/buttons, the
        how-to line under the screen title is hidden) */
@@ -342,8 +335,6 @@
     #screen-card .celeb-row button { min-height:42px; }
     .switcher { margin-top:6px; padding-top:6px; }
     #view-live .info-card { padding:6px 14px; }
-    #screen-card .screen-stage .static-match { gap:8px; }
-    #screen-card .screen-stage .static-match .col { gap:6px; }
   }
   /* narrow windows: stack the panels and let the section scroll */
   @media (max-width:1023px) {
@@ -369,6 +360,217 @@
   @keyframes sayFade { from { opacity:0; transform:translateY(6px); } }
   @media (prefers-reduced-motion: reduce) {
     .bee, .slide-change, .say-change { animation:none !important; }
+  }
+  /* ============ UNIFIED SLIDE STAGE (Dec 28, 2026 — marker-board
+     alignment fix) ============
+     The teacher's screen and every student screen render the current
+     slide inside a stage with the SAME geometry: a 4:3 canvas that is
+     letterboxed (centred) inside its wrapper, sized from the wrapper
+     as a CSS size container, with ALL slide-internal sizes in
+     container units (cqw/cqh) of the stage itself. Because the stage
+     aspect never changes, 1cqw and 1cqh are always in the same ratio,
+     so a slide lays out at identical RELATIVE positions at any screen
+     size — and the marker board's normalized 0..1 strokes, drawn over
+     the teacher's stage, land on the same words over the student's
+     stage. This block is byte-identical in teacher.html and
+     index.html: any change to a shared slide rule must be made in
+     BOTH files. Slide-layout media queries that diverged between the
+     two pages were removed; do not reintroduce viewport-based slide
+     sizing (dvh/vw clamps) for elements inside the stage. */
+  .screen-wrap, .stage-wrap { container-type:size; display:flex; }
+  .stage-wrap { flex:1 1 auto; min-height:0; width:100%; }
+  .slide-stage { position:relative; container-type:size; overflow:hidden !important;
+          width:min(100cqw, 133.333cqh) !important;
+          height:min(75cqw, 100cqh) !important;
+          margin:auto; flex:none !important;
+          background:#fdf6ec; border:3px solid #1d4e89; border-radius:14px;
+          display:flex; flex-direction:column; }
+  /* the teacher's drawing layer covers the STAGE box exactly (it is
+     centred in the wrap with the same size as the stage) */
+  .board-layer { left:50%; top:50%; right:auto; bottom:auto;
+          transform:translate(-50%, -50%);
+          width:min(100cqw, 133.333cqh); height:min(75cqw, 100cqh); }
+  /* the student's view-only board overlay covers the stage exactly */
+  .slide-stage > .board-overlay { position:absolute; inset:0; }
+  .slide-stage .stage-inner, .slide-stage .panel-inner {
+          flex:1 1 auto; min-height:0; width:100%;
+          display:flex; flex-direction:column;
+          justify-content:safe center; gap:2cqh;
+          padding:3cqw; overflow-y:auto; }
+  .slide-stage .panel { flex:1 1 auto; min-height:0; width:100%;
+          display:flex; flex-direction:column; }
+  .slide-stage button { font-size:3.8cqw; min-height:8cqh;
+          padding:1.4cqh 2.2cqw; }
+  .slide-stage .panel-text { font-size:5cqw; line-height:1.45; margin:0; }
+  .slide-stage .big-q { font-size:5.4cqw; font-weight:bold;
+          line-height:1.3; margin:.8cqh 0; flex:0 0 auto; }
+  .slide-stage .panel-label { font-size:2.7cqw; font-weight:bold;
+          color:#1d4e89; margin:0; display:flex; align-items:center;
+          gap:1.8cqw; flex:0 0 auto; }
+  .slide-stage .passage { background:#fff8e1; border-left:1.1cqw solid #ffb703;
+          padding:2cqh 2.4cqw; border-radius:1.4cqw;
+          font-size:4.4cqw; line-height:1.5; }
+  .slide-stage .example { background:#eef4fb; border-radius:1.8cqw;
+          padding:2cqh 2.4cqw; font-size:4cqw; line-height:1.5; }
+  .slide-stage .connect { background:#fdf0e2; border-left:1.1cqw solid #e67e22;
+          border-radius:1.4cqw; padding:2cqh 2.4cqw;
+          font-size:4.4cqw; line-height:1.45; }
+  .slide-stage .graphic { background:#fff; border:2px dashed #ffb703;
+          border-radius:2cqw; padding:1.6cqw; text-align:center; }
+  .slide-stage .graphic svg { height:58cqh; width:auto; max-width:96%; }
+  .slide-stage .passage-scene { text-align:center; flex:0 1 auto; min-height:0; }
+  .slide-stage .passage-scene svg { height:52cqh; width:auto; max-width:96%; }
+  .slide-stage .q-graphic { text-align:center; flex:0 1 auto; min-height:0; }
+  .slide-stage .q-graphic svg { height:46cqh; width:auto; max-width:94%; }
+  .slide-stage .slide-graphic { text-align:center; flex:0 1 auto; min-height:0; }
+  .slide-stage .slide-graphic svg { height:54cqh; width:auto; max-width:96%; }
+  .slide-stage .type-clue { text-align:center; flex:0 1 auto; min-height:0; }
+  .slide-stage .type-clue svg { height:46cqh; width:auto; max-width:94%; }
+  /* picture slides lay out as a row on BOTH pages: text column plus
+     a picture box taking 46% of the stage width and the full slide
+     height, the SVG filling its box (aspect preserved inside) */
+  .slide-stage .slide-row { flex:1 1 auto; min-height:0; width:100%;
+          display:flex; gap:2.4cqw; align-items:stretch; }
+  .slide-stage .slide-textcol { flex:1 1 auto; min-width:0; min-height:0;
+          display:flex; flex-direction:column;
+          justify-content:safe center; gap:1.8cqh; overflow-y:auto; }
+  .slide-stage .slide-textcol.top { justify-content:flex-start; }
+  .slide-stage .slide-row .slide-graphic,
+  .slide-stage .slide-row .q-graphic,
+  .slide-stage .slide-row .passage-scene,
+  .slide-stage .slide-row .type-clue { flex:0 0 46%; min-width:0;
+          display:flex; align-items:center; justify-content:center;
+          text-align:center; }
+  .slide-stage .slide-row .slide-graphic svg,
+  .slide-stage .slide-row .q-graphic svg,
+  .slide-stage .slide-row .passage-scene svg,
+  .slide-stage .slide-row .type-clue svg { width:100%; height:100%;
+          max-width:100%; max-height:100%; }
+  .slide-stage .graphic.fill { flex:1 1 auto; min-height:0;
+          display:flex; align-items:center; justify-content:center; }
+  .slide-stage .graphic.fill svg { width:100%; height:100%;
+          max-width:100%; max-height:100%; }
+  /* "Watch together" video slide */
+  .slide-stage .video-graphic svg { height:12cqh; width:auto; max-width:100%; }
+  .slide-stage .video-wrap, .slide-stage .video-sync-wrap {
+          display:flex; justify-content:center; flex:0 1 auto; min-height:0; }
+  .slide-stage .video-frame { width:min(100%, 118cqh); aspect-ratio:16/9;
+          border:3px solid #233044; border-radius:2cqw; background:#000; }
+  .slide-stage .video-title { margin:.8cqh 0 0; text-align:center;
+          font-weight:bold; font-size:3.2cqw; color:#233044; }
+  .slide-stage .video-meta { margin:0; text-align:center;
+          color:#5a6b82; font-size:2.6cqw; }
+  .slide-stage .video-tap { font-size:5cqw; }
+  .slide-stage .video-tap .tap-sub { font-size:3cqw; }
+  /* "The story" reference panel on question slides */
+  .slide-stage .story-ref { display:flex; gap:1.8cqw; align-items:stretch;
+          background:#fff8e1; border:2px dashed #ffb703; border-radius:2cqw;
+          padding:1.4cqw; margin-top:1cqh; max-height:27cqh; flex:0 0 auto; }
+  .slide-stage .story-scene { flex:0 0 24cqw; width:24cqw;
+          display:flex; align-items:center; }
+  .slide-stage .story-scene svg { width:100%; height:auto;
+          max-height:25cqh; display:block; }
+  .slide-stage .story-text { flex:1 1 auto; min-width:0; margin:0;
+          overflow-y:auto; background:transparent; padding:.4cqh .6cqw;
+          border-left:none; font-size:3cqw; line-height:1.45; }
+  .slide-stage .story-tag { flex:0 0 auto; writing-mode:vertical-rl;
+          font-weight:bold; color:#1d4e89; font-size:2cqw;
+          letter-spacing:.2cqw; text-align:center; }
+  /* question head, options and answer controls */
+  .slide-stage .qtop { display:flex; align-items:center; gap:1.8cqw; flex:0 0 auto; }
+  .slide-stage .qtop .meta { font-size:2.7cqw; font-weight:bold; color:#1d4e89; }
+  .slide-stage .qtop .spacer { flex:1; }
+  .slide-stage .opts { display:grid; grid-template-columns:1fr 1fr;
+          gap:1.8cqw; flex:1 1 auto; min-height:0; margin-top:1.2cqh; }
+  .slide-stage .opts button { font-size:4.2cqw; line-height:1.25;
+          padding:1.8cqh 2.2cqw; height:100%; min-height:0;
+          display:flex; align-items:center; text-align:left; }
+  .slide-stage .static-opts { display:grid; grid-template-columns:1fr 1fr;
+          gap:1.8cqw; margin-top:1.2cqh; }
+  .slide-stage .static-opt { background:#eef4fb; border:3px solid #1d4e89;
+          border-radius:2cqw; font-weight:bold; font-size:4.2cqw;
+          padding:1.8cqh 2.2cqw; display:flex; align-items:center; }
+  .slide-stage .opener-opts { display:flex; flex-direction:column;
+          gap:1.6cqh; margin-top:1.2cqh; }
+  .slide-stage .opener-opts button { font-size:4.2cqw; text-align:left;
+          padding:1.6cqh 2.2cqw; }
+  .slide-stage .feedback { flex:0 0 auto; margin-top:1.2cqh; }
+  .slide-stage .explain { background:#dff5df; border-radius:1.8cqw;
+          padding:1.6cqh 2.2cqw; font-size:3.4cqw; line-height:1.45;
+          max-height:34cqh; overflow-y:auto; }
+  .slide-stage .saved-note { font-size:2.7cqw; color:#5a6b82; margin:.6cqh 0 0; }
+  .slide-stage .reply { background:#fff8e1; border-radius:1.8cqw;
+          padding:1.6cqh 2.2cqw; margin-top:1.2cqh;
+          font-size:3.4cqw; line-height:1.45; }
+  .slide-stage .static-note { color:#5a6b82; font-size:2.7cqw; margin:.6cqh 0 0; }
+  .slide-stage .err { font-size:3.2cqw; }
+  .slide-stage .starburst { font-size:6cqw; text-align:center;
+          letter-spacing:1.4cqw; color:#ffb703; line-height:1; }
+  .slide-stage .wait-head { text-align:center; font-size:4.6cqw;
+          font-weight:bold; line-height:1.4; }
+  /* typing activity */
+  .slide-stage .type-prompt { font-size:7.5cqw; font-weight:bold;
+          letter-spacing:1.6cqw; text-align:center; margin:.8cqh 0; }
+  .slide-stage .type-box { display:flex; gap:1.8cqw; flex:0 0 auto; margin-top:1.2cqh; }
+  .slide-stage .type-box input[type=text] { flex:1 1 auto; min-width:0;
+          font-size:5.5cqw; letter-spacing:1cqw; padding:1.6cqh; }
+  .slide-stage .act-msg { min-height:4.5cqh; font-weight:bold;
+          font-size:3.4cqw; text-align:center; margin-top:1.2cqh; }
+  .slide-stage .act-check { width:100%; margin-top:1.2cqh; }
+  .slide-stage .act-clear { width:100%; margin-top:1.2cqh; }
+  /* drag & drop / matching activities and their teacher mirrors */
+  .slide-stage .drag-slots, .slide-stage .static-slots {
+          display:flex; gap:1.8cqw; justify-content:center; margin:1.6cqh 0; }
+  .slide-stage .drag-slot, .slide-stage .static-slot {
+          width:10.5cqw; height:10.5cqw; border:.5cqw dashed #1d4e89;
+          border-radius:2cqw; display:flex; align-items:center;
+          justify-content:center; font-size:5.5cqw; font-weight:bold;
+          background:#fff; }
+  .slide-stage .static-slot { border-style:dashed; }
+  .slide-stage .drag-tray, .slide-stage .static-tray {
+          display:flex; gap:1.8cqw; justify-content:center;
+          flex-wrap:wrap; margin-top:1.4cqh; }
+  .slide-stage .drag-tile { min-width:10.5cqw; min-height:10.5cqw;
+          padding:1.4cqh 2.4cqw; font-size:5cqw; }
+  .slide-stage .static-tile { min-width:9cqw; padding:1.2cqh 2cqw;
+          background:#ffb703; border:3px solid #233044; border-radius:2cqw;
+          font-size:4.6cqw; font-weight:bold; text-align:center; }
+  .slide-stage .drag-targets, .slide-stage .static-targets {
+          display:flex; gap:2cqw; justify-content:center; margin:1.4cqh 0; }
+  .slide-stage .drag-target, .slide-stage .static-target {
+          flex:1 1 0; max-width:38cqw; border:3px dashed #1d4e89;
+          border-radius:2.4cqw; padding:1.4cqw; text-align:center;
+          background:#fff; min-height:22cqh; display:flex;
+          flex-direction:column; align-items:center;
+          justify-content:center; gap:1cqh; }
+  .slide-stage .drag-target svg, .slide-stage .static-target svg {
+          max-width:100%; height:26cqh; width:auto; }
+  .slide-stage .drag-target .docked { font-size:4.4cqw;
+          padding:.6cqh 1.8cqw; }
+  .slide-stage .match-cols, .slide-stage .static-match {
+          display:flex; gap:2cqw; flex:1 1 auto; min-height:0;
+          margin-top:1.2cqh; }
+  .slide-stage .match-col, .slide-stage .static-match .col {
+          flex:1 1 0; display:flex; flex-direction:column;
+          gap:1.6cqh; min-width:0; }
+  .slide-stage .match-card, .slide-stage .static-card {
+          flex:1 1 0; min-height:9cqh; font-size:3.9cqw;
+          padding:1.2cqh 1.6cqw; display:flex; align-items:center;
+          justify-content:center; text-align:center; }
+  .slide-stage .match-card svg, .slide-stage .static-card svg {
+          height:16cqh; width:auto; max-width:100%; }
+  .slide-stage .match-num { width:5cqw; height:5cqw; font-size:3cqw;
+          margin-right:1.2cqw; }
+  /* narrow windows: the wrap's height is content-driven there, so
+     size containment comes off and the stage takes the wrap's
+     width with the same 4:3 aspect (the board layer then covers
+     the whole wrap, which is exactly the stage box) */
+  @media (max-width:1023px) {
+    .screen-wrap { container-type:normal; }
+    .slide-stage { width:100% !important; height:auto !important;
+          aspect-ratio:4/3; min-height:280px; }
+    .board-layer { left:0; top:0; transform:none;
+          width:100%; height:100%; }
   }
 </style>
 </head>
@@ -464,7 +666,7 @@
       <h2>Your screen — what students see</h2>
       <p class="meta">Teach from this one screen: press Next here and your screen and the students' screens move together.</p>
       <div class="screen-wrap">
-        <div class="screen-stage" id="screen-stage"></div>
+        <div class="screen-stage slide-stage" id="screen-stage"></div>
         <div class="board-layer hidden" id="board-layer">
           <svg id="board-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="Marker board"></svg>
         </div>
@@ -1476,7 +1678,7 @@ async function pollBoard() {
   if (b.slide !== screenSlide || b.lesson_id !== screenLesson) {
     screenSlide = b.slide;
     screenLesson = b.lesson_id || "";
-    $("screen-stage").innerHTML = stageHTML(b);
+    $("screen-stage").innerHTML = `<div class="stage-inner">${stageHTML(b)}</div>`;
     if (b.slide_view && b.slide_view.kind === "video") {
       mountTeacherPlayer(b.slide_view.video);
     } else {

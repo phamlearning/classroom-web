@@ -170,23 +170,13 @@
      screens .q-row/.q-side are display:contents, so the classic
      stacked layout (pictures already at 40%+ of the panel there)
      applies byte-for-byte as before. */
-  .q-row, .q-side { display:contents; }
-  @media (max-height:860px) and (min-width:700px) {
-    .q-row { display:grid; flex:1 1 auto; min-height:0; margin-top:8px;
-          grid-template-columns:minmax(0,1fr) 54%;
-          grid-template-rows:auto minmax(0,1fr);
-          grid-template-areas:"q pic" "opts pic"; gap:6px 12px; }
-    .q-row .big-q { grid-area:q; margin:0; }
-    .q-row .q-graphic, .q-row .type-clue { grid-area:pic; min-width:0;
-          min-height:0; display:flex; align-items:center;
-          justify-content:center; }
-    .q-row .q-graphic svg, .q-row .type-clue svg { width:100%;
-          height:100%; max-width:100%; max-height:100%; }
-    .q-row .opts { grid-area:opts; margin-top:0; }
-    .q-side { grid-area:opts; display:flex; flex-direction:column;
-          gap:8px; justify-content:center; min-height:0; min-width:0; }
-    .q-side .type-box, .q-side .act-msg { flex:0 0 auto; margin-top:0; }
-  }
+  /* (Dec 28, 2026) the short-screen .q-row grid layout that used to
+     live here is GONE: question slides with a picture now use the
+     unified .slide-row layout (the teacher's exact layout) at every
+     screen size, so the marker board aligns. .q-side survives as a
+     plain stacked column inside the text column. */
+  .q-side { display:flex; flex-direction:column; gap:8px;
+          justify-content:center; min-height:0; min-width:0; }
   /* "Watch together" video slide (Dec 22, 2026): one curated YouTube
      video per Grade 1 lesson, embedded via the privacy-enhanced
      youtube-nocookie player. The Buzzy-TV graphic rides small above
@@ -231,29 +221,17 @@
     #class-title { font-size:16px; margin:0; }
     .sound-btn { min-height:34px; margin:0; padding:4px 10px;
           font-size:16px; }
-    .story-scene { flex-basis:150px; width:150px; }
-    .story-scene svg { width:150px; max-width:150px; }
-    .opener-row { flex-direction:column; align-items:stretch; }
-    .opener-graphic svg { height:clamp(105px, 16dvh, 220px);
-          max-width:96%; }
-    .opener-opts { gap:8px; margin-top:6px; }
-    .opener-opts button { min-height:48px; }
-    .bubble { padding:6px 12px; font-size:15px; }
-    .panel .big-q { font-size:21px; line-height:1.3; }
-    .panel-inner { gap:6px; }
-    .opener-side { gap:6px; }
+    /* stage-layout overrides for phones removed Dec 28, 2026 —
+       slide geometry is unified in the stage block at all sizes */
   }
   /* shorter viewports (phones): trim the question picture and the
      story panel enough that the answer buttons keep a big, tappable
      height — the pictures still render far bigger than the old
      design (old phone caps: question pictures 23dvh max-height with
      small icons stuck at their viewBox size, opener pictures 96px) */
-  @media (max-height:860px) {
-    .q-graphic svg { height:clamp(130px, 21dvh, 260px); }
-    .type-clue svg { height:clamp(130px, 21dvh, 260px); }
-    .story-ref { max-height:15dvh; }
-    .big-q { font-size:clamp(20px, 3.8dvh, 30px); margin:5px 0; }
-  }
+  /* (Dec 28, 2026) the short-viewport slide trims that used to live
+     here are GONE: slide-internal sizes come only from the unified
+     stage block, identical on both pages. */
   .opts { display:grid; grid-template-columns:1fr 1fr; gap:10px;
           flex:1 1 auto; min-height:0; margin-top:8px; }
   .opts button { background:#eef4fb; border:3px solid #1d4e89; text-align:left;
@@ -485,6 +463,206 @@
     .opts button.tapped, .celeb-emoji, .celeb-text, .celeb-bits span { animation:none !important; }
     .progress-fill, .progress-bee { transition:none; }
   }
+  /* ============ UNIFIED SLIDE STAGE (Dec 28, 2026 — marker-board
+     alignment fix) ============
+     The teacher's screen and every student screen render the current
+     slide inside a stage with the SAME geometry: a 4:3 canvas that is
+     letterboxed (centred) inside its wrapper, sized from the wrapper
+     as a CSS size container, with ALL slide-internal sizes in
+     container units (cqw/cqh) of the stage itself. Because the stage
+     aspect never changes, 1cqw and 1cqh are always in the same ratio,
+     so a slide lays out at identical RELATIVE positions at any screen
+     size — and the marker board's normalized 0..1 strokes, drawn over
+     the teacher's stage, land on the same words over the student's
+     stage. This block is byte-identical in teacher.html and
+     index.html: any change to a shared slide rule must be made in
+     BOTH files. Slide-layout media queries that diverged between the
+     two pages were removed; do not reintroduce viewport-based slide
+     sizing (dvh/vw clamps) for elements inside the stage. */
+  .screen-wrap, .stage-wrap { container-type:size; display:flex; }
+  .stage-wrap { flex:1 1 auto; min-height:0; width:100%; }
+  .slide-stage { position:relative; container-type:size; overflow:hidden !important;
+          width:min(100cqw, 133.333cqh) !important;
+          height:min(75cqw, 100cqh) !important;
+          margin:auto; flex:none !important;
+          background:#fdf6ec; border:3px solid #1d4e89; border-radius:14px;
+          display:flex; flex-direction:column; }
+  /* the teacher's drawing layer covers the STAGE box exactly (it is
+     centred in the wrap with the same size as the stage) */
+  .board-layer { left:50%; top:50%; right:auto; bottom:auto;
+          transform:translate(-50%, -50%);
+          width:min(100cqw, 133.333cqh); height:min(75cqw, 100cqh); }
+  /* the student's view-only board overlay covers the stage exactly */
+  .slide-stage > .board-overlay { position:absolute; inset:0; }
+  .slide-stage .stage-inner, .slide-stage .panel-inner {
+          flex:1 1 auto; min-height:0; width:100%;
+          display:flex; flex-direction:column;
+          justify-content:safe center; gap:2cqh;
+          padding:3cqw; overflow-y:auto; }
+  .slide-stage .panel { flex:1 1 auto; min-height:0; width:100%;
+          display:flex; flex-direction:column; }
+  .slide-stage button { font-size:3.8cqw; min-height:8cqh;
+          padding:1.4cqh 2.2cqw; }
+  .slide-stage .panel-text { font-size:5cqw; line-height:1.45; margin:0; }
+  .slide-stage .big-q { font-size:5.4cqw; font-weight:bold;
+          line-height:1.3; margin:.8cqh 0; flex:0 0 auto; }
+  .slide-stage .panel-label { font-size:2.7cqw; font-weight:bold;
+          color:#1d4e89; margin:0; display:flex; align-items:center;
+          gap:1.8cqw; flex:0 0 auto; }
+  .slide-stage .passage { background:#fff8e1; border-left:1.1cqw solid #ffb703;
+          padding:2cqh 2.4cqw; border-radius:1.4cqw;
+          font-size:4.4cqw; line-height:1.5; }
+  .slide-stage .example { background:#eef4fb; border-radius:1.8cqw;
+          padding:2cqh 2.4cqw; font-size:4cqw; line-height:1.5; }
+  .slide-stage .connect { background:#fdf0e2; border-left:1.1cqw solid #e67e22;
+          border-radius:1.4cqw; padding:2cqh 2.4cqw;
+          font-size:4.4cqw; line-height:1.45; }
+  .slide-stage .graphic { background:#fff; border:2px dashed #ffb703;
+          border-radius:2cqw; padding:1.6cqw; text-align:center; }
+  .slide-stage .graphic svg { height:58cqh; width:auto; max-width:96%; }
+  .slide-stage .passage-scene { text-align:center; flex:0 1 auto; min-height:0; }
+  .slide-stage .passage-scene svg { height:52cqh; width:auto; max-width:96%; }
+  .slide-stage .q-graphic { text-align:center; flex:0 1 auto; min-height:0; }
+  .slide-stage .q-graphic svg { height:46cqh; width:auto; max-width:94%; }
+  .slide-stage .slide-graphic { text-align:center; flex:0 1 auto; min-height:0; }
+  .slide-stage .slide-graphic svg { height:54cqh; width:auto; max-width:96%; }
+  .slide-stage .type-clue { text-align:center; flex:0 1 auto; min-height:0; }
+  .slide-stage .type-clue svg { height:46cqh; width:auto; max-width:94%; }
+  /* picture slides lay out as a row on BOTH pages: text column plus
+     a picture box taking 46% of the stage width and the full slide
+     height, the SVG filling its box (aspect preserved inside) */
+  .slide-stage .slide-row { flex:1 1 auto; min-height:0; width:100%;
+          display:flex; gap:2.4cqw; align-items:stretch; }
+  .slide-stage .slide-textcol { flex:1 1 auto; min-width:0; min-height:0;
+          display:flex; flex-direction:column;
+          justify-content:safe center; gap:1.8cqh; overflow-y:auto; }
+  .slide-stage .slide-textcol.top { justify-content:flex-start; }
+  .slide-stage .slide-row .slide-graphic,
+  .slide-stage .slide-row .q-graphic,
+  .slide-stage .slide-row .passage-scene,
+  .slide-stage .slide-row .type-clue { flex:0 0 46%; min-width:0;
+          display:flex; align-items:center; justify-content:center;
+          text-align:center; }
+  .slide-stage .slide-row .slide-graphic svg,
+  .slide-stage .slide-row .q-graphic svg,
+  .slide-stage .slide-row .passage-scene svg,
+  .slide-stage .slide-row .type-clue svg { width:100%; height:100%;
+          max-width:100%; max-height:100%; }
+  .slide-stage .graphic.fill { flex:1 1 auto; min-height:0;
+          display:flex; align-items:center; justify-content:center; }
+  .slide-stage .graphic.fill svg { width:100%; height:100%;
+          max-width:100%; max-height:100%; }
+  /* "Watch together" video slide */
+  .slide-stage .video-graphic svg { height:12cqh; width:auto; max-width:100%; }
+  .slide-stage .video-wrap, .slide-stage .video-sync-wrap {
+          display:flex; justify-content:center; flex:0 1 auto; min-height:0; }
+  .slide-stage .video-frame { width:min(100%, 118cqh); aspect-ratio:16/9;
+          border:3px solid #233044; border-radius:2cqw; background:#000; }
+  .slide-stage .video-title { margin:.8cqh 0 0; text-align:center;
+          font-weight:bold; font-size:3.2cqw; color:#233044; }
+  .slide-stage .video-meta { margin:0; text-align:center;
+          color:#5a6b82; font-size:2.6cqw; }
+  .slide-stage .video-tap { font-size:5cqw; }
+  .slide-stage .video-tap .tap-sub { font-size:3cqw; }
+  /* "The story" reference panel on question slides */
+  .slide-stage .story-ref { display:flex; gap:1.8cqw; align-items:stretch;
+          background:#fff8e1; border:2px dashed #ffb703; border-radius:2cqw;
+          padding:1.4cqw; margin-top:1cqh; max-height:27cqh; flex:0 0 auto; }
+  .slide-stage .story-scene { flex:0 0 24cqw; width:24cqw;
+          display:flex; align-items:center; }
+  .slide-stage .story-scene svg { width:100%; height:auto;
+          max-height:25cqh; display:block; }
+  .slide-stage .story-text { flex:1 1 auto; min-width:0; margin:0;
+          overflow-y:auto; background:transparent; padding:.4cqh .6cqw;
+          border-left:none; font-size:3cqw; line-height:1.45; }
+  .slide-stage .story-tag { flex:0 0 auto; writing-mode:vertical-rl;
+          font-weight:bold; color:#1d4e89; font-size:2cqw;
+          letter-spacing:.2cqw; text-align:center; }
+  /* question head, options and answer controls */
+  .slide-stage .qtop { display:flex; align-items:center; gap:1.8cqw; flex:0 0 auto; }
+  .slide-stage .qtop .meta { font-size:2.7cqw; font-weight:bold; color:#1d4e89; }
+  .slide-stage .qtop .spacer { flex:1; }
+  .slide-stage .opts { display:grid; grid-template-columns:1fr 1fr;
+          gap:1.8cqw; flex:1 1 auto; min-height:0; margin-top:1.2cqh; }
+  .slide-stage .opts button { font-size:4.2cqw; line-height:1.25;
+          padding:1.8cqh 2.2cqw; height:100%; min-height:0;
+          display:flex; align-items:center; text-align:left; }
+  .slide-stage .static-opts { display:grid; grid-template-columns:1fr 1fr;
+          gap:1.8cqw; margin-top:1.2cqh; }
+  .slide-stage .static-opt { background:#eef4fb; border:3px solid #1d4e89;
+          border-radius:2cqw; font-weight:bold; font-size:4.2cqw;
+          padding:1.8cqh 2.2cqw; display:flex; align-items:center; }
+  .slide-stage .opener-opts { display:flex; flex-direction:column;
+          gap:1.6cqh; margin-top:1.2cqh; }
+  .slide-stage .opener-opts button { font-size:4.2cqw; text-align:left;
+          padding:1.6cqh 2.2cqw; }
+  .slide-stage .feedback { flex:0 0 auto; margin-top:1.2cqh; }
+  .slide-stage .explain { background:#dff5df; border-radius:1.8cqw;
+          padding:1.6cqh 2.2cqw; font-size:3.4cqw; line-height:1.45;
+          max-height:34cqh; overflow-y:auto; }
+  .slide-stage .saved-note { font-size:2.7cqw; color:#5a6b82; margin:.6cqh 0 0; }
+  .slide-stage .reply { background:#fff8e1; border-radius:1.8cqw;
+          padding:1.6cqh 2.2cqw; margin-top:1.2cqh;
+          font-size:3.4cqw; line-height:1.45; }
+  .slide-stage .static-note { color:#5a6b82; font-size:2.7cqw; margin:.6cqh 0 0; }
+  .slide-stage .err { font-size:3.2cqw; }
+  .slide-stage .starburst { font-size:6cqw; text-align:center;
+          letter-spacing:1.4cqw; color:#ffb703; line-height:1; }
+  .slide-stage .wait-head { text-align:center; font-size:4.6cqw;
+          font-weight:bold; line-height:1.4; }
+  /* typing activity */
+  .slide-stage .type-prompt { font-size:7.5cqw; font-weight:bold;
+          letter-spacing:1.6cqw; text-align:center; margin:.8cqh 0; }
+  .slide-stage .type-box { display:flex; gap:1.8cqw; flex:0 0 auto; margin-top:1.2cqh; }
+  .slide-stage .type-box input[type=text] { flex:1 1 auto; min-width:0;
+          font-size:5.5cqw; letter-spacing:1cqw; padding:1.6cqh; }
+  .slide-stage .act-msg { min-height:4.5cqh; font-weight:bold;
+          font-size:3.4cqw; text-align:center; margin-top:1.2cqh; }
+  .slide-stage .act-check { width:100%; margin-top:1.2cqh; }
+  .slide-stage .act-clear { width:100%; margin-top:1.2cqh; }
+  /* drag & drop / matching activities and their teacher mirrors */
+  .slide-stage .drag-slots, .slide-stage .static-slots {
+          display:flex; gap:1.8cqw; justify-content:center; margin:1.6cqh 0; }
+  .slide-stage .drag-slot, .slide-stage .static-slot {
+          width:10.5cqw; height:10.5cqw; border:.5cqw dashed #1d4e89;
+          border-radius:2cqw; display:flex; align-items:center;
+          justify-content:center; font-size:5.5cqw; font-weight:bold;
+          background:#fff; }
+  .slide-stage .static-slot { border-style:dashed; }
+  .slide-stage .drag-tray, .slide-stage .static-tray {
+          display:flex; gap:1.8cqw; justify-content:center;
+          flex-wrap:wrap; margin-top:1.4cqh; }
+  .slide-stage .drag-tile { min-width:10.5cqw; min-height:10.5cqw;
+          padding:1.4cqh 2.4cqw; font-size:5cqw; }
+  .slide-stage .static-tile { min-width:9cqw; padding:1.2cqh 2cqw;
+          background:#ffb703; border:3px solid #233044; border-radius:2cqw;
+          font-size:4.6cqw; font-weight:bold; text-align:center; }
+  .slide-stage .drag-targets, .slide-stage .static-targets {
+          display:flex; gap:2cqw; justify-content:center; margin:1.4cqh 0; }
+  .slide-stage .drag-target, .slide-stage .static-target {
+          flex:1 1 0; max-width:38cqw; border:3px dashed #1d4e89;
+          border-radius:2.4cqw; padding:1.4cqw; text-align:center;
+          background:#fff; min-height:22cqh; display:flex;
+          flex-direction:column; align-items:center;
+          justify-content:center; gap:1cqh; }
+  .slide-stage .drag-target svg, .slide-stage .static-target svg {
+          max-width:100%; height:26cqh; width:auto; }
+  .slide-stage .drag-target .docked { font-size:4.4cqw;
+          padding:.6cqh 1.8cqw; }
+  .slide-stage .match-cols, .slide-stage .static-match {
+          display:flex; gap:2cqw; flex:1 1 auto; min-height:0;
+          margin-top:1.2cqh; }
+  .slide-stage .match-col, .slide-stage .static-match .col {
+          flex:1 1 0; display:flex; flex-direction:column;
+          gap:1.6cqh; min-width:0; }
+  .slide-stage .match-card, .slide-stage .static-card {
+          flex:1 1 0; min-height:9cqh; font-size:3.9cqw;
+          padding:1.2cqh 1.6cqw; display:flex; align-items:center;
+          justify-content:center; text-align:center; }
+  .slide-stage .match-card svg, .slide-stage .static-card svg {
+          height:16cqh; width:auto; max-width:100%; }
+  .slide-stage .match-num { width:5cqw; height:5cqw; font-size:3cqw;
+          margin-right:1.2cqw; }
 </style>
 </head>
 <body>
@@ -638,21 +816,24 @@ function factPopup(fact) {
 function renderOpenerSlide(box, item, index, graphic, number, total) {
   const picked = classState.picks[index];
   const numLabel = number ? `Opening question ${number}${total ? ` of ${total}` : ""} · ` : "";
+  /* Unified stage layout (Dec 28, 2026): the SAME structure the
+     teacher's screen renders for this slide — label, then a
+     slide-row with the question + choices in the text column and
+     the picture in the 46% picture box — so the marker board's
+     normalized strokes land on the same words here. */
+  const optsHtml = `<div class="opener-opts">${item.choices.map(c =>
+      `<button data-pick="${esc(c)}" ${picked ? "disabled" : ""} class="${picked === c ? "picked" : ""}">${esc(c)}</button>`).join("")}</div>
+    <div class="opener-reply">${picked
+      ? `<div class="reply"><b>Buzzy:</b> ${esc(item.reply)}</div>
+         <p class="saved-note">Waiting for your teacher…</p>` : ""}</div>`;
   box.innerHTML =
     `<div class="panel"><div class="panel-inner">
        <p class="panel-label">${numLabel}First — what do <b>you</b> think? Guesses are never marked.</p>
-       <div class="opener-head">${beeSVG("bee-sm")}<div class="bubble">Think about it!</div></div>
-       <p class="big-q">${esc(item.q)}</p>
-       <div class="opener-row">
-         ${graphic ? `<div class="slide-graphic opener-graphic">${graphic}</div>` : ""}
-         <div class="opener-side">
-           <div class="opener-opts">${item.choices.map(c =>
-             `<button data-pick="${esc(c)}" ${picked ? "disabled" : ""} class="${picked === c ? "picked" : ""}">${esc(c)}</button>`).join("")}</div>
-           <div class="opener-reply">${picked
-             ? `<div class="reply"><b>Buzzy:</b> ${esc(item.reply)}</div>
-                <p class="saved-note">Waiting for your teacher…</p>` : ""}</div>
-         </div>
-       </div>
+       ${graphic
+         ? `<div class="slide-row"><div class="slide-textcol">
+              <p class="big-q">${esc(item.q)}</p>${optsHtml}</div>
+            <div class="slide-graphic opener-graphic">${graphic}</div></div>`
+         : `<p class="big-q">${esc(item.q)}</p>${optsHtml}`}
      </div></div>`;
   box.querySelectorAll("[data-pick]").forEach(b =>
     b.addEventListener("click", () => {
@@ -666,24 +847,41 @@ function slidePanelHTML(s) {
     const what = picks.length
       ? `You guessed ${picks.map(x => `“${esc(x)}”`).join(" and ")} — now here's what really happens…`
       : "You made your guesses — now here's what really happens…";
+    if (!s.graphic) {
+      return `<div class="panel"><div class="panel-inner">
+        <div class="connect">${what}</div></div></div>`;
+    }
     return `<div class="panel"><div class="panel-inner">
-      ${s.graphic ? `<div class="slide-graphic">${s.graphic}</div>` : ""}
-      <div class="connect">${what}</div></div></div>`;
+      <div class="slide-row"><div class="slide-textcol">
+      <div class="connect">${what}</div></div>
+      <div class="slide-graphic">${s.graphic}</div></div></div></div>`;
   }
   if (s.slide_kind === "passage") {
+    if (!s.passage_graphic) {
+      return `<div class="panel"><div class="panel-inner">
+        <p class="panel-label">Read the passage</p>
+        <div class="passage">${esc(s.passage)}</div></div></div>`;
+    }
     return `<div class="panel"><div class="panel-inner">
       <p class="panel-label">Read the passage</p>
-      ${s.passage_graphic ? `<div class="passage-scene">${s.passage_graphic}</div>` : ""}
-      <div class="passage">${esc(s.passage)}</div></div></div>`;
+      <div class="slide-row"><div class="slide-textcol top">
+      <div class="passage">${esc(s.passage)}</div></div>
+      <div class="passage-scene">${s.passage_graphic}</div></div></div></div>`;
   }
   if (s.slide_kind === "graphic") {
-    return `<div class="panel"><div class="panel-inner"><div class="graphic">${s.graphic}</div></div></div>`;
+    return `<div class="panel"><div class="panel-inner"><div class="graphic fill">${s.graphic}</div></div></div>`;
   }
   if (s.slide_kind === "example") {
+    if (!s.graphic) {
+      return `<div class="panel"><div class="panel-inner">
+        <p class="panel-label">Example</p>
+        <div class="example">${esc(s.example)}</div></div></div>`;
+    }
     return `<div class="panel"><div class="panel-inner">
+      <div class="slide-row"><div class="slide-textcol">
       <p class="panel-label">Example</p>
-      ${s.graphic ? `<div class="slide-graphic">${s.graphic}</div>` : ""}
-      <div class="example">${esc(s.example)}</div></div></div>`;
+      <div class="example">${esc(s.example)}</div></div>
+      <div class="slide-graphic">${s.graphic}</div></div></div></div>`;
   }
   if (s.slide_kind === "video") {
     /* Watch together: the lesson's curated YouTube video. The embed
@@ -702,10 +900,16 @@ function slidePanelHTML(s) {
       ${v.channel ? `<p class="video-meta">${esc(v.channel)}${v.duration ? ` · ${esc(v.duration)}` : ""}</p>` : ""}
     </div></div>`;
   }
-  /* teach slide: one idea at a time, with its own picture */
+  /* teach slide: one idea at a time, with its own picture — the
+     teacher's exact slide-row structure when a picture is present */
+  if (!s.graphic) {
+    return `<div class="panel"><div class="panel-inner">
+      <p class="panel-text">${esc(s.teach_item)}</p></div></div>`;
+  }
   return `<div class="panel"><div class="panel-inner">
-    <p class="panel-text">${esc(s.teach_item)}</p>
-    ${s.graphic ? `<div class="slide-graphic">${s.graphic}</div>` : ""}</div></div>`;
+    <div class="slide-row"><div class="slide-textcol">
+    <p class="panel-text">${esc(s.teach_item)}</p></div>
+    <div class="slide-graphic">${s.graphic}</div></div></div></div>`;
 }
 function questionHead(index, total) {
   return `<div class="qtop">
@@ -885,10 +1089,18 @@ async function pollClass() {
    stage the teacher draws on — and are replayed as SVG polylines.
    View-only: this layer never takes pointer events. */
 function updateBoardOverlay(s) {
-  const body = $("class-body");
-  let ov = body.querySelector(".board-overlay");
+  /* The overlay mounts on the SLIDE STAGE — the exact box the
+     teacher draws over (Dec 28, 2026 fix). It used to be appended
+     to #class-body, the whole class view (title, marks and answer
+     area included), so normalized strokes were replayed over a
+     much bigger, differently-proportioned box and landed on the
+     wrong words. Falls back to #class-body only when no slide is
+     on screen (lobby/finished), where the board has no slide
+     content to align with. */
+  const host = document.getElementById("slide-stage") || $("class-body");
+  let ov = host.querySelector(":scope > .board-overlay");
   if (!s.board || !s.board.open) {
-    if (ov) ov.remove();
+    document.querySelectorAll(".board-overlay").forEach(o => o.remove());
     classState.boardRev = -1;
     return;
   }
@@ -897,7 +1109,7 @@ function updateBoardOverlay(s) {
   if (!ov) {
     ov = document.createElement("div");
     ov.className = "board-overlay";
-    body.appendChild(ov);
+    host.appendChild(ov);
   }
   const lines = (s.board.strokes || []).map(st =>
     `<polyline points="${st.points.map(p =>
@@ -1111,43 +1323,54 @@ function renderClass(s) {
     return;
   }
   if (s.phase === "teach") {
-    /* Show ONLY the slide the teacher has released — nothing else. */
+    /* Show ONLY the slide the teacher has released — nothing else.
+       It renders inside the unified slide stage (the letterboxed
+       4:3 stage the marker board is aligned to). */
+    body.innerHTML = `<div class="stage-wrap"><div class="slide-stage" id="slide-stage"></div></div>`;
+    const stage = $("slide-stage");
     if (s.slide_kind === "opener") {
-      renderOpenerSlide(body, s.opener_item, s.opener_index, s.graphic,
+      renderOpenerSlide(stage, s.opener_item, s.opener_index, s.graphic,
                         s.opener_number, s.opener_total);
       return;
     }
-    body.innerHTML = slidePanelHTML(s);
+    stage.innerHTML = slidePanelHTML(s);
     return;
   }
   if (s.phase === "question") {
     if (s.fact && !classState.factShown) { classState.factShown = true; factPopup(s.fact); }
     const q = s.question;
-    let html = questionHead(q.index, s.total_questions) + progressHTML(s) + storyRefHTML(s);
+    /* The question itself renders inside the unified slide stage
+       (progress bar stays outside it, above the stage); the stage
+       content mirrors the teacher's question stage structure. */
+    body.innerHTML = progressHTML(s) +
+      `<div class="stage-wrap"><div class="slide-stage" id="slide-stage"></div></div>`;
+    const stage = $("slide-stage");
+    let html = questionHead(q.index, s.total_questions) + storyRefHTML(s);
     if (q.my_done) {
       html += `<div class="starburst"><span>★</span><span>★</span><span>★</span></div>
         <div class="wait-head"><div>Great job — you answered this one!<br>Waiting for your teacher…</div></div>
         <div class="feedback"><div class="explain">${esc(q.explain)}</div></div>`;
-      body.innerHTML = html;
+      stage.innerHTML = `<div class="stage-inner">${html}</div>`;
       return;
     }
     /* Interactive activities (typing / drag & drop / matching) branch
        off the plain multiple-choice layout. */
     const kind = q.kind || "mc";
-    if (kind === "type") { renderTypeActivity(body, s, q); return; }
-    if (kind === "drag") { renderDragActivity(body, s, q); return; }
-    if (kind === "match") { renderMatchActivity(body, s, q); return; }
+    if (kind === "type") { renderTypeActivity(stage, s, q); return; }
+    if (kind === "drag") { renderDragActivity(stage, s, q); return; }
+    if (kind === "match") { renderMatchActivity(stage, s, q); return; }
     const optsHtml = `<div class="opts">${q.options.map((o, i) =>
       `<button data-opt="${i}">${esc(o)}</button>`).join("")}</div>`;
     if (q.graphic) {
-      html += `<div class="q-row"><p class="big-q">${esc(q.q)}</p>
-        <div class="q-graphic">${q.graphic}</div>${optsHtml}</div>`;
+      html += `<div class="slide-row"><div class="slide-textcol">
+        <p class="big-q">${esc(q.q)}</p>${optsHtml}</div>
+        <div class="q-graphic">${q.graphic}</div></div>`;
     } else {
       html += `<p class="big-q">${esc(q.q)}</p>${optsHtml}`;
     }
     html += `<div class="feedback" id="cls-msg">${q.my_attempts ? '<p class="err">Not quite — try again!</p>' : ""}</div>`;
-    body.innerHTML = html;
-    document.querySelectorAll("[data-opt]").forEach(b =>
+    stage.innerHTML = `<div class="stage-inner">${html}</div>`;
+    stage.querySelectorAll("[data-opt]").forEach(b =>
       b.addEventListener("click", () => classAnswer(q.index, parseInt(b.getAttribute("data-opt"), 10), b)));
     return;
   }
@@ -1358,20 +1581,20 @@ async function submitActivity(qIndex, payload, msgEl, onWrong) {
 /* Typing: picture clue + a big input. The server checks the spelling
    case-insensitively; extra spaces do not count against the speller. */
 function renderTypeActivity(box, s, q) {
-  let html = questionHead(q.index, s.total_questions) + progressHTML(s) + storyRefHTML(s);
+  let html = questionHead(q.index, s.total_questions) + storyRefHTML(s);
   const sideHtml = `${q.prompt ? `<div class="type-prompt">${esc(q.prompt)}</div>` : ""}
     <div class="type-box"><input type="text" id="type-in" maxlength="${q.letters || 12}"
       autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
       placeholder="Type here"><button id="type-check" class="secondary">Check ✓</button></div>
     <div class="act-msg" id="act-msg">${q.my_attempts ? '<p class="err">Not quite — try again!</p>' : ""}</div>`;
   if (q.graphic) {
-    html += `<div class="q-row"><p class="big-q">${esc(q.q)}</p>
-      <div class="type-clue">${q.graphic}</div>
-      <div class="q-side">${sideHtml}</div></div>`;
+    html += `<div class="slide-row"><div class="slide-textcol">
+      <p class="big-q">${esc(q.q)}</p><div class="q-side">${sideHtml}</div></div>
+      <div class="type-clue">${q.graphic}</div></div>`;
   } else {
     html += `<p class="big-q">${esc(q.q)}</p>${sideHtml}`;
   }
-  box.innerHTML = html;
+  box.innerHTML = `<div class="stage-inner">${html}</div>`;
   const input = $("type-in");
   input.focus();
   const submit = () => {
@@ -1435,7 +1658,7 @@ function enableDrag(tileEl, onDrop, onTap) {
    - mode "letters": drag letter tiles into boxes to build a word.
    - mode "word-picture": drag word tiles onto the picture they name. */
 function renderDragActivity(box, s, q) {
-  let html = questionHead(q.index, s.total_questions) + progressHTML(s) + storyRefHTML(s);
+  let html = questionHead(q.index, s.total_questions) + storyRefHTML(s);
   html += `<p class="big-q">${esc(q.q)}</p>`;
   if (q.mode === "letters") {
     html += `<div class="drag-slots">${q.tiles.map((_, i) =>
@@ -1449,7 +1672,7 @@ function renderDragActivity(box, s, q) {
     <button id="act-check" class="act-check" disabled>Check ✓</button>
     <button id="act-clear" class="act-clear">Start over</button>
     <div class="act-msg" id="act-msg">${q.my_attempts ? '<p class="err">Not quite — try again!</p>' : ""}</div>`;
-  box.innerHTML = html;
+  box.innerHTML = `<div class="stage-inner">${html}</div>`;
 
   const checkBtn = $("act-check"), msgEl = $("act-msg");
   let selected = null;   // the tile chosen by tapping (tap-to-place)
@@ -1548,7 +1771,7 @@ function renderDragActivity(box, s, q) {
    Paired cards share a number; tapping a paired card un-pairs it.
    The Check button only enables once every left card has a partner. */
 function renderMatchActivity(box, s, q) {
-  let html = questionHead(q.index, s.total_questions) + progressHTML(s) + storyRefHTML(s);
+  let html = questionHead(q.index, s.total_questions) + storyRefHTML(s);
   html += `<p class="big-q">${esc(q.q)}</p>
     <div class="match-cols">
       <div class="match-col" id="match-left"></div>
@@ -1557,7 +1780,7 @@ function renderMatchActivity(box, s, q) {
     <button id="act-check" class="act-check" disabled>Check ✓</button>
     <button id="act-clear" class="act-clear">Start over</button>
     <div class="act-msg" id="act-msg">${q.my_attempts ? '<p class="err">Not quite — try again!</p>' : ""}</div>`;
-  box.innerHTML = html;
+  box.innerHTML = `<div class="stage-inner">${html}</div>`;
 
   const checkBtn = $("act-check"), msgEl = $("act-msg");
   let pairs = {};        // leftId -> rightId
