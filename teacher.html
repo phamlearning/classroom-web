@@ -336,18 +336,55 @@
     .switcher { margin-top:6px; padding-top:6px; }
     #view-live .info-card { padding:6px 14px; }
   }
-  /* narrow windows: stack the panels and let the section scroll */
+  /* narrow windows: the panels stack in a single-column grid and
+     shrink to fit — the page still never scrolls (Dec 28, 2026
+     no-scroll fix; the old stacked-and-scrolling layout pushed the
+     slide controls and options below the fold) */
   @media (max-width:1023px) {
-    #view-live { display:flex; flex-direction:column; overflow-y:auto; }
-    #view-live .info-card { display:block; }
-    .info-card .bigcode { font-size:44px; letter-spacing:10px; padding:8px; margin:8px 0; }
-    .info-card button { width:100%; margin:12px 0 0; min-height:54px; }
-    #screen-card .screen-wrap { flex:0 0 auto; }
-    #screen-card .screen-stage { height:auto; min-height:280px; overflow:visible;
-         justify-content:center; }
-    #btn-show-lesson:disabled { display:block; }
-    #sayask { overflow:visible; }
+    #view-live { grid-template-columns:minmax(0,1fr);
+          grid-template-rows:auto minmax(0,1.6fr) minmax(0,.5fr) minmax(0,.5fr);
+          grid-template-areas:"info" "screen" "say" "board"; }
+    #view-live:has(> #sayask-card.hidden) .board-card { grid-row:3 / 5; }
+    #view-live .info-card { padding:6px 10px; }
+    .info-card .bigcode { font-size:24px; letter-spacing:4px; padding:2px 10px; }
+    .info-card button { min-height:40px; padding:8px 12px; }
+    .info-card h2 { font-size:16px; }
+    .info-card p { font-size:13px; }
+    #screen-card h2 { font-size:16px; margin-bottom:0; }
+    #screen-card > .meta { display:none; }
+    /* compact slide controls so the stage keeps the height */
+    #screen-card .btn-row button { min-height:44px; font-size:15px;
+          padding:8px 6px; }
+    #screen-card .celeb-row { margin-top:6px; }
+    #screen-card .celeb-row button { min-height:40px; font-size:14px; }
+    #screen-card .board-tools { margin-top:6px; }
+    .switcher { margin-top:6px; padding-top:6px; }
   }
+  /* short landscape windows (phones/tablets on their side): back to
+     two columns, the screen title and the celebration/switcher rows
+     give their height to the stage — everything stays on screen */
+  @media (max-width:1023px) and (max-height:560px) {
+    #view-live { grid-template-columns:minmax(0,1fr) 290px;
+          grid-template-rows:auto minmax(0,1fr) minmax(0,1fr);
+          grid-template-areas:"info info" "screen say" "screen board"; }
+    #view-live:has(> #sayask-card.hidden) .board-card { grid-row:2 / 4; }
+    #screen-card h2 { display:none; }
+    #screen-card .celeb-row, .switcher { display:none; }
+    #screen-card .btn-row button { min-height:40px; }
+    .tool-btn { min-height:38px; padding:6px 10px; font-size:14px; }
+  }
+  /* short laptop windows: the how-to line under the screen title
+     gives its height to the stage too */
+  @media (max-height:900px) {
+    #screen-card > .meta { display:none; }
+    #screen-card h2 { font-size:16px; margin-bottom:0; }
+  }
+  /* slim site header while a class is live, so the stage gets the
+     height (Dec 28, 2026 no-scroll fix) */
+  body:has(#view-live:not(.hidden)) header { padding:4px 12px; }
+  body:has(#view-live:not(.hidden)) header h1 { font-size:16px; }
+  body:has(#view-live:not(.hidden)) header p { display:none; }
+  body:has(#view-live:not(.hidden)) header .bee { width:30px; }
   /* --- light motion: the live card pulses gently when the teacher
      moves to a new slide, and the script card fades in with it --- */
   button:hover { filter:brightness(1.04); }
@@ -421,11 +458,11 @@
   .slide-stage .passage-scene { text-align:center; flex:0 1 auto; min-height:0; }
   .slide-stage .passage-scene svg { height:52cqh; width:auto; max-width:96%; }
   .slide-stage .q-graphic { text-align:center; flex:0 1 auto; min-height:0; }
-  .slide-stage .q-graphic svg { height:46cqh; width:auto; max-width:94%; }
+  .slide-stage .q-graphic svg { height:38cqh; width:auto; max-width:94%; }
   .slide-stage .slide-graphic { text-align:center; flex:0 1 auto; min-height:0; }
   .slide-stage .slide-graphic svg { height:54cqh; width:auto; max-width:96%; }
   .slide-stage .type-clue { text-align:center; flex:0 1 auto; min-height:0; }
-  .slide-stage .type-clue svg { height:46cqh; width:auto; max-width:94%; }
+  .slide-stage .type-clue svg { height:38cqh; width:auto; max-width:94%; }
   /* picture slides lay out as a row on BOTH pages: text column plus
      a picture box taking 46% of the stage width and the full slide
      height, the SVG filling its box (aspect preserved inside) */
@@ -436,9 +473,15 @@
           justify-content:safe center; gap:1.8cqh; overflow-y:auto; }
   .slide-stage .slide-textcol.top { justify-content:flex-start; }
   .slide-stage .slide-row .slide-graphic,
-  .slide-stage .slide-row .q-graphic,
   .slide-stage .slide-row .passage-scene,
   .slide-stage .slide-row .type-clue { flex:0 0 46%; min-width:0;
+          display:flex; align-items:center; justify-content:center;
+          text-align:center; }
+  /* question pictures take a smaller share (36%) so the question
+     text and its answer options get the wider column and always fit
+     on screen beside the picture — no scrolling to reach them
+     (Dec 28, 2026 no-scroll fix; identical in both files) */
+  .slide-stage .slide-row .q-graphic { flex:0 0 36%; min-width:0;
           display:flex; align-items:center; justify-content:center;
           text-align:center; }
   .slide-stage .slide-row .slide-graphic svg,
@@ -465,7 +508,7 @@
   /* "The story" reference panel on question slides */
   .slide-stage .story-ref { display:flex; gap:1.8cqw; align-items:stretch;
           background:#fff8e1; border:2px dashed #ffb703; border-radius:2cqw;
-          padding:1.4cqw; margin-top:1cqh; max-height:27cqh; flex:0 0 auto; }
+          padding:1.4cqw; margin-top:1cqh; max-height:22cqh; flex:0 0 auto; }
   .slide-stage .story-scene { flex:0 0 24cqw; width:24cqw;
           display:flex; align-items:center; }
   .slide-stage .story-scene svg { width:100%; height:auto;
@@ -561,17 +604,6 @@
           height:16cqh; width:auto; max-width:100%; }
   .slide-stage .match-num { width:5cqw; height:5cqw; font-size:3cqw;
           margin-right:1.2cqw; }
-  /* narrow windows: the wrap's height is content-driven there, so
-     size containment comes off and the stage takes the wrap's
-     width with the same 4:3 aspect (the board layer then covers
-     the whole wrap, which is exactly the stage box) */
-  @media (max-width:1023px) {
-    .screen-wrap { container-type:normal; }
-    .slide-stage { width:100% !important; height:auto !important;
-          aspect-ratio:4/3; min-height:280px; }
-    .board-layer { left:0; top:0; transform:none;
-          width:100%; height:100%; }
-  }
 </style>
 </head>
 <body>

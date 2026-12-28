@@ -463,6 +463,30 @@
     .opts button.tapped, .celeb-emoji, .celeb-text, .celeb-bits span { animation:none !important; }
     .progress-fill, .progress-bee { transition:none; }
   }
+  /* ============ NO-SCROLL CLASS LAYOUT (Dec 28, 2026) ============
+     Kevin: "I dont want to scroll down to see the options." While a
+     class is on screen, the page chrome shrinks to a compact strip so
+     the slide stage gets nearly the whole viewport: slim site header
+     (one line, no tagline), one-line class title, small meta/marks
+     lines, a slim Zoom bar and a slim progress bar, and the class
+     view never scrolls the page (main overflow hidden) — the stage
+     flexes into whatever height is left and the answer options are
+     always on screen with the question. */
+  body:has(#view-class:not(.hidden)) header { padding:4px 10px; gap:8px; }
+  body:has(#view-class:not(.hidden)) header h1 { font-size:15px; }
+  body:has(#view-class:not(.hidden)) header p { display:none; }
+  body:has(#view-class:not(.hidden)) header .bee { width:30px; }
+  body:has(#view-class:not(.hidden)) main { padding:6px; overflow:hidden; }
+  #view-class .card { padding:8px 10px; position:relative; }
+  #view-class #class-title { font-size:16px; margin:0 52px 0 0;
+          white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #view-class .meta { font-size:12.5px; margin:1px 0 0; }
+  #view-class .sound-btn { position:absolute; top:6px; right:8px;
+          min-height:34px; padding:4px 10px; font-size:16px; margin:0; }
+  #view-class .zoom-btn { padding:7px 10px; font-size:14.5px;
+          min-height:38px; margin:4px 0 2px; border-radius:10px; }
+  #view-class .progress { height:12px; margin-top:10px; }
+  #view-class .progress-bee { width:24px; top:-9px; }
   /* ============ UNIFIED SLIDE STAGE (Dec 28, 2026 — marker-board
      alignment fix) ============
      The teacher's screen and every student screen render the current
@@ -523,11 +547,11 @@
   .slide-stage .passage-scene { text-align:center; flex:0 1 auto; min-height:0; }
   .slide-stage .passage-scene svg { height:52cqh; width:auto; max-width:96%; }
   .slide-stage .q-graphic { text-align:center; flex:0 1 auto; min-height:0; }
-  .slide-stage .q-graphic svg { height:46cqh; width:auto; max-width:94%; }
+  .slide-stage .q-graphic svg { height:38cqh; width:auto; max-width:94%; }
   .slide-stage .slide-graphic { text-align:center; flex:0 1 auto; min-height:0; }
   .slide-stage .slide-graphic svg { height:54cqh; width:auto; max-width:96%; }
   .slide-stage .type-clue { text-align:center; flex:0 1 auto; min-height:0; }
-  .slide-stage .type-clue svg { height:46cqh; width:auto; max-width:94%; }
+  .slide-stage .type-clue svg { height:38cqh; width:auto; max-width:94%; }
   /* picture slides lay out as a row on BOTH pages: text column plus
      a picture box taking 46% of the stage width and the full slide
      height, the SVG filling its box (aspect preserved inside) */
@@ -538,9 +562,15 @@
           justify-content:safe center; gap:1.8cqh; overflow-y:auto; }
   .slide-stage .slide-textcol.top { justify-content:flex-start; }
   .slide-stage .slide-row .slide-graphic,
-  .slide-stage .slide-row .q-graphic,
   .slide-stage .slide-row .passage-scene,
   .slide-stage .slide-row .type-clue { flex:0 0 46%; min-width:0;
+          display:flex; align-items:center; justify-content:center;
+          text-align:center; }
+  /* question pictures take a smaller share (36%) so the question
+     text and its answer options get the wider column and always fit
+     on screen beside the picture — no scrolling to reach them
+     (Dec 28, 2026 no-scroll fix; identical in both files) */
+  .slide-stage .slide-row .q-graphic { flex:0 0 36%; min-width:0;
           display:flex; align-items:center; justify-content:center;
           text-align:center; }
   .slide-stage .slide-row .slide-graphic svg,
@@ -567,7 +597,7 @@
   /* "The story" reference panel on question slides */
   .slide-stage .story-ref { display:flex; gap:1.8cqw; align-items:stretch;
           background:#fff8e1; border:2px dashed #ffb703; border-radius:2cqw;
-          padding:1.4cqw; margin-top:1cqh; max-height:27cqh; flex:0 0 auto; }
+          padding:1.4cqw; margin-top:1cqh; max-height:22cqh; flex:0 0 auto; }
   .slide-stage .story-scene { flex:0 0 24cqw; width:24cqw;
           display:flex; align-items:center; }
   .slide-stage .story-scene svg { width:100%; height:auto;
