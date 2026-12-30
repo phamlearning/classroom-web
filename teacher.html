@@ -398,6 +398,93 @@
   @media (prefers-reduced-motion: reduce) {
     .bee, .slide-change, .say-change { animation:none !important; }
   }
+  /* ============ CHROMEBOOK FIT (Dec 29, 2026) ============
+     Kevin's Chromebook (1366x768 panel, often at 125% scaling, so
+     the effective window can be ~1093x614 or ~1024x576) did not fit
+     the teacher console: the setup card's Start button fell below
+     the fold, and in a live class the info strip wrapped to two
+     rows and ate the stage, leaving the slide squeezed into a
+     strip. The rules below compact ONLY the console chrome (site
+     header, cards, buttons, form fields) on short viewports. The
+     unified slide stage block further down is NOT touched, and no
+     slide-internal size changes here, so the teacher's mirror still
+     matches the students' screens exactly. */
+  @media (max-height:820px) {
+    /* slim site header on every teacher view, not just live */
+    header { padding:4px 12px; }
+    header h1 { font-size:16px; }
+    header p { display:none; }
+    header .bee { width:30px; }
+    main { padding:6px 10px; }
+    /* live grid: tighter gaps and card padding */
+    #view-live { gap:6px; }
+    #view-live .card { padding:10px 12px; }
+    /* the info strip stays ONE row — the class code, status and
+       End class button are always on screen */
+    #view-live .info-card { flex-wrap:nowrap; padding:6px 12px;
+          gap:6px 10px; }
+    .info-card h2 { font-size:15px; white-space:nowrap; overflow:hidden;
+          text-overflow:ellipsis; }
+    .info-card p { font-size:13px; white-space:nowrap; margin:0; }
+    .info-card p.meta { display:none; }
+    .info-card .bigcode { font-size:22px; letter-spacing:4px;
+          padding:2px 10px; }
+    .info-card button { min-height:38px; padding:6px 12px; font-size:15px; }
+    #view-live .info-card .sound-btn { min-height:38px; padding:6px 10px;
+          font-size:17px; }
+    /* screen card: the title line gives its height to the stage */
+    #screen-card h2 { display:none; }
+    #screen-card .btn-row { margin-top:6px; }
+    #screen-card .btn-row button, #btn-show-lesson { min-height:40px;
+          padding:8px 10px; font-size:16px; }
+    #screen-card .board-tools { margin-top:6px; }
+    .tool-btn { min-height:38px; padding:6px 10px; font-size:14px; }
+    #screen-card .celeb-row { margin-top:6px; }
+    #screen-card .celeb-row button { min-height:38px; font-size:15px;
+          padding:6px 10px; }
+    /* lesson switcher: compact whether closed or open */
+    .switcher { margin-top:6px; padding-top:4px; }
+    .switcher summary { font-size:14px; }
+    .switcher .meta { display:none; }
+    .switcher label { margin-top:4px; font-size:12px; }
+    .switcher select { padding:6px 10px; font-size:15px; }
+    .switcher .btn-row button { min-height:38px; font-size:15px; }
+    /* while the switcher is OPEN on a short screen, the celebration
+       and marker rows lend it their height (they return the moment
+       it closes) so the slide stays visible while switching */
+    #screen-card:has(.switcher[open]) .celeb-row,
+    #screen-card:has(.switcher[open]) .board-tools { display:none; }
+    /* right column: drop the long how-to notes, keep the headings
+       and the content itself (script lines / class board) */
+    .sayask .note { display:none; }
+    .sayask h2, #view-live .board-card h2 { font-size:16px; margin-bottom:2px; }
+    #view-live .board-card h2 + .meta { display:none; }
+    /* login + setup cards fit a short screen: the Start class
+       button is visible without scrolling */
+    #view-login .card, #view-setup .card { padding:10px 14px; }
+    #view-login h2, #view-setup h2 { font-size:17px; margin-bottom:2px; }
+    #view-login label, #view-setup label { margin:5px 0 2px; font-size:14px; }
+    #view-login input, #view-setup input, #view-setup select {
+          font-size:16px; padding:7px 10px; }
+    #view-login button, #view-setup button { min-height:42px;
+          padding:8px 14px; margin-top:8px; font-size:16px; }
+    #view-login .err, #view-setup .err { min-height:0; }
+    #view-setup .bigcode { font-size:30px; letter-spacing:6px;
+          padding:4px; margin:4px 0; }
+  }
+  /* very short windows (Chromebook at 150% scaling, ~520px tall):
+     one more squeeze — every control stays visible, the stage
+     takes whatever height is left */
+  @media (max-height:560px) {
+    #view-live .card { padding:8px 10px; }
+    .info-card .bigcode { font-size:19px; padding:1px 8px; }
+    .info-card button { min-height:34px; }
+    #view-live .info-card .sound-btn { min-height:34px; }
+    #screen-card .btn-row button, #btn-show-lesson { min-height:36px; }
+    .tool-btn { min-height:34px; }
+    #screen-card .celeb-row button { min-height:34px; font-size:14px; }
+    .sayask li { font-size:16px; line-height:1.4; margin:5px 0; }
+  }
   /* ============ UNIFIED SLIDE STAGE (Dec 28, 2026 — marker-board
      alignment fix) ============
      The teacher's screen and every student screen render the current
